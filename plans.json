@@ -1,5 +1,5 @@
 {
- "version": 2,
+ "version": 3,
  "updated": "2026-12-01",
  "note": "Trainingspläne und Technik-Hinweise. Bei jeder Änderung version um 1 erhöhen – die App übernimmt die neue Version beim nächsten Start.",
  "plans": {
@@ -193,51 +193,51 @@
        "ss": null
       },
       {
-       "label": "8",
+       "label": "8a",
        "name": "Abduktoren Maschine",
-       "note": "Beinblock 1/3 · leicht beginnen, wärmt Hüfte und Beine auf. Polster aussen am Oberschenkel, oberhalb vom Knie; Füsse auf den Rasten, langsam öffnen und schliessen",
+       "note": "Beinblock · Supersatz mit den Adduktoren · leicht beginnen, wärmt Hüfte und Beine auf. Polster aussen am Oberschenkel, oberhalb vom Knie; Füsse auf den Rasten, langsam öffnen und schliessen",
        "repMin": 12,
        "repMax": 20,
        "reps": "12–20",
        "rest": 60,
        "rir": "1–2",
        "sets": 2,
-       "ss": null,
+       "ss": "8",
        "home": {
         "name": "Seitliches Beinheben liegend",
         "reps": "15–25",
         "repMin": 15,
         "repMax": 25,
         "rir": "1–2",
-        "note": "Beinblock 1/3 · seitlich liegen, oberes Bein gestreckt leicht nach hinten anheben, Fuss nicht nach oben drehen",
+        "note": "Beinblock · Supersatz · seitlich liegen, oberes Bein gestreckt leicht nach hinten anheben, Fuss nicht nach oben drehen",
         "unit": "bw"
        }
       },
       {
-       "label": "9",
+       "label": "8b",
        "name": "Adduktoren Maschine",
-       "note": "Beinblock 2/3 · Polster innen am Oberschenkel, oberhalb vom Knie (nicht direkt am Knie); Öffnung nur so weit wie angenehm, langsam zurück",
+       "note": "Beinblock · Supersatz mit den Abduktoren · Polster innen am Oberschenkel, oberhalb vom Knie (nicht direkt am Knie); Öffnung nur so weit wie angenehm, langsam zurück",
        "repMin": 12,
        "repMax": 20,
        "reps": "12–20",
        "rest": 60,
        "rir": "1–2",
        "sets": 2,
-       "ss": null,
+       "ss": "8",
        "home": {
         "name": "Adduktion seitlich liegend",
         "reps": "15–25",
         "repMin": 15,
         "repMax": 25,
         "rir": "1–2",
-        "note": "Beinblock 2/3 · seitlich liegen, oberes Bein vorne abstellen, unteres gestrecktes Bein anheben",
+        "note": "Beinblock · Supersatz · seitlich liegen, oberes Bein vorne abstellen, unteres gestrecktes Bein anheben",
         "unit": "bw"
        }
       },
       {
-       "label": "10",
+       "label": "9",
        "name": "Beinpresse",
-       "note": "Beinblock 3/3 · Knie nur bis ca. 90° beugen (oder so weit die Physio freigibt); Füsse schulterbreit mittig-hoch auf der Platte, Knie zeigen Richtung Zehen, nicht nach innen fallen lassen, oben nicht durchdrücken; keine Drehung im Knie. Mit Reserve trainieren – Schmerz über der Schmerzgrenze: abbrechen",
+       "note": "Beinblock · Knie nur bis ca. 90° beugen (oder so weit die Physio freigibt); Füsse schulterbreit mittig-hoch auf der Platte, Knie zeigen Richtung Zehen, nicht nach innen fallen lassen, oben nicht durchdrücken; keine Drehung im Knie. Mit Reserve trainieren – Schmerz über der Schmerzgrenze: abbrechen",
        "repMin": 10,
        "repMax": 15,
        "reps": "10–15",
@@ -251,7 +251,7 @@
         "repMin": 10,
         "repMax": 15,
         "rir": "2–3",
-        "note": "Beinblock 3/3 · auf die Bank absitzen (Knie ca. 90°), Kurzhantel vor der Brust, Knie über den Zehen, keine Drehung. Nur wenn das Knie stabil ist – sonst weglassen",
+        "note": "Beinblock · auf die Bank absitzen (Knie ca. 90°), Kurzhantel vor der Brust, Knie über den Zehen, keine Drehung. Nur wenn das Knie stabil ist – sonst weglassen",
         "maxKg": 22.5
        }
       }
@@ -424,51 +424,51 @@
        "ss": null
       },
       {
-       "label": "8",
+       "label": "8a",
        "name": "Abduktoren Maschine",
-       "note": "Beinblock 1/3 · leicht beginnen, wärmt Hüfte und Beine auf. Polster aussen am Oberschenkel, oberhalb vom Knie; Füsse auf den Rasten, langsam öffnen und schliessen",
+       "note": "Beinblock · Supersatz mit den Adduktoren · leicht beginnen, wärmt Hüfte und Beine auf. Polster aussen am Oberschenkel, oberhalb vom Knie; Füsse auf den Rasten, langsam öffnen und schliessen",
        "repMin": 12,
        "repMax": 20,
        "reps": "12–20",
        "rest": 60,
        "rir": "1–2",
        "sets": 2,
-       "ss": null,
+       "ss": "8",
        "home": {
         "name": "Seitliches Beinheben liegend",
         "reps": "15–25",
         "repMin": 15,
         "repMax": 25,
         "rir": "1–2",
-        "note": "Beinblock 1/3 · seitlich liegen, oberes Bein gestreckt leicht nach hinten anheben, Fuss nicht nach oben drehen",
+        "note": "Beinblock · Supersatz · seitlich liegen, oberes Bein gestreckt leicht nach hinten anheben, Fuss nicht nach oben drehen",
         "unit": "bw"
        }
       },
       {
-       "label": "9",
+       "label": "8b",
        "name": "Adduktoren Maschine",
-       "note": "Beinblock 2/3 · Polster innen am Oberschenkel, oberhalb vom Knie (nicht direkt am Knie); Öffnung nur so weit wie angenehm, langsam zurück",
+       "note": "Beinblock · Supersatz mit den Abduktoren · Polster innen am Oberschenkel, oberhalb vom Knie (nicht direkt am Knie); Öffnung nur so weit wie angenehm, langsam zurück",
        "repMin": 12,
        "repMax": 20,
        "reps": "12–20",
        "rest": 60,
        "rir": "1–2",
        "sets": 2,
-       "ss": null,
+       "ss": "8",
        "home": {
         "name": "Adduktion seitlich liegend",
         "reps": "15–25",
         "repMin": 15,
         "repMax": 25,
         "rir": "1–2",
-        "note": "Beinblock 2/3 · seitlich liegen, oberes Bein vorne abstellen, unteres gestrecktes Bein anheben",
+        "note": "Beinblock · Supersatz · seitlich liegen, oberes Bein vorne abstellen, unteres gestrecktes Bein anheben",
         "unit": "bw"
        }
       },
       {
-       "label": "10",
+       "label": "9",
        "name": "Beinpresse",
-       "note": "Beinblock 3/3 · Knie nur bis ca. 90° beugen (oder so weit die Physio freigibt); Füsse schulterbreit mittig-hoch auf der Platte, Knie zeigen Richtung Zehen, nicht nach innen fallen lassen, oben nicht durchdrücken; keine Drehung im Knie. Mit Reserve trainieren – Schmerz über der Schmerzgrenze: abbrechen",
+       "note": "Beinblock · Knie nur bis ca. 90° beugen (oder so weit die Physio freigibt); Füsse schulterbreit mittig-hoch auf der Platte, Knie zeigen Richtung Zehen, nicht nach innen fallen lassen, oben nicht durchdrücken; keine Drehung im Knie. Mit Reserve trainieren – Schmerz über der Schmerzgrenze: abbrechen",
        "repMin": 10,
        "repMax": 15,
        "reps": "10–15",
@@ -482,7 +482,7 @@
         "repMin": 10,
         "repMax": 15,
         "rir": "2–3",
-        "note": "Beinblock 3/3 · auf die Bank absitzen (Knie ca. 90°), Kurzhantel vor der Brust, Knie über den Zehen, keine Drehung. Nur wenn das Knie stabil ist – sonst weglassen",
+        "note": "Beinblock · auf die Bank absitzen (Knie ca. 90°), Kurzhantel vor der Brust, Knie über den Zehen, keine Drehung. Nur wenn das Knie stabil ist – sonst weglassen",
         "maxKg": 22.5
        }
       }
@@ -641,51 +641,51 @@
        }
       },
       {
-       "label": "7",
+       "label": "7a",
        "name": "Abduktoren Maschine",
-       "note": "Beinblock 1/3 · leicht beginnen, wärmt Hüfte und Beine auf. Polster aussen am Oberschenkel, oberhalb vom Knie; Füsse auf den Rasten, langsam öffnen und schliessen",
+       "note": "Beinblock · Supersatz mit den Adduktoren · leicht beginnen, wärmt Hüfte und Beine auf. Polster aussen am Oberschenkel, oberhalb vom Knie; Füsse auf den Rasten, langsam öffnen und schliessen",
        "repMin": 12,
        "repMax": 20,
        "reps": "12–20",
        "rest": 60,
        "rir": "1–2",
        "sets": 2,
-       "ss": null,
+       "ss": "7",
        "home": {
         "name": "Seitliches Beinheben liegend",
         "reps": "15–25",
         "repMin": 15,
         "repMax": 25,
         "rir": "1–2",
-        "note": "Beinblock 1/3 · seitlich liegen, oberes Bein gestreckt leicht nach hinten anheben, Fuss nicht nach oben drehen",
+        "note": "Beinblock · Supersatz · seitlich liegen, oberes Bein gestreckt leicht nach hinten anheben, Fuss nicht nach oben drehen",
         "unit": "bw"
        }
       },
       {
-       "label": "8",
+       "label": "7b",
        "name": "Adduktoren Maschine",
-       "note": "Beinblock 2/3 · Polster innen am Oberschenkel, oberhalb vom Knie (nicht direkt am Knie); Öffnung nur so weit wie angenehm, langsam zurück",
+       "note": "Beinblock · Supersatz mit den Abduktoren · Polster innen am Oberschenkel, oberhalb vom Knie (nicht direkt am Knie); Öffnung nur so weit wie angenehm, langsam zurück",
        "repMin": 12,
        "repMax": 20,
        "reps": "12–20",
        "rest": 60,
        "rir": "1–2",
        "sets": 2,
-       "ss": null,
+       "ss": "7",
        "home": {
         "name": "Adduktion seitlich liegend",
         "reps": "15–25",
         "repMin": 15,
         "repMax": 25,
         "rir": "1–2",
-        "note": "Beinblock 2/3 · seitlich liegen, oberes Bein vorne abstellen, unteres gestrecktes Bein anheben",
+        "note": "Beinblock · Supersatz · seitlich liegen, oberes Bein vorne abstellen, unteres gestrecktes Bein anheben",
         "unit": "bw"
        }
       },
       {
-       "label": "9",
+       "label": "8",
        "name": "Beinpresse",
-       "note": "Beinblock 3/3 · Knie nur bis ca. 90° beugen (oder so weit die Physio freigibt); Füsse schulterbreit mittig-hoch auf der Platte, Knie zeigen Richtung Zehen, nicht nach innen fallen lassen, oben nicht durchdrücken; keine Drehung im Knie. Mit Reserve trainieren – Schmerz über der Schmerzgrenze: abbrechen",
+       "note": "Beinblock · Knie nur bis ca. 90° beugen (oder so weit die Physio freigibt); Füsse schulterbreit mittig-hoch auf der Platte, Knie zeigen Richtung Zehen, nicht nach innen fallen lassen, oben nicht durchdrücken; keine Drehung im Knie. Mit Reserve trainieren – Schmerz über der Schmerzgrenze: abbrechen",
        "repMin": 10,
        "repMax": 15,
        "reps": "10–15",
@@ -699,7 +699,7 @@
         "repMin": 10,
         "repMax": 15,
         "rir": "2–3",
-        "note": "Beinblock 3/3 · auf die Bank absitzen (Knie ca. 90°), Kurzhantel vor der Brust, Knie über den Zehen, keine Drehung. Nur wenn das Knie stabil ist – sonst weglassen",
+        "note": "Beinblock · auf die Bank absitzen (Knie ca. 90°), Kurzhantel vor der Brust, Knie über den Zehen, keine Drehung. Nur wenn das Knie stabil ist – sonst weglassen",
         "maxKg": 22.5
        }
       }
@@ -1009,51 +1009,51 @@
        }
       },
       {
-       "label": "7",
+       "label": "7a",
        "name": "Abduktoren Maschine",
-       "note": "Beinblock 1/3 · leicht beginnen, wärmt Hüfte und Beine auf. Polster aussen am Oberschenkel, oberhalb vom Knie; Füsse auf den Rasten, langsam öffnen und schliessen",
+       "note": "Beinblock · Supersatz mit den Adduktoren · leicht beginnen, wärmt Hüfte und Beine auf. Polster aussen am Oberschenkel, oberhalb vom Knie; Füsse auf den Rasten, langsam öffnen und schliessen",
        "repMin": 12,
        "repMax": 20,
        "reps": "12–20",
        "rest": 60,
        "rir": "1–2",
        "sets": 2,
-       "ss": null,
+       "ss": "7",
        "home": {
         "name": "Seitliches Beinheben liegend",
         "reps": "15–25",
         "repMin": 15,
         "repMax": 25,
         "rir": "1–2",
-        "note": "Beinblock 1/3 · seitlich liegen, oberes Bein gestreckt leicht nach hinten anheben, Fuss nicht nach oben drehen",
+        "note": "Beinblock · Supersatz · seitlich liegen, oberes Bein gestreckt leicht nach hinten anheben, Fuss nicht nach oben drehen",
         "unit": "bw"
        }
       },
       {
-       "label": "8",
+       "label": "7b",
        "name": "Adduktoren Maschine",
-       "note": "Beinblock 2/3 · Polster innen am Oberschenkel, oberhalb vom Knie (nicht direkt am Knie); Öffnung nur so weit wie angenehm, langsam zurück",
+       "note": "Beinblock · Supersatz mit den Abduktoren · Polster innen am Oberschenkel, oberhalb vom Knie (nicht direkt am Knie); Öffnung nur so weit wie angenehm, langsam zurück",
        "repMin": 12,
        "repMax": 20,
        "reps": "12–20",
        "rest": 60,
        "rir": "1–2",
        "sets": 2,
-       "ss": null,
+       "ss": "7",
        "home": {
         "name": "Adduktion seitlich liegend",
         "reps": "15–25",
         "repMin": 15,
         "repMax": 25,
         "rir": "1–2",
-        "note": "Beinblock 2/3 · seitlich liegen, oberes Bein vorne abstellen, unteres gestrecktes Bein anheben",
+        "note": "Beinblock · Supersatz · seitlich liegen, oberes Bein vorne abstellen, unteres gestrecktes Bein anheben",
         "unit": "bw"
        }
       },
       {
-       "label": "9",
+       "label": "8",
        "name": "Beinpresse",
-       "note": "Beinblock 3/3 · Knie nur bis ca. 90° beugen (oder so weit die Physio freigibt); Füsse schulterbreit mittig-hoch auf der Platte, Knie zeigen Richtung Zehen, nicht nach innen fallen lassen, oben nicht durchdrücken; keine Drehung im Knie. Mit Reserve trainieren – Schmerz über der Schmerzgrenze: abbrechen",
+       "note": "Beinblock · Knie nur bis ca. 90° beugen (oder so weit die Physio freigibt); Füsse schulterbreit mittig-hoch auf der Platte, Knie zeigen Richtung Zehen, nicht nach innen fallen lassen, oben nicht durchdrücken; keine Drehung im Knie. Mit Reserve trainieren – Schmerz über der Schmerzgrenze: abbrechen",
        "repMin": 10,
        "repMax": 15,
        "reps": "10–15",
@@ -1067,7 +1067,7 @@
         "repMin": 10,
         "repMax": 15,
         "rir": "2–3",
-        "note": "Beinblock 3/3 · auf die Bank absitzen (Knie ca. 90°), Kurzhantel vor der Brust, Knie über den Zehen, keine Drehung. Nur wenn das Knie stabil ist – sonst weglassen",
+        "note": "Beinblock · auf die Bank absitzen (Knie ca. 90°), Kurzhantel vor der Brust, Knie über den Zehen, keine Drehung. Nur wenn das Knie stabil ist – sonst weglassen",
         "maxKg": 22.5
        }
       }
