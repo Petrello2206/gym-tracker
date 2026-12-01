@@ -319,7 +319,7 @@ async function init(){
 }
 
 /* Neue App-Version erkennen: beim Zurückkehren in die App prüfen und neu laden, wenn gerade nichts eingegeben wird */
-const APP_VERSION='22';
+const APP_VERSION='23';
 async function checkUpdate(){
   try{ const r=await fetch('version.json?'+Date.now(),{cache:'no-store'}); if(!r.ok) return; const v=(await r.json()).version;
     if(v && v!==APP_VERSION && !S.dirty && !S.saving && !$('#timer').classList.contains('show') && !S.nutAdd && !(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))) location.reload(); }catch(e){}
@@ -1611,6 +1611,14 @@ function viewNutrition(){
     return '<div><span>'+l+'</span><b>'+r0(t[k])+(k==='kcal'?'':' g')+'</b>'+
       (g[k]?'<div class="track sm"><div class="fill'+(pc>=110?' red':'')+'" style="width:'+Math.min(100,pc)+'%"></div></div>':'')+
       '<span>'+(g[k]?'von '+r0(g[k])+' '+u:'&nbsp;')+'</span></div>'; }).join('')+'</div>';
+  if(!g.kcal||!g.carbs||!g.fat){
+    const r=calcMacros(S.calc);
+    if(r){ const P=g.protein||r.protein, fat=r.fat, carbs=Math.max(0,Math.round((r.kcal-P*4-fat*9)/4));
+      h+='<div class="last" style="margin-top:8px">Für Kalorien, Kohlenhydrate und Fett ist noch kein Tagesziel gesetzt – darum fehlen dort die Balken.'+
+        '<button class="btn sm primary block" style="margin-top:8px" data-action="nut-goals-calc" data-k="'+r.kcal+'" data-c="'+carbs+'" data-f="'+fat+'">Aus dem Rechner übernehmen: '+r.kcal+' kcal · KH '+carbs+' g · Fett '+fat+' g</button>'+
+        '<div class="small muted" style="margin-top:4px">Dein Proteinziel ('+r0(P)+' g) bleibt. Anpassen kannst du alles unten bei «Tagesziele».</div></div>'; }
+    else h+='<div class="last" style="margin-top:8px">Für Kalorien, Kohlenhydrate und Fett ist noch kein Tagesziel gesetzt – darum fehlen dort die Balken. Setze sie unten bei «Tagesziele» oder mit dem Rechner unter «Körper».</div>';
+  }
   if(open) h+='<div class="last" style="margin-top:8px">'+I('clock')+' '+open+(open===1?' Eintrag wartet':' Einträge warten')+' noch auf Nährwerte und '+(open===1?'ist':'sind')+' noch nicht mitgezählt. Unter «Meine Produkte» bzw. beim Barcode die Nährwerttabelle in Claude lesen lassen.</div>';
   if(est) h+='<div class="small muted" style="margin-top:6px">≈ '+est+' geschätzte'+(est===1?'r Eintrag':' Einträge')+' heute.</div>';
   h+='</div>';
@@ -1888,6 +1896,7 @@ function nutClick(b,act){
   switch(act){
     case 'nut-prev': S.nutDate=shiftDate(S.nutDate,-1); S.nutAdd=null; S.moveItem=null; S.copyMeal=null; render(); break;
     case 'nut-next': if(S.nutDate<shiftDate(today(),NUT_AHEAD)){ S.nutDate=shiftDate(S.nutDate,1); S.nutAdd=null; S.copyMeal=null; S.moveItem=null; render(); } break;
+    case 'nut-goals-calc': { const g=S.nutGoals||{}; if(S.db) dbWrite(()=>S.db.doc('settings/nutrition').set({...g, kcal:+b.dataset.k, carbs:+b.dataset.c, fat:+b.dataset.f, protein:g.protein||calcMacros(S.calc).protein, source:'rechner', goal:S.calc.goal, updated:today()})).then(ok=>ok&&toast('Tagesziele gesetzt: '+b.dataset.k+' kcal')); break; }
     case 'nut-today': S.nutDate=today(); S.nutAdd=null; S.copyMeal=null; render(); break;
     case 'nut-move': { const it=dayItems(S.nutDate).find(i=>i.id===b.dataset.id); S.moveItem=(S.moveItem&&S.moveItem.id===b.dataset.id)?null:(it?{id:it.id, meal:it.meal, date:S.nutDate}:null); render(); break; }
     case 'nut-move-meal': if(S.moveItem){ S.moveItem.meal=b.dataset.v; render(); } break;
