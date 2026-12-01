@@ -120,6 +120,7 @@ label.btn{text-align:center}
 .mini3>div{background:var(--bg);border-radius:10px;padding:8px}
 .mini3 b{display:block;font-size:17px}
 .mini3 span{display:block;font-size:12px;color:var(--muted)}
+.mini3 .track.sm{height:6px;margin:5px 0 3px;background:var(--card);border-color:var(--line)}
 .comp{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
 .comp td{padding:4px 2px;border-top:1px solid var(--line)}
 .comp td.r{text-align:right;white-space:nowrap}
@@ -317,7 +318,7 @@ async function init(){
 }
 
 /* Neue App-Version erkennen: beim Zurückkehren in die App prüfen und neu laden, wenn gerade nichts eingegeben wird */
-const APP_VERSION='19';
+const APP_VERSION='20';
 async function checkUpdate(){
   try{ const r=await fetch('version.json?'+Date.now(),{cache:'no-store'}); if(!r.ok) return; const v=(await r.json()).version;
     if(v && v!==APP_VERSION && !S.dirty && !S.saving && !$('#timer').classList.contains('show') && !S.nutAdd && !(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))) location.reload(); }catch(e){}
@@ -1604,7 +1605,11 @@ function viewNutrition(){
   h+='<div class="protein-hero"><div class="row"><span class="small muted">Protein</span><span class="spacer"></span>'+(g.protein?'<span class="small muted">'+r0(pp)+' %</span>':'')+'</div>'+
     '<div class="pbig">'+r0(t.protein)+'<span> / '+(g.protein?r0(g.protein):'–')+' g</span></div>'+
     '<div class="track big"><div class="fill" style="width:'+pp+'%"></div></div></div>';
-  h+='<div class="mini3">'+[['kcal','Kalorien','kcal'],['carbs','Kohlenhydrate','g'],['fat','Fett','g']].map(([k,l,u])=>'<div><span>'+l+'</span><b>'+r0(t[k])+(k==='kcal'?'':' g')+'</b><span>'+(g[k]?'von '+r0(g[k])+' '+u:'&nbsp;')+'</span></div>').join('')+'</div>';
+  h+='<div class="mini3">'+[['kcal','Kalorien','kcal'],['carbs','Kohlenhydrate','g'],['fat','Fett','g']].map(([k,l,u])=>{
+    const pc=g[k]?t[k]/g[k]*100:0;
+    return '<div><span>'+l+'</span><b>'+r0(t[k])+(k==='kcal'?'':' g')+'</b>'+
+      (g[k]?'<div class="track sm"><div class="fill'+(pc>110?' over':'')+'" style="width:'+Math.min(100,pc)+'%"></div></div>':'')+
+      '<span>'+(g[k]?'von '+r0(g[k])+' '+u:'&nbsp;')+'</span></div>'; }).join('')+'</div>';
   if(open) h+='<div class="last" style="margin-top:8px">'+I('clock')+' '+open+(open===1?' Eintrag wartet':' Einträge warten')+' noch auf Nährwerte und '+(open===1?'ist':'sind')+' noch nicht mitgezählt. Unter «Meine Produkte» bzw. beim Barcode die Nährwerttabelle in Claude lesen lassen.</div>';
   if(est) h+='<div class="small muted" style="margin-top:6px">≈ '+est+' geschätzte'+(est===1?'r Eintrag':' Einträge')+' heute.</div>';
   h+='</div>';
