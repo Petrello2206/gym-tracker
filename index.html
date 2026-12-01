@@ -287,7 +287,7 @@ async function init(){
   GT.onStatus(st=>{ setStatus({local:'nur auf diesem Gerät',idle:'verbunden',loading:'lädt …',saving:'speichert …',synced:'gespeichert',offline:'offline – wird später gespeichert',error:'Sync-Fehler'}[st.state]||st.state); if(S.view==='koerper') softRender(); });
   const runHash=()=>{ if(typeof handleHash==='function') handleHash(); else setTimeout(runHash,50); };
   if(document.readyState==='complete') runHash(); else window.addEventListener('load', runHash);
-  syncPlans(); loadReports(); document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'){ syncPlans(); loadReports(); checkUpdate(); } });
+  syncPlans(); loadReports(); document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'){ syncPlans(); loadReports(); checkUpdate(); } }); setInterval(()=>{ if(document.visibilityState==='visible') checkUpdate(); }, 120000); setTimeout(checkUpdate, 15000);
   if(typeof nutInit==='function') nutInit(db);
   const loadTimer = setTimeout(()=>{ if(!S.ready){ setStatus('Daten noch nicht erreichbar'); renderBanner('Die Daten sind gerade nicht erreichbar. Prüfe die Internetverbindung – die App versucht es weiter.'); } }, 10000);
   const done = key => { S.loaded[key]=true; if(Object.values(S.loaded).every(Boolean)){ S.ready=true; clearTimeout(loadTimer); renderBanner(''); } };
@@ -319,7 +319,7 @@ async function init(){
 }
 
 /* Neue App-Version erkennen: beim Zurückkehren in die App prüfen und neu laden, wenn gerade nichts eingegeben wird */
-const APP_VERSION='21';
+const APP_VERSION='22';
 async function checkUpdate(){
   try{ const r=await fetch('version.json?'+Date.now(),{cache:'no-store'}); if(!r.ok) return; const v=(await r.json()).version;
     if(v && v!==APP_VERSION && !S.dirty && !S.saving && !$('#timer').classList.contains('show') && !S.nutAdd && !(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))) location.reload(); }catch(e){}
