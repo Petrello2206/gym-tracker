@@ -1,6 +1,6 @@
 {
- "version": 1,
- "updated": "2026-11-24",
+ "version": 2,
+ "updated": "2026-12-01",
  "note": "Trainingspläne und Technik-Hinweise. Bei jeder Änderung version um 1 erhöhen – die App übernimmt die neue Version beim nächsten Start.",
  "plans": {
   "pushpull": {
@@ -191,6 +191,69 @@
        "rest": 120,
        "note": "Füsse ruhig, keine Drehung im Knie",
        "ss": null
+      },
+      {
+       "label": "8",
+       "name": "Abduktoren Maschine",
+       "note": "Beinblock 1/3 · leicht beginnen, wärmt Hüfte und Beine auf. Polster aussen am Oberschenkel, oberhalb vom Knie; Füsse auf den Rasten, langsam öffnen und schliessen",
+       "repMin": 12,
+       "repMax": 20,
+       "reps": "12–20",
+       "rest": 60,
+       "rir": "1–2",
+       "sets": 2,
+       "ss": null,
+       "home": {
+        "name": "Seitliches Beinheben liegend",
+        "reps": "15–25",
+        "repMin": 15,
+        "repMax": 25,
+        "rir": "1–2",
+        "note": "Beinblock 1/3 · seitlich liegen, oberes Bein gestreckt leicht nach hinten anheben, Fuss nicht nach oben drehen",
+        "unit": "bw"
+       }
+      },
+      {
+       "label": "9",
+       "name": "Adduktoren Maschine",
+       "note": "Beinblock 2/3 · Polster innen am Oberschenkel, oberhalb vom Knie (nicht direkt am Knie); Öffnung nur so weit wie angenehm, langsam zurück",
+       "repMin": 12,
+       "repMax": 20,
+       "reps": "12–20",
+       "rest": 60,
+       "rir": "1–2",
+       "sets": 2,
+       "ss": null,
+       "home": {
+        "name": "Adduktion seitlich liegend",
+        "reps": "15–25",
+        "repMin": 15,
+        "repMax": 25,
+        "rir": "1–2",
+        "note": "Beinblock 2/3 · seitlich liegen, oberes Bein vorne abstellen, unteres gestrecktes Bein anheben",
+        "unit": "bw"
+       }
+      },
+      {
+       "label": "10",
+       "name": "Beinpresse",
+       "note": "Beinblock 3/3 · Knie nur bis ca. 90° beugen (oder so weit die Physio freigibt); Füsse schulterbreit mittig-hoch auf der Platte, Knie zeigen Richtung Zehen, nicht nach innen fallen lassen, oben nicht durchdrücken; keine Drehung im Knie. Mit Reserve trainieren – Schmerz über der Schmerzgrenze: abbrechen",
+       "repMin": 10,
+       "repMax": 15,
+       "reps": "10–15",
+       "rest": 120,
+       "rir": "2–3",
+       "sets": 3,
+       "ss": null,
+       "home": {
+        "name": "Box-Squat Kurzhantel (Goblet)",
+        "reps": "10–15",
+        "repMin": 10,
+        "repMax": 15,
+        "rir": "2–3",
+        "note": "Beinblock 3/3 · auf die Bank absitzen (Knie ca. 90°), Kurzhantel vor der Brust, Knie über den Zehen, keine Drehung. Nur wenn das Knie stabil ist – sonst weglassen",
+        "maxKg": 22.5
+       }
       }
      ]
     },
@@ -359,6 +422,69 @@
        "rest": 120,
        "note": "Rolle oben, Seil; stehend (nicht knien)",
        "ss": null
+      },
+      {
+       "label": "8",
+       "name": "Abduktoren Maschine",
+       "note": "Beinblock 1/3 · leicht beginnen, wärmt Hüfte und Beine auf. Polster aussen am Oberschenkel, oberhalb vom Knie; Füsse auf den Rasten, langsam öffnen und schliessen",
+       "repMin": 12,
+       "repMax": 20,
+       "reps": "12–20",
+       "rest": 60,
+       "rir": "1–2",
+       "sets": 2,
+       "ss": null,
+       "home": {
+        "name": "Seitliches Beinheben liegend",
+        "reps": "15–25",
+        "repMin": 15,
+        "repMax": 25,
+        "rir": "1–2",
+        "note": "Beinblock 1/3 · seitlich liegen, oberes Bein gestreckt leicht nach hinten anheben, Fuss nicht nach oben drehen",
+        "unit": "bw"
+       }
+      },
+      {
+       "label": "9",
+       "name": "Adduktoren Maschine",
+       "note": "Beinblock 2/3 · Polster innen am Oberschenkel, oberhalb vom Knie (nicht direkt am Knie); Öffnung nur so weit wie angenehm, langsam zurück",
+       "repMin": 12,
+       "repMax": 20,
+       "reps": "12–20",
+       "rest": 60,
+       "rir": "1–2",
+       "sets": 2,
+       "ss": null,
+       "home": {
+        "name": "Adduktion seitlich liegend",
+        "reps": "15–25",
+        "repMin": 15,
+        "repMax": 25,
+        "rir": "1–2",
+        "note": "Beinblock 2/3 · seitlich liegen, oberes Bein vorne abstellen, unteres gestrecktes Bein anheben",
+        "unit": "bw"
+       }
+      },
+      {
+       "label": "10",
+       "name": "Beinpresse",
+       "note": "Beinblock 3/3 · Knie nur bis ca. 90° beugen (oder so weit die Physio freigibt); Füsse schulterbreit mittig-hoch auf der Platte, Knie zeigen Richtung Zehen, nicht nach innen fallen lassen, oben nicht durchdrücken; keine Drehung im Knie. Mit Reserve trainieren – Schmerz über der Schmerzgrenze: abbrechen",
+       "repMin": 10,
+       "repMax": 15,
+       "reps": "10–15",
+       "rest": 120,
+       "rir": "2–3",
+       "sets": 3,
+       "ss": null,
+       "home": {
+        "name": "Box-Squat Kurzhantel (Goblet)",
+        "reps": "10–15",
+        "repMin": 10,
+        "repMax": 15,
+        "rir": "2–3",
+        "note": "Beinblock 3/3 · auf die Bank absitzen (Knie ca. 90°), Kurzhantel vor der Brust, Knie über den Zehen, keine Drehung. Nur wenn das Knie stabil ist – sonst weglassen",
+        "maxKg": 22.5
+       }
       }
      ]
     }
@@ -511,6 +637,69 @@
         "repMax": 12,
         "rir": "0–1",
         "note": "Hand auf der Bank, beide Füsse am Boden (nicht auf der Bank knien); Ellbogen Richtung Hüfte",
+        "maxKg": 22.5
+       }
+      },
+      {
+       "label": "7",
+       "name": "Abduktoren Maschine",
+       "note": "Beinblock 1/3 · leicht beginnen, wärmt Hüfte und Beine auf. Polster aussen am Oberschenkel, oberhalb vom Knie; Füsse auf den Rasten, langsam öffnen und schliessen",
+       "repMin": 12,
+       "repMax": 20,
+       "reps": "12–20",
+       "rest": 60,
+       "rir": "1–2",
+       "sets": 2,
+       "ss": null,
+       "home": {
+        "name": "Seitliches Beinheben liegend",
+        "reps": "15–25",
+        "repMin": 15,
+        "repMax": 25,
+        "rir": "1–2",
+        "note": "Beinblock 1/3 · seitlich liegen, oberes Bein gestreckt leicht nach hinten anheben, Fuss nicht nach oben drehen",
+        "unit": "bw"
+       }
+      },
+      {
+       "label": "8",
+       "name": "Adduktoren Maschine",
+       "note": "Beinblock 2/3 · Polster innen am Oberschenkel, oberhalb vom Knie (nicht direkt am Knie); Öffnung nur so weit wie angenehm, langsam zurück",
+       "repMin": 12,
+       "repMax": 20,
+       "reps": "12–20",
+       "rest": 60,
+       "rir": "1–2",
+       "sets": 2,
+       "ss": null,
+       "home": {
+        "name": "Adduktion seitlich liegend",
+        "reps": "15–25",
+        "repMin": 15,
+        "repMax": 25,
+        "rir": "1–2",
+        "note": "Beinblock 2/3 · seitlich liegen, oberes Bein vorne abstellen, unteres gestrecktes Bein anheben",
+        "unit": "bw"
+       }
+      },
+      {
+       "label": "9",
+       "name": "Beinpresse",
+       "note": "Beinblock 3/3 · Knie nur bis ca. 90° beugen (oder so weit die Physio freigibt); Füsse schulterbreit mittig-hoch auf der Platte, Knie zeigen Richtung Zehen, nicht nach innen fallen lassen, oben nicht durchdrücken; keine Drehung im Knie. Mit Reserve trainieren – Schmerz über der Schmerzgrenze: abbrechen",
+       "repMin": 10,
+       "repMax": 15,
+       "reps": "10–15",
+       "rest": 120,
+       "rir": "2–3",
+       "sets": 3,
+       "ss": null,
+       "home": {
+        "name": "Box-Squat Kurzhantel (Goblet)",
+        "reps": "10–15",
+        "repMin": 10,
+        "repMax": 15,
+        "rir": "2–3",
+        "note": "Beinblock 3/3 · auf die Bank absitzen (Knie ca. 90°), Kurzhantel vor der Brust, Knie über den Zehen, keine Drehung. Nur wenn das Knie stabil ist – sonst weglassen",
         "maxKg": 22.5
        }
       }
@@ -816,6 +1005,69 @@
         "repMax": 15,
         "rir": "0–1",
         "note": "Längs auf der Bank liegen, eine Hantel beidhändig, Arme fast gestreckt hinter den Kopf",
+        "maxKg": 22.5
+       }
+      },
+      {
+       "label": "7",
+       "name": "Abduktoren Maschine",
+       "note": "Beinblock 1/3 · leicht beginnen, wärmt Hüfte und Beine auf. Polster aussen am Oberschenkel, oberhalb vom Knie; Füsse auf den Rasten, langsam öffnen und schliessen",
+       "repMin": 12,
+       "repMax": 20,
+       "reps": "12–20",
+       "rest": 60,
+       "rir": "1–2",
+       "sets": 2,
+       "ss": null,
+       "home": {
+        "name": "Seitliches Beinheben liegend",
+        "reps": "15–25",
+        "repMin": 15,
+        "repMax": 25,
+        "rir": "1–2",
+        "note": "Beinblock 1/3 · seitlich liegen, oberes Bein gestreckt leicht nach hinten anheben, Fuss nicht nach oben drehen",
+        "unit": "bw"
+       }
+      },
+      {
+       "label": "8",
+       "name": "Adduktoren Maschine",
+       "note": "Beinblock 2/3 · Polster innen am Oberschenkel, oberhalb vom Knie (nicht direkt am Knie); Öffnung nur so weit wie angenehm, langsam zurück",
+       "repMin": 12,
+       "repMax": 20,
+       "reps": "12–20",
+       "rest": 60,
+       "rir": "1–2",
+       "sets": 2,
+       "ss": null,
+       "home": {
+        "name": "Adduktion seitlich liegend",
+        "reps": "15–25",
+        "repMin": 15,
+        "repMax": 25,
+        "rir": "1–2",
+        "note": "Beinblock 2/3 · seitlich liegen, oberes Bein vorne abstellen, unteres gestrecktes Bein anheben",
+        "unit": "bw"
+       }
+      },
+      {
+       "label": "9",
+       "name": "Beinpresse",
+       "note": "Beinblock 3/3 · Knie nur bis ca. 90° beugen (oder so weit die Physio freigibt); Füsse schulterbreit mittig-hoch auf der Platte, Knie zeigen Richtung Zehen, nicht nach innen fallen lassen, oben nicht durchdrücken; keine Drehung im Knie. Mit Reserve trainieren – Schmerz über der Schmerzgrenze: abbrechen",
+       "repMin": 10,
+       "repMax": 15,
+       "reps": "10–15",
+       "rest": 120,
+       "rir": "2–3",
+       "sets": 3,
+       "ss": null,
+       "home": {
+        "name": "Box-Squat Kurzhantel (Goblet)",
+        "reps": "10–15",
+        "repMin": 10,
+        "repMax": 15,
+        "rir": "2–3",
+        "note": "Beinblock 3/3 · auf die Bank absitzen (Knie ca. 90°), Kurzhantel vor der Brust, Knie über den Zehen, keine Drehung. Nur wenn das Knie stabil ist – sonst weglassen",
         "maxKg": 22.5
        }
       }
@@ -1600,6 +1852,80 @@
    ],
    "k": "Stange im Sitzen auf die Oberschenkel legen und mit dem Zurücklegen in Position bringen.",
    "q": "barbell skull crusher form"
+  },
+  "Abduktoren Maschine": {
+   "f": [
+    "Polster aussen am Oberschenkel, knapp oberhalb vom Knie",
+    "Aufrecht sitzen, Becken fest am Polster",
+    "Langsam öffnen, kurz halten, kontrolliert zurück"
+   ],
+   "x": [
+    "Mit Schwung arbeiten",
+    "Oberkörper nach vorne kippen, um mehr Gewicht zu schaffen"
+   ],
+   "q": "hip abduction machine form"
+  },
+  "Adduktoren Maschine": {
+   "f": [
+    "Polster innen am Oberschenkel, oberhalb vom Knie",
+    "Öffnung nur so weit wie angenehm",
+    "Kontrolliert zusammenführen, langsam zurück"
+   ],
+   "x": [
+    "Polster direkt am Knie",
+    "Gewicht in der gedehnten Position fallen lassen"
+   ],
+   "q": "hip adduction machine form"
+  },
+  "Beinpresse": {
+   "f": [
+    "Rücken und Becken fest am Polster",
+    "Füsse schulterbreit, eher mittig-hoch auf der Platte",
+    "Knie zeigen Richtung Zehen, nur bis ca. 90° beugen",
+    "Oben nicht ganz durchdrücken"
+   ],
+   "x": [
+    "Knie fallen nach innen",
+    "Becken rollt unten vom Polster ab",
+    "Knie verdreht"
+   ],
+   "q": "leg press proper form knee"
+  },
+  "Seitliches Beinheben liegend": {
+   "f": [
+    "Seitlich liegen, Körper in einer Linie",
+    "Oberes Bein gestreckt leicht nach hinten anheben",
+    "Langsam absenken"
+   ],
+   "x": [
+    "Fuss nach oben drehen",
+    "Becken nach hinten kippen"
+   ],
+   "q": "side lying hip abduction"
+  },
+  "Adduktion seitlich liegend": {
+   "f": [
+    "Oberes Bein vorne abstellen",
+    "Unteres gestrecktes Bein anheben",
+    "Langsam absenken"
+   ],
+   "x": [
+    "Schwung holen"
+   ],
+   "q": "side lying hip adduction"
+  },
+  "Box-Squat Kurzhantel (Goblet)": {
+   "f": [
+    "Bank hinter dir, Kurzhantel vor der Brust",
+    "Kontrolliert auf die Bank absitzen, Knie ca. 90°",
+    "Knie über den Zehen, Gewicht auf der ganzen Fusssohle"
+   ],
+   "x": [
+    "Knie nach innen",
+    "Auf die Bank plumpsen",
+    "Drehen im Knie"
+   ],
+   "q": "goblet box squat form"
   }
  }
 }
