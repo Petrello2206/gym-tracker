@@ -111,6 +111,7 @@ svg.chart{width:100%;height:auto;display:block}
 .track{height:8px;border-radius:6px;background:var(--bg);border:1px solid var(--line);overflow:hidden;margin-top:3px}
 .fill{height:100%;background:var(--accent);border-radius:6px}
 .fill.over{background:var(--warn)}
+.fill.red{background:var(--danger)}
 label.btn{text-align:center}
 .protein-hero{margin-top:12px}
 .pbig{font-size:34px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
@@ -318,7 +319,7 @@ async function init(){
 }
 
 /* Neue App-Version erkennen: beim Zurückkehren in die App prüfen und neu laden, wenn gerade nichts eingegeben wird */
-const APP_VERSION='20';
+const APP_VERSION='21';
 async function checkUpdate(){
   try{ const r=await fetch('version.json?'+Date.now(),{cache:'no-store'}); if(!r.ok) return; const v=(await r.json()).version;
     if(v && v!==APP_VERSION && !S.dirty && !S.saving && !$('#timer').classList.contains('show') && !S.nutAdd && !(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))) location.reload(); }catch(e){}
@@ -1608,7 +1609,7 @@ function viewNutrition(){
   h+='<div class="mini3">'+[['kcal','Kalorien','kcal'],['carbs','Kohlenhydrate','g'],['fat','Fett','g']].map(([k,l,u])=>{
     const pc=g[k]?t[k]/g[k]*100:0;
     return '<div><span>'+l+'</span><b>'+r0(t[k])+(k==='kcal'?'':' g')+'</b>'+
-      (g[k]?'<div class="track sm"><div class="fill'+(pc>110?' over':'')+'" style="width:'+Math.min(100,pc)+'%"></div></div>':'')+
+      (g[k]?'<div class="track sm"><div class="fill'+(pc>=110?' red':'')+'" style="width:'+Math.min(100,pc)+'%"></div></div>':'')+
       '<span>'+(g[k]?'von '+r0(g[k])+' '+u:'&nbsp;')+'</span></div>'; }).join('')+'</div>';
   if(open) h+='<div class="last" style="margin-top:8px">'+I('clock')+' '+open+(open===1?' Eintrag wartet':' Einträge warten')+' noch auf Nährwerte und '+(open===1?'ist':'sind')+' noch nicht mitgezählt. Unter «Meine Produkte» bzw. beim Barcode die Nährwerttabelle in Claude lesen lassen.</div>';
   if(est) h+='<div class="small muted" style="margin-top:6px">≈ '+est+' geschätzte'+(est===1?'r Eintrag':' Einträge')+' heute.</div>';
