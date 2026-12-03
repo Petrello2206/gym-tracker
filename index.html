@@ -319,7 +319,7 @@ async function init(){
 }
 
 /* Neue App-Version erkennen: beim Zurückkehren in die App prüfen und neu laden, wenn gerade nichts eingegeben wird */
-const APP_VERSION='24';
+const APP_VERSION='25';
 async function checkUpdate(){
   try{ const r=await fetch('version.json?'+Date.now(),{cache:'no-store'}); if(!r.ok) return; const v=(await r.json()).version;
     if(v && v!==APP_VERSION && !S.dirty && !S.saving && !$('#timer').classList.contains('show') && !S.nutAdd && !(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))) location.reload(); }catch(e){}
@@ -753,7 +753,33 @@ function progressionHint(ex, last){
 }
 
 /* ---------------- Rendering ---------------- */
+/* Zurück-Taste des Handys: jede Seite (Tab, Übungsvorschau, Technik, Bericht, Erfassen) ist ein Verlaufseintrag.
+   Zurück führt zur vorherigen Seite; erst auf der Startseite schliesst Zurück die App. */
+const NAV={keys:[], snaps:[], i:0, skip:0};
+function navSnap(){ return {view:S.view, preview:S.view==='training'&&!S.active?S.preview||null:null, techDay:S.view==='technik'?S.techDay:null, reportId:S.view==='bericht'?S.reportId:null,
+  nutAdd:S.view==='ernaehrung'&&!!S.nutAdd, sub:S.view==='ernaehrung'&&!!(S.moveItem||S.copyMeal)}; }
+function navKey(n){ return [n.view,n.preview,n.techDay,n.reportId,n.nutAdd?1:0,n.sub?1:0].join('|'); }
+function navTrack(){
+  const sn=navSnap(), k=navKey(sn);
+  if(!NAV.keys.length){ NAV.keys=[k]; NAV.snaps=[sn]; NAV.i=0; try{ history.replaceState({gtNav:0},'',location.href); }catch(e){} return; }
+  if(k===NAV.keys[NAV.i]){ NAV.snaps[NAV.i]=sn; return; }
+  const j=NAV.keys.lastIndexOf(k, NAV.i-1);
+  if(j>=0){ NAV.skip++; history.go(j-NAV.i); NAV.i=j; NAV.snaps[j]=sn; NAV.keys.length=j+1; NAV.snaps.length=j+1; return; }
+  NAV.keys.length=NAV.i+1; NAV.snaps.length=NAV.i+1; NAV.keys.push(k); NAV.snaps.push(sn); NAV.i++;
+  try{ history.pushState({gtNav:NAV.i},'',location.href); }catch(e){}
+}
+window.addEventListener('popstate', ev=>{
+  if(NAV.skip){ NAV.skip--; return; }
+  const i=ev.state&&typeof ev.state.gtNav==='number'?ev.state.gtNav:0, sn=NAV.snaps[i]||{view:'training'};
+  NAV.i=Math.min(i, NAV.keys.length-1);
+  S.view=sn.view; if(sn.view==='training'&&!S.active) S.preview=sn.preview;
+  if(sn.techDay) S.techDay=sn.techDay; if(sn.reportId) S.reportId=sn.reportId;
+  if(!sn.nutAdd) S.nutAdd=null; if(!sn.sub){ S.moveItem=null; S.copyMeal=null; }
+  if(sn.view!=='training'||S.active) {} else if(!sn.preview) S.preview=null;
+  render(); window.scrollTo(0,0);
+});
 function render(){
+  try{ navTrack(); }catch(e){}
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on', b.dataset.view===(S.view==='technik'||S.view==='bericht'?'training':S.view)));
   const m=$('#main');
   if(S.offline){ m.innerHTML='<div class="card"><h2>Speicher nicht verfügbar</h2><p class="muted">Öffne die App über deinen Claude-Link und melde dich an. Ohne Anmeldung kann nichts gespeichert werden.</p></div>'; return; }
@@ -1877,11 +1903,11 @@ function handleHash(){
   const h=location.hash.slice(1); if(!h) return;
   const q=new URLSearchParams(h);
   if(q.get('setup')){
-    history.replaceState(null,'',location.pathname);
+    history.replaceState(history.state,'',location.pathname);
     GT.connect(q.get('setup'), q.get('t')||'').then(()=>toast('Mit Google verbunden')).catch(e=>{ renderBanner('Verbindung fehlgeschlagen: '+esc(e.message||e)+'. Prüfe den Einrichtungslink.'); });
   }
   if(q.get('add')){
-    history.replaceState(null,'',location.pathname);
+    history.replaceState(history.state,'',location.pathname);
     let P=null; try{ P=JSON.parse(q.get('add')); }catch(e){}
     if(!P){ toast('Übernahme fehlgeschlagen'); return; }
     let aw=null; try{ aw=JSON.parse(localStorage.getItem('gt-await')||'null'); }catch(e){}
