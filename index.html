@@ -319,7 +319,7 @@ async function init(){
 }
 
 /* Neue App-Version erkennen: beim Zurückkehren in die App prüfen und neu laden, wenn gerade nichts eingegeben wird */
-const APP_VERSION='23';
+const APP_VERSION='24';
 async function checkUpdate(){
   try{ const r=await fetch('version.json?'+Date.now(),{cache:'no-store'}); if(!r.ok) return; const v=(await r.json()).version;
     if(v && v!==APP_VERSION && !S.dirty && !S.saving && !$('#timer').classList.contains('show') && !S.nutAdd && !(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))) location.reload(); }catch(e){}
@@ -335,6 +335,8 @@ function applyPlanToActive(){
     else { a.entries.push({ name:e.name, label:e.label, ss:e.ss||null, sets:e.sets, reps:e.reps, repMin:e.repMin, repMax:e.repMax, unit:e.unit||null, maxKg:e.maxKg||null,
       rir:e.rir, rest:e.rest, note:e.note||'', log:Array.from({length:e.sets},()=>({kg:null,reps:null,rir:null,done:false})) }); ch=true; }
   });
+  const names=ex.map(e=>e.name), before=a.entries.length;
+  a.entries=a.entries.filter(x=>names.includes(x.name)||x.log.some(l=>l.done)); if(a.entries.length!==before) ch=true;
   if(ch){ const o=ex.map(e=>e.name), ix=n=>{ const i=o.indexOf(n); return i<0?999:i; }; a.entries.sort((x,y)=>ix(x.name)-ix(y.name)); scheduleSave(); }
 }
 /* Trainingspläne aus dem Repository (plans.json) übernehmen, wenn dort eine neuere Version liegt */

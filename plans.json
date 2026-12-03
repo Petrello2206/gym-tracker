@@ -1,6 +1,6 @@
 {
- "version": 3,
- "updated": "2026-12-01",
+ "version": 4,
+ "updated": "2026-12-03",
  "note": "Trainingspläne und Technik-Hinweise. Bei jeder Änderung version um 1 erhöhen – die App übernimmt die neue Version beim nächsten Start.",
  "plans": {
   "pushpull": {
@@ -401,14 +401,14 @@
       },
       {
        "label": "6",
-       "name": "Bizeps-Maschine",
+       "name": "Scott-Curls Kurzhantel (Schrägbank)",
        "sets": 3,
        "reps": "10–15",
        "repMin": 10,
        "repMax": 15,
        "rir": "0–1",
        "rest": 120,
-       "note": "",
+       "note": "Ersatz für die Bizeps-Maschine · einarmig: Schrägbank steil (ca. 60–70°), Oberarm auf die Rückenlehne legen, unten fast ganz strecken, kontrolliert ablassen",
        "ss": null
       },
       {
@@ -857,8 +857,8 @@
         "note": "Block 2 · Rolle unten"
        },
        "label": "6",
-       "name": "Bizeps-Maschine",
-       "note": "",
+       "name": "Scott-Curls Kurzhantel (Schrägbank)",
+       "note": "Ersatz für die Bizeps-Maschine · einarmig: Schrägbank steil (ca. 60–70°), Oberarm auf die Rückenlehne legen, unten fast ganz strecken, kontrolliert ablassen",
        "repMax": 15,
        "repMin": 10,
        "reps": "10–15",
@@ -1479,16 +1479,6 @@
    "k": "Stabil auf beiden Beinen stehen, Knie locker (nicht durchgedrückt), keine Drehung im Knie.",
    "q": "bayesian cable curl form"
   },
-  "Bizeps-Maschine": {
-   "f": [
-    "Oberarme fest auf dem Polster",
-    "Ganz strecken, oben zusammendrücken"
-   ],
-   "x": [
-    "Unten nicht ganz strecken"
-   ],
-   "q": "preacher curl machine form"
-  },
   "Bizepscurls Kabel (Stange)": {
    "f": [
     "Rolle unten, Ellbogen am Körper",
@@ -1926,6 +1916,19 @@
     "Drehen im Knie"
    ],
    "q": "goblet box squat form"
+  },
+  "Scott-Curls Kurzhantel (Schrägbank)": {
+   "f": [
+    "Schrägbank steil stellen, Brust an die Lehne, Oberarm flach auf der Lehne",
+    "Unten fast ganz strecken, ohne abzulegen",
+    "Hoch bis kurz vor die Senkrechte, langsam ablassen"
+   ],
+   "x": [
+    "Oberarm hebt von der Lehne ab",
+    "Gewicht unten fallen lassen",
+    "Mit dem Oberkörper Schwung holen"
+   ],
+   "q": "single arm dumbbell preacher curl incline bench"
   }
  }
 }
