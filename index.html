@@ -319,7 +319,7 @@ async function init(){
 }
 
 /* Neue App-Version erkennen: beim Zurückkehren in die App prüfen und neu laden, wenn gerade nichts eingegeben wird */
-const APP_VERSION='30';
+const APP_VERSION='31';
 async function checkUpdate(){
   try{ const r=await fetch('version.json?'+Date.now(),{cache:'no-store'}); if(!r.ok) return; const v=(await r.json()).version;
     if(v && v!==APP_VERSION && !S.dirty && !S.saving && !$('#timer').classList.contains('show') && !S.nutAdd && !(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))) location.reload(); }catch(e){}
@@ -1919,7 +1919,12 @@ function openProduct(code){
     if(!S.nutAdd||S.nutAdd.code!==code) return;
     if(p){ S.products[code]=p; dbWrite(()=>S.db.doc('products/'+code).set(p)); if(S.pending[code]) dbWrite(()=>S.db.doc('pending/'+code).delete()); }
     S.nutAdd={...S.nutAdd, mode:'product', grams:(p&&p.serving)||'', msg:'', offline:!p&&lookupOFF.err}; render();
-    toast(p?'Gefunden: '+(p.name||code):lookupOFF.err?'Barcode konnte nicht geprüft werden':'Barcode nicht gefunden');
+    if(p){ toast('Gefunden: '+(p.name||code)); return; }
+    if(lookupOFF.err){ toast('Barcode konnte nicht geprüft werden'); return; }
+    // nicht in Open Food Facts → direkt in Claude schätzen / Nährwerttabelle lesen
+    toast('Barcode nicht gefunden – öffne Claude …');
+    const w=openEstimator(code);
+    if(!w){ S.nutAdd.msg='Claude konnte nicht automatisch geöffnet werden – tippe auf «Nährwerttabelle in Claude lesen».'; render(); }
   });
 }
 /* Open Food Facts direkt abfragen (Daten: ODbL) */
@@ -1939,7 +1944,7 @@ async function lookupOFF(code){
 /* Übergabe an die Schätz-App in Claude */
 function openEstimator(code){
   try{ localStorage.setItem('gt-await', JSON.stringify({code:code||null, meal:(S.nutAdd&&S.nutAdd.meal)||defaultMeal(), at:Date.now()})); }catch(e){}
-  window.open(ESTIMATOR_URL, '_blank');
+  return window.open(ESTIMATOR_URL, '_blank');
 }
 function itemsWithBarcode(code){ const out=[]; Object.keys(S.nut||{}).forEach(d=>dayItems(d).forEach(i=>{ if(i.barcode===code) out.push({...i,date:d}); })); return out; }
 function handleHash(){
