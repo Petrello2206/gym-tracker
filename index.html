@@ -326,7 +326,7 @@ async function init(){
 }
 
 /* Neue App-Version erkennen: beim Zurückkehren in die App prüfen und neu laden, wenn gerade nichts eingegeben wird */
-const APP_VERSION='34';
+const APP_VERSION='35';
 async function checkUpdate(){
   try{ const r=await fetch('version.json?'+Date.now(),{cache:'no-store'}); if(!r.ok) return; const v=(await r.json()).version;
     if(v && v!==APP_VERSION && !S.dirty && !S.saving && !$('#timer').classList.contains('show') && !S.nutAdd && !(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))) location.reload(); }catch(e){}
@@ -433,7 +433,10 @@ function cycleInfo(iso){
   const ph=PHASES.find(p=>week>=p.from&&week<=p.to) || {key:'done', name:'Zyklus abgeschlossen'};
   return {week, start:st, key:ph.key, name:ph.name, deload:!!ph.deload, block2:week>=8&&week<=16, done:week>16};
 }
-const curLoc=()=>S.settings.location==='home'?'home':'gym';
+const curLoc=()=>S.settings.location==='home'?'home':S.settings.location==='gym2'?'gym2':'gym';
+/* Anderes Studio: andere Maschinen → eigener Verlauf; Fortschritt und Vorschläge im Hauptstudio bleiben unverfälscht */
+const locGroup=l=>l==='gym2'?'gym2':'main';
+const activeLoc=()=>S.active&&S.active.location||curLoc();
 function applyCycle(e, info, loc){
   let x={...e};
   if((loc||curLoc())==='home' && e.home){ x={...x, ...e.home, gymName:e.name}; delete x.block2; delete x.home; }
@@ -671,9 +674,9 @@ function parseRir(r){ const m=String(r??'').match(/\d+/g); if(!m) return 1; cons
 function stepFor(kg){ return kg>=20?2.5:1; }
 function roundKg(kg){ const st=stepFor(kg); return Math.max(st, Math.round(kg/st)*st); }
 function sessionsFor(name, excludeId){
-  const out=[];
+  const out=[], g=locGroup(activeLoc());
   for(const w of doneWorkouts()){
-    if(w.id===excludeId) continue;
+    if(w.id===excludeId || locGroup(w.location)!==g) continue;
     const e=(w.entries||[]).find(x=>x.name===name); if(!e) continue;
     const sets=(e.log||[]).filter(s=>s.done&&s.reps&&(s.kg||e.unit==='bw'||e.unit==='band')); if(!sets.length) continue;
     out.push({date:w.date, reps:e.reps, repMin:e.repMin, repMax:e.repMax, sets});
@@ -752,8 +755,9 @@ function recoHtml(r,unit){
 }
 
 function lastFor(name, excludeId){
+  const g=locGroup(activeLoc());
   for(const w of doneWorkouts()){
-    if(w.id===excludeId) continue;
+    if(w.id===excludeId || locGroup(w.location)!==g) continue;
     const e=(w.entries||[]).find(x=>x.name===name);
     if(e){ const sets=(e.log||[]).filter(s=>s.done && s.reps); if(sets.length) return {w, e, sets}; }
   }
@@ -874,7 +878,8 @@ function viewPreview(){
   const info=cycleInfo(), exs=dayExercises(day,info), dd={exercises:exs};
   const sets=exs.reduce((a,e)=>a+(e.sets||0),0);
   let h='<div class="card"><div class="row"><button class="btn sm" data-action="preview-back">'+I('left')+'</button><div style="flex:1"><h2 style="margin:0">'+esc(day.name)+'</h2><div class="small muted">'+exs.length+' Übungen · '+sets+' Sätze · ca. '+estMinutes(dd)+' min'+(info&&!info.pre?' · Woche '+info.week:'')+'</div></div></div>'+
-    '<div class="seg" style="margin:12px 0 0"><button data-action="loc" data-loc="gym" class="'+(curLoc()==='gym'?'on':'')+'">'+I('dumbbell')+' Gym</button><button data-action="loc" data-loc="home" class="'+(curLoc()==='home'?'on':'')+'">'+I('home')+' Zuhause</button></div>'+
+    '<div class="seg" style="margin:12px 0 0"><button data-action="loc" data-loc="gym" class="'+(curLoc()==='gym'?'on':'')+'">'+I('dumbbell')+' Gym</button><button data-action="loc" data-loc="gym2" class="'+(curLoc()==='gym2'?'on':'')+'">'+I('dumbbell')+' Anderes</button><button data-action="loc" data-loc="home" class="'+(curLoc()==='home'?'on':'')+'">'+I('home')+' Zuhause</button></div>'+
+    (curLoc()==='gym2'?'<div class="small muted" style="margin-top:6px">Anderes Studio: gleiche Übungen, aber eigener Verlauf – zählt nicht in deinen Fortschritt im Hauptstudio. Nach dem Training springt die App wieder auf «Gym».</div>':'')+
     (curLoc()==='home'?'<div class="small muted" style="margin-top:6px">Zuhause: Flachbank, Klimmzugstange, Langhantel bis 47,5 kg, Kurzhanteln bis 22,5 kg.</div>':'')+
     (info&&info.deload?'<div class="last" style="margin-top:8px">Deload-Woche: halbe Satzzahl, 3 Wiederholungen Reserve. Gewichte wie zuletzt oder leicht weniger.</div>':'')+
     '<button class="btn block" style="margin-top:10px" data-action="technik" data-day="'+esc(day.id)+'">'+I('book')+' Technik & Ausführung ansehen</button>'+
@@ -967,6 +972,7 @@ function viewActive(){
 function exerciseSeries(name){
   const pts=[];
   doneWorkouts().slice().reverse().forEach(w=>{
+    if(w.location==='gym2') return;
     const e=(w.entries||[]).find(x=>x.name===name); if(!e) return;
     const sets=(e.log||[]).filter(s=>s.done&&s.kg&&s.reps); if(!sets.length) return;
     pts.push({date:w.date, e1:Math.max(...sets.map(s=>e1rm(s.kg,s.reps))), kg:Math.max(...sets.map(s=>s.kg)),
@@ -1014,11 +1020,11 @@ function viewProgress(){
   h+='<div class="card"><h2>Verlauf</h2>'+ws.slice(0,40).map(w=>{
     const sets=(w.entries||[]).reduce((n,e)=>n+(e.log||[]).filter(s=>s.done).length,0);
     const vol=(w.entries||[]).reduce((n,e)=>n+(e.log||[]).filter(s=>s.done&&s.kg&&s.reps).reduce((m,s)=>m+s.kg*s.reps,0),0);
-    let d='<details class="wk"'+(S.confirm==='del:'+w.id?' open':'')+'><summary><span style="width:96px" class="small">'+fmtDate(w.date)+'</span><div style="flex:1;min-width:0"><b>'+esc(w.dayName)+'</b><div class="small muted">'+sets+' Sätze'+(w.durationSec?' · '+fmtMin(w.durationSec):'')+' · '+Math.round(vol).toLocaleString('de-CH')+' kg'+(w.cycleWeek?' · W'+w.cycleWeek:'')+'</div></div></summary>';
+    let d='<details class="wk"'+(S.confirm==='del:'+w.id?' open':'')+'><summary><span style="width:96px" class="small">'+fmtDate(w.date)+'</span><div style="flex:1;min-width:0"><b>'+esc(w.dayName)+'</b>'+(w.location==='gym2'?' <span class="badge">Anderes Studio</span>':w.location==='home'?' <span class="badge">Zuhause</span>':'')+'<div class="small muted">'+sets+' Sätze'+(w.durationSec?' · '+fmtMin(w.durationSec):'')+' · '+Math.round(vol).toLocaleString('de-CH')+' kg'+(w.cycleWeek?' · W'+w.cycleWeek:'')+'</div></div></summary>';
     d+='<div class="small" style="margin-top:6px">'+(w.entries||[]).map(e=>{ const s=(e.log||[]).filter(x=>x.done); if(e.skipped && !s.length) return '<div style="padding:2px 0"><b>'+esc(e.name)+'</b> <span class="muted">übersprungen'+(e.skipReason?' ('+esc(e.skipReason)+')':'')+'</span></div>';
       return s.length?'<div style="padding:2px 0"><b>'+esc(e.name)+'</b> <span class="muted">'+s.map(x=>fmtKg(x.kg)+'×'+x.reps+(x.rir!=null&&x.rir!==''?' @'+x.rir:'')).join(', ')+(e.skipped?' · danach übersprungen'+(e.skipReason?' ('+esc(e.skipReason)+')':''):'')+'</span></div>':''; }).join('')+(w.note?'<div class="muted" style="margin-top:4px">'+I('note')+' '+esc(w.note)+'</div>':'')+'</div>';
     d+= S.confirm==='del:'+w.id ? '<div class="confirm">Dieses Training löschen?<div class="row" style="margin-top:8px"><button class="btn sm danger" data-action="del-yes" data-id="'+esc(w.id)+'">Löschen</button><button class="btn sm" data-action="confirm-no">Abbrechen</button></div></div>'
-      : '<div class="row" style="margin-top:6px"><button class="btn sm danger" data-action="del" data-id="'+esc(w.id)+'">Löschen</button></div>';
+      : '<div class="row" style="margin-top:6px">'+(w.location!=='home'?'<button class="btn sm" data-action="wloc" data-id="'+esc(w.id)+'">'+(w.location==='gym2'?'Als Hauptstudio markieren':'War anderes Studio')+'</button>':'')+'<span class="spacer"></span><button class="btn sm danger" data-action="del" data-id="'+esc(w.id)+'">Löschen</button></div>';
     return d+'</details>';
   }).join('')+'</div>';
   h+='<div class="card"><h3>Datensicherung</h3><p class="small muted" style="margin:6px 0 10px">Kopiert alle Sätze als CSV (z. B. zum Einfügen in deine Tabelle).</p><button class="btn sm" data-action="copycsv">CSV kopieren</button></div>';
@@ -1029,7 +1035,7 @@ function viewProgress(){
 function exSeriesAny(name){
   const pts=exerciseSeries(name).map(p=>({x:p.date, y:p.e1, sets:p.sets}));
   if(pts.length) return {pts, unit:'kg', label:'e1RM'};
-  const r=[]; doneWorkouts().slice().reverse().forEach(w=>{ const e=(w.entries||[]).find(x=>x.name===name); if(!e) return;
+  const r=[]; doneWorkouts().slice().reverse().forEach(w=>{ if(w.location==='gym2') return; const e=(w.entries||[]).find(x=>x.name===name); if(!e) return;
     const sets=(e.log||[]).filter(s=>s.done&&s.reps); if(sets.length) r.push({x:w.date, y:Math.max(...sets.map(s=>+s.reps)), sets}); });
   return {pts:r, unit:'Wdh.', label:'beste Wiederholungen'};
 }
@@ -1047,7 +1053,7 @@ function chartSVG(pts, W, H, mini){
   return '<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Verlauf">'+g+'<path d="'+path+'" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"/>'+pts.map((p,i)=>'<circle cx="'+x(i)+'" cy="'+y(p.y)+'" r="3.5" fill="var(--accent)"/>').join('')+'</svg>';
 }
 function viewExerciseList(ws){
-  const trained=new Set(ws.flatMap(w=>(w.entries||[]).filter(e=>(e.log||[]).some(s=>s.done)).map(e=>e.name)));
+  const trained=new Set(ws.filter(w=>w.location!=='gym2').flatMap(w=>(w.entries||[]).filter(e=>(e.log||[]).some(s=>s.done)).map(e=>e.name)));
   if(!trained.size) return '';
   const plan=S.plans&&S.plans[currentPlanId()], groups=[], used=new Set();
   (plan?plan.days:[]).forEach(d=>{
@@ -1342,6 +1348,7 @@ async function finishWorkout(){
   const a=S.active; if(!a) return;
   a.entries.forEach(e=>{ e.log=e.log.filter(s=>s.done); });
   a.status='done'; a.finishedAt=new Date().toISOString(); a.durationSec=elapsedSec(a); S.confirm=null;
+  if(a.location==='gym2' && S.settings.location==='gym2'){ S.settings.location='gym'; if(S.db) dbWrite(()=>S.db.doc('settings/app').set({...S.settings, location:'gym'})); }
   clearTimeout(scheduleSave._t);
   const doneSets=a.entries.reduce((n,e)=>n+e.log.filter(s=>s.done).length,0);
   const ok = await (async()=>{ S.saving=true; const d={...a, updatedAt:new Date().toISOString()}; delete d.id; const r=await dbWrite(()=>S.db.doc('workouts/'+a.id).set(d)); S.saving=false; return r; })();
@@ -1447,7 +1454,7 @@ document.addEventListener('click', ev=>{
     case 'sync-off': if(confirmTwice(b,'Wirklich trennen?')){ GT.disconnect(); render(); } break;
     case 'export': { const blob=new Blob([JSON.stringify(GT.exportAll())],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='gym-tracker-'+today()+'.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),5000); break; }
     case 'calc-apply': { const r=calcMacros(S.calc); if(r&&S.db) dbWrite(()=>S.db.doc('settings/nutrition').set({kcal:r.kcal, protein:r.protein, carbs:r.carbs, fat:r.fat, source:'rechner', goal:S.calc.goal, updated:today()})).then(ok=>ok&&toast('Tagesziele übernommen: '+r.kcal+' kcal · '+r.protein+' g Protein')); break; }
-    case 'loc': { const v=b.dataset.loc==='home'?'home':'gym'; S.settings.location=v; render(); if(S.db) dbWrite(()=>S.db.doc('settings/app').set({...S.settings, location:v})); break; }
+    case 'loc': { const v=['home','gym2'].includes(b.dataset.loc)?b.dataset.loc:'gym'; S.settings.location=v; render(); if(S.db) dbWrite(()=>S.db.doc('settings/app').set({...S.settings, location:v})); break; }
     case 'technik': S.techDay=b.dataset.day; S.view='technik'; render(); window.scrollTo(0,0); break;
     case 'tech-back': S.view='training'; render(); window.scrollTo(0,0); break;
     case 'preview-back': S.preview=null; render(); window.scrollTo(0,0); break;
@@ -1466,6 +1473,8 @@ document.addEventListener('click', ev=>{
     case 'cancel-yes': cancelWorkout(); break;
     case 'confirm-no': S.confirm=null; render(); break;
     case 'del': S.confirm='del:'+b.dataset.id; render(); break;
+    case 'wloc': { const w=S.workouts.find(x=>x.id===b.dataset.id); if(!w||!S.db) break; const v=w.location==='gym2'?'gym':'gym2'; w.location=v; render();
+      dbWrite(()=>S.db.doc('workouts/'+w.id).update({location:v})).then(ok=>ok&&toast(v==='gym2'?'Als anderes Studio markiert – zählt nicht mehr im Fortschritt':'Zählt wieder im Fortschritt')); break; }
     case 'del-yes': { const id=b.dataset.id; S.confirm=null; dbWrite(()=>S.db.doc('workouts/'+id).delete()).then(ok=>ok&&toast('Gelöscht')); break; }
     case 'copycsv': copyCsv(); break;
     case 'timer-add': T.end+=15000; T.beeped=false; T.lastN=0; schedTimer(); $('#timer').classList.remove('over'); tick(); break;
