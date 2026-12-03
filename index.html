@@ -319,7 +319,7 @@ async function init(){
 }
 
 /* Neue App-Version erkennen: beim Zurückkehren in die App prüfen und neu laden, wenn gerade nichts eingegeben wird */
-const APP_VERSION='26';
+const APP_VERSION='27';
 async function checkUpdate(){
   try{ const r=await fetch('version.json?'+Date.now(),{cache:'no-store'}); if(!r.ok) return; const v=(await r.json()).version;
     if(v && v!==APP_VERSION && !S.dirty && !S.saving && !$('#timer').classList.contains('show') && !S.nutAdd && !(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))) location.reload(); }catch(e){}
@@ -1341,11 +1341,18 @@ function notifyDone(){
     navigator.serviceWorker.ready.then(r=>r.showNotification('Pause vorbei', {body:T.next||'Weiter mit dem nächsten Satz', tag:'gt-timer', renotify:true, silent:false,
       vibrate:[300,120,300,120,300], icon:'icons/icon-192.png', badge:'icons/icon-192.png'})).catch(()=>{}); }catch(_){}
 }
+/* Laufender Timer in Statusleiste und Sperrbildschirm: stille Benachrichtigung, alle 5 s aktualisiert */
+function notifyRun(){
+  try{ if(T.beeped || !('Notification' in window) || Notification.permission!=='granted' || !navigator.serviceWorker) return;
+    T.lastN=Date.now(); const left=Math.max(0,(T.end-Date.now())/1000), endT=new Date(T.end).toLocaleTimeString('de-CH',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+    navigator.serviceWorker.ready.then(r=>{ if(T.beeped) return; return r.showNotification('Pause · noch '+fmtTime(left), {body:'Fertig um '+endT+' · '+(T.next||''), tag:'gt-timer', renotify:false, silent:true,
+      requireInteraction:true, timestamp:T.end, icon:'icons/icon-192.png', badge:'icons/icon-192.png'}); }).catch(()=>{}); }catch(_){}
+}
 function clearNotify(){ try{ navigator.serviceWorker&&navigator.serviceWorker.ready.then(r=>r.getNotifications({tag:'gt-timer'})).then(ns=>ns&&ns.forEach(n=>n.close())).catch(()=>{}); }catch(_){} }
 function timerDone(){
   if(T.beeped) return; T.beeped=true; $('#timer').classList.add('over'); beep();
   try{ navigator.vibrate && navigator.vibrate([200,100,200]); }catch(_){}
-  if(document.visibilityState!=='visible') notifyDone();
+  if(document.visibilityState!=='visible') notifyDone(); else clearNotify();
 }
 function schedTimer(){ clearTimeout(T.to); const ms=T.end-Date.now(); if(ms>0) T.to=setTimeout(timerDone, ms); }
 /* Bildschirm bleibt während eines Trainings an, damit die App offen bleibt */
@@ -1355,11 +1362,11 @@ function keepAwake(){
     else if(!S.active && T.wl){ T.wl.release(); T.wl=null; }
   }catch(_){}
 }
-document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'){ clearNotify(); keepAwake(); if($('#timer').classList.contains('show')) tick(); } });
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'){ if(T.beeped||!$('#timer').classList.contains('show')) clearNotify(); keepAwake(); if($('#timer').classList.contains('show')) tick(); } });
 function startTimer(e){
   askNotify();
   try{ if(!T.ctx){ const AC=window.AudioContext||window.webkitAudioContext; if(AC) T.ctx=new AC(); } if(T.ctx&&T.ctx.state==='suspended') T.ctx.resume(); }catch(_){}
-  T.end=Date.now()+(e.rest||90)*1000; T.beeped=false; schedTimer();
+  T.end=Date.now()+(e.rest||90)*1000; T.beeped=false; T.lastN=0; schedTimer();
   T.next = e.ss ? 'Weiter mit '+e.ss+'a' : 'Weiter: '+e.name;
   $('#timerL').textContent = e.ss ? 'Pause · Supersatz '+e.ss+' – danach wieder '+e.ss+'a' : 'Pause · '+e.name;
   $('#timer').classList.add('show'); $('#timer').classList.remove('over');
@@ -1369,6 +1376,7 @@ function tick(){
   const left=(T.end-Date.now())/1000;
   $('#timerT').textContent = left>=0 ? fmtTime(left) : '+'+fmtTime(-left);
   if(left<=0 && !T.beeped) timerDone();
+  else if(!T.beeped && Date.now()-(T.lastN||0)>=5000) notifyRun();
   if(left<-120) stopTimer();
 }
 function beep(){ try{ if(!T.ctx) return; const o=T.ctx.createOscillator(), g=T.ctx.createGain(); o.frequency.value=880; g.gain.value=0.15; o.connect(g); g.connect(T.ctx.destination); o.start(); o.stop(T.ctx.currentTime+0.35); }catch(_){} }
@@ -1419,7 +1427,7 @@ document.addEventListener('click', ev=>{
     case 'del': S.confirm='del:'+b.dataset.id; render(); break;
     case 'del-yes': { const id=b.dataset.id; S.confirm=null; dbWrite(()=>S.db.doc('workouts/'+id).delete()).then(ok=>ok&&toast('Gelöscht')); break; }
     case 'copycsv': copyCsv(); break;
-    case 'timer-add': T.end+=15000; T.beeped=false; schedTimer(); $('#timer').classList.remove('over'); tick(); break;
+    case 'timer-add': T.end+=15000; T.beeped=false; T.lastN=0; schedTimer(); $('#timer').classList.remove('over'); tick(); break;
     case 'ss-swap': { const a=S.active, ss=b.dataset.ss; a.ssSwap={...(a.ssSwap||{})}; a.ssSwap[ss]=!a.ssSwap[ss]; swapSS(a.entries, ss); if(S.unlocked) S.unlocked.clear(); scheduleSave(); render(); break; }
     case 'timer-stop': stopTimer(); break;
   }
