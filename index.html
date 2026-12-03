@@ -326,7 +326,7 @@ async function init(){
 }
 
 /* Neue App-Version erkennen: beim Zurückkehren in die App prüfen und neu laden, wenn gerade nichts eingegeben wird */
-const APP_VERSION='33';
+const APP_VERSION='34';
 async function checkUpdate(){
   try{ const r=await fetch('version.json?'+Date.now(),{cache:'no-store'}); if(!r.ok) return; const v=(await r.json()).version;
     if(v && v!==APP_VERSION && !S.dirty && !S.saving && !$('#timer').classList.contains('show') && !S.nutAdd && !(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))) location.reload(); }catch(e){}
@@ -999,7 +999,8 @@ function viewCycle(){
         (possible?'<span>Bisher: <b>'+pastDone+' / '+possible+'</b> Trainings ('+Math.round(pastDone/possible*100)+' %)</span>':'')+'</div>';
     }
   }
-  h+='<details style="margin-top:10px"><summary class="small muted">Zyklus-Start ändern</summary><form id="cycleForm" class="row" style="margin-top:8px"><input type="date" name="start" value="'+esc(st||mondayOf(today()))+'" style="flex:1;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px"><button class="btn sm">Speichern</button></form><p class="small muted">Wird auf den Montag der gewählten Woche gesetzt.</p></details>';
+  const started=st && doneWorkouts().some(w=>w.date>=st);
+  if(!started) h+='<details style="margin-top:10px"><summary class="small muted">Zyklus-Start ändern</summary><form id="cycleForm" class="row" style="margin-top:8px"><input type="date" name="start" value="'+esc(st||mondayOf(today()))+'" style="flex:1;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px"><button class="btn sm">Speichern</button></form><p class="small muted">Wird auf den Montag der gewählten Woche gesetzt.</p></details>';
   return h+'</div>';
 }
 function viewProgress(){
