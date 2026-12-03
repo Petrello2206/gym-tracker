@@ -1,5 +1,5 @@
 {
- "version": 5,
+ "version": 6,
  "updated": "2026-12-03",
  "note": "Trainingspläne und Technik-Hinweise. Bei jeder Änderung version um 1 erhöhen – die App übernimmt die neue Version beim nächsten Start.",
  "plans": {
@@ -62,7 +62,7 @@
        "repMin": 12,
        "repMax": 20,
        "rir": "0–1",
-       "rest": 120,
+       "rest": 90,
        "note": "Kabel hinter dem Körper führen (Dehnposition)",
        "ss": null
       },
@@ -140,7 +140,7 @@
        "repMin": 10,
        "repMax": 12,
        "rir": "0–1",
-       "rest": 120,
+       "rest": 90,
        "note": "Sitzend, oben volle Dehnung",
        "ss": null
       },
@@ -164,7 +164,7 @@
        "repMin": 10,
        "repMax": 15,
        "rir": "0–1",
-       "rest": 120,
+       "rest": 90,
        "note": "Arm hinter dem Körper (Bizeps in Dehnung)",
        "ss": null
       },
@@ -428,7 +428,7 @@
        "repMin": 10,
        "repMax": 15,
        "rir": "0–1",
-       "rest": 120,
+       "rest": 90,
        "note": "Ersatz für die Bizeps-Maschine · einarmig: Schrägbank steil (ca. 60–70°), Oberarm auf die Rückenlehne legen, unten fast ganz strecken, kontrolliert ablassen",
        "ss": null
       },
@@ -635,7 +635,8 @@
       {
        "block2": {
         "name": "Kabel-Fliegende einarmig",
-        "note": "Block 2 · Rolle auf Brusthöhe, seitlich zum Turm stehen, volle Dehnung"
+        "note": "Block 2 · Rolle auf Brusthöhe, seitlich zum Turm stehen, volle Dehnung",
+        "rest": 90
        },
        "label": "5",
        "name": "Butterfly Maschine",
@@ -660,7 +661,8 @@
       {
        "block2": {
         "name": "Rudern einarmig Kabel",
-        "note": "Block 2 · Rolle mittel, Ellbogen nah am Körper, Schulterblatt nach hinten"
+        "note": "Block 2 · Rolle mittel, Ellbogen nah am Körper, Schulterblatt nach hinten",
+        "rest": 90
        },
        "label": "6",
        "name": "Latzug einarmig Kabel",
@@ -668,7 +670,7 @@
        "repMax": 12,
        "repMin": 10,
        "reps": "10–12",
-       "rest": 120,
+       "rest": 90,
        "rir": "0–1",
        "sets": 3,
        "ss": null,
@@ -679,7 +681,8 @@
         "repMax": 12,
         "rir": "0–1",
         "note": "Hand auf der Bank, beide Füsse am Boden (nicht auf der Bank knien); Ellbogen Richtung Hüfte",
-        "maxKg": 22.5
+        "maxKg": 22.5,
+        "rest": 90
        }
       },
       {
@@ -892,7 +895,8 @@
       {
        "block2": {
         "name": "Reverse Fly Kabel einarmig",
-        "note": "Block 2 · Rolle auf Schulterhöhe, Arm fast gestreckt nach hinten aussen"
+        "note": "Block 2 · Rolle auf Schulterhöhe, Arm fast gestreckt nach hinten aussen",
+        "rest": 90
        },
        "label": "5",
        "name": "Reverse Butterfly Maschine",
@@ -917,7 +921,8 @@
       {
        "block2": {
         "name": "Bizepscurls Kabel (Stange)",
-        "note": "Block 2 · Rolle unten"
+        "note": "Block 2 · Rolle unten",
+        "rest": 120
        },
        "label": "6",
        "name": "Scott-Curls Kurzhantel (Schrägbank)",
@@ -925,7 +930,7 @@
        "repMax": 15,
        "repMin": 10,
        "reps": "10–15",
-       "rest": 120,
+       "rest": 90,
        "rir": "0–1",
        "sets": 2,
        "ss": null,
@@ -936,7 +941,8 @@
         "repMax": 15,
         "rir": "0–1",
         "note": "Stange vom Boden mit geradem Rücken aufnehmen; Ellbogen am Körper",
-        "maxKg": 47.5
+        "maxKg": 47.5,
+        "rest": 120
        }
       }
      ],
@@ -1176,7 +1182,8 @@
       {
        "block2": {
         "name": "Seitheben Kabel einarmig",
-        "note": "Block 2 · Rolle unten, Kabel hinter dem Körper"
+        "note": "Block 2 · Rolle unten, Kabel hinter dem Körper",
+        "rest": 90
        },
        "label": "2",
        "name": "Seitheben Maschine",
