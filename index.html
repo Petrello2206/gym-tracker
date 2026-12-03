@@ -96,6 +96,13 @@ details.wk{border-top:1px solid var(--line);padding:10px 0}
 details.wk:first-of-type{border-top:0}
 details.wk summary{cursor:pointer;list-style:none;display:flex;gap:8px;align-items:center}
 details.wk summary::-webkit-details-marker{display:none}
+details.exr{border-top:1px solid var(--line);padding:9px 0}
+details.exr summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:center}
+details.exr summary::-webkit-details-marker{display:none}
+details.exr .ell{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+details.exr .spark{width:84px;height:28px;flex:none}
+details.exr .chev{flex:none;color:var(--muted);transition:transform .15s}
+details.exr[open] .chev{transform:rotate(90deg)}
 .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
 .kpi b{display:block;font-size:20px}
@@ -319,7 +326,7 @@ async function init(){
 }
 
 /* Neue App-Version erkennen: beim Zurückkehren in die App prüfen und neu laden, wenn gerade nichts eingegeben wird */
-const APP_VERSION='31';
+const APP_VERSION='32';
 async function checkUpdate(){
   try{ const r=await fetch('version.json?'+Date.now(),{cache:'no-store'}); if(!r.ok) return; const v=(await r.json()).version;
     if(v && v!==APP_VERSION && !S.dirty && !S.saving && !$('#timer').classList.contains('show') && !S.nutAdd && !(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))) location.reload(); }catch(e){}
@@ -1007,19 +1014,7 @@ function viewProgress(){
   const setsRecent=recent.reduce((n,w)=>n+(w.entries||[]).reduce((m,e)=>m+(e.log||[]).filter(s=>s.done).length,0),0);
   const durs=ws.slice(0,12).map(w=>w.durationSec).filter(Boolean); const avgDur=durs.length?durs.reduce((a,b)=>a+b,0)/durs.length:0;
   let h=viewCycle()+'<div class="kpis"><div class="kpi"><b>'+ws.length+'</b><span>Trainings · '+recent.length+' in 4 Wo.</span></div><div class="kpi"><b>'+Math.round(setsRecent/4)+'</b><span>Sätze / Woche</span></div><div class="kpi"><b>'+fmtMin(avgDur)+'</b><span>Ø Dauer</span></div></div>';
-  const names=[...new Set(ws.flatMap(w=>(w.entries||[]).filter(e=>(e.log||[]).some(s=>s.done)).map(e=>e.name)))].sort((a,b)=>a.localeCompare(b,'de'));
-  if(!S.progressEx || !names.includes(S.progressEx)) S.progressEx=names[0];
-  if(names.length){
-    const pts=exerciseSeries(S.progressEx);
-    h+='<div class="card"><h2>Übung</h2><div class="field"><select data-action="pickex">'+names.map(n=>'<option '+(n===S.progressEx?'selected':'')+'>'+esc(n)+'</option>').join('')+'</select></div>';
-    if(pts.length){
-      const first=pts[0], lastp=pts[pts.length-1], diff=lastp.e1-first.e1;
-      h+='<div class="small muted">Geschätztes 1RM (e1RM, beste Serie pro Training)</div><div id="chartEx"></div>';
-      h+='<div class="row small" style="margin-top:6px"><span>Aktuell <b>'+fmtKg(lastp.e1)+' kg</b></span><span class="spacer"></span><span class="'+(diff>=0?'':'muted')+'">'+(diff>=0?'+':'')+fmtKg(diff)+' kg seit '+fmtDate(first.date)+'</span></div>';
-      h+='<div class="list" style="margin-top:8px">'+pts.slice(-6).reverse().map(p=>'<div class="item small"><span style="width:90px">'+fmtDate(p.date)+'</span><span class="muted" style="flex:1">'+p.sets.map(s=>fmtKg(s.kg)+'×'+s.reps).join(', ')+'</span><b>'+fmtKg(p.e1)+'</b></div>').join('')+'</div>';
-    }
-    h+='</div>';
-  }
+  h+=viewExerciseList(ws);
   h+='<div class="card"><h2>Verlauf</h2>'+ws.slice(0,40).map(w=>{
     const sets=(w.entries||[]).reduce((n,e)=>n+(e.log||[]).filter(s=>s.done).length,0);
     const vol=(w.entries||[]).reduce((n,e)=>n+(e.log||[]).filter(s=>s.done&&s.kg&&s.reps).reduce((m,s)=>m+s.kg*s.reps,0),0);
@@ -1034,6 +1029,57 @@ function viewProgress(){
   return h;
 }
 
+/* Verlauf je Übung: e1RM (beste Serie pro Training); ohne Gewicht (Körpergewicht) die besten Wiederholungen */
+function exSeriesAny(name){
+  const pts=exerciseSeries(name).map(p=>({x:p.date, y:p.e1, sets:p.sets}));
+  if(pts.length) return {pts, unit:'kg', label:'e1RM'};
+  const r=[]; doneWorkouts().slice().reverse().forEach(w=>{ const e=(w.entries||[]).find(x=>x.name===name); if(!e) return;
+    const sets=(e.log||[]).filter(s=>s.done&&s.reps); if(sets.length) r.push({x:w.date, y:Math.max(...sets.map(s=>+s.reps)), sets}); });
+  return {pts:r, unit:'Wdh.', label:'beste Wiederholungen'};
+}
+function chartSVG(pts, W, H, mini){
+  if(pts.length<2) return mini?'<svg class="spark" viewBox="0 0 '+W+' '+H+'"><circle cx="'+(W/2)+'" cy="'+(H/2)+'" r="2.5" fill="var(--accent)"/></svg>':'<div class="small muted" style="padding:8px 0">Ab dem zweiten Training erscheint hier eine Kurve.</div>';
+  const P=mini?{l:2,r:3,t:3,b:3}:{l:40,r:12,t:12,b:24};
+  const ys=pts.map(p=>p.y), min=Math.min(...ys), max=Math.max(...ys), span=(max-min)||1;
+  const x=i=>P.l+(W-P.l-P.r)*(i/(pts.length-1)), y=v=>P.t+(H-P.t-P.b)*(1-(v-min+span*0.1)/(span*1.2));
+  const path=pts.map((p,i)=>(i?'L':'M')+x(i).toFixed(1)+','+y(p.y).toFixed(1)).join(' ');
+  const up=pts[pts.length-1].y>=pts[0].y, col=mini?(up?'var(--ok)':'var(--warn)'):'var(--accent)';
+  if(mini) return '<svg class="spark" viewBox="0 0 '+W+' '+H+'" aria-hidden="true"><path d="'+path+'" fill="none" stroke="'+col+'" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="'+x(pts.length-1)+'" cy="'+y(pts[pts.length-1].y)+'" r="2.5" fill="'+col+'"/></svg>';
+  let g='';
+  [min,(min+max)/2,max].forEach(v=>{ g+='<line x1="'+P.l+'" x2="'+(W-P.r)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="var(--line)"/><text x="'+(P.l-6)+'" y="'+(y(v)+4)+'" text-anchor="end" font-size="12" fill="var(--muted)">'+fmtKg(v)+'</text>'; });
+  g+='<text x="'+P.l+'" y="'+(H-6)+'" font-size="12" fill="var(--muted)">'+esc(fmtDate(pts[0].x))+'</text><text x="'+(W-P.r)+'" y="'+(H-6)+'" font-size="12" fill="var(--muted)" text-anchor="end">'+esc(fmtDate(pts[pts.length-1].x))+'</text>';
+  return '<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Verlauf">'+g+'<path d="'+path+'" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"/>'+pts.map((p,i)=>'<circle cx="'+x(i)+'" cy="'+y(p.y)+'" r="3.5" fill="var(--accent)"/>').join('')+'</svg>';
+}
+function viewExerciseList(ws){
+  const trained=new Set(ws.flatMap(w=>(w.entries||[]).filter(e=>(e.log||[]).some(s=>s.done)).map(e=>e.name)));
+  if(!trained.size) return '';
+  const plan=S.plans&&S.plans[currentPlanId()], groups=[], used=new Set();
+  (plan?plan.days:[]).forEach(d=>{
+    const names=[]; d.exercises.forEach(e=>[e.name, e.block2&&e.block2.name, e.home&&e.home.name].forEach(n=>{ if(n&&trained.has(n)&&!used.has(n)){ used.add(n); names.push(n); } }));
+    if(names.length) groups.push([d.name, names]);
+  });
+  const rest=[...trained].filter(n=>!used.has(n)).sort((a,b)=>a.localeCompare(b,'de'));
+  if(rest.length) groups.push(['Weitere Übungen', rest]);
+  S.openEx=S.openEx||new Set();
+  let h='<div class="card"><h2>Übungen</h2><div class="small muted" style="margin-bottom:6px">Kurve: geschätztes 1RM (beste Serie pro Training). Antippen für Details.</div>';
+  groups.forEach(([gname,names])=>{
+    h+='<div class="sec" style="margin:12px 0 2px">'+esc(gname)+'</div>';
+    names.forEach(n=>{
+      const S2=exSeriesAny(n), pts=S2.pts; if(!pts.length) return;
+      const last=pts[pts.length-1], diff=last.y-pts[0].y, open=S.openEx.has(n);
+      h+='<details class="exr" data-ex="'+esc(n)+'"'+(open?' open':'')+'><summary><div style="flex:1;min-width:0"><b class="ell">'+esc(n)+'</b><div class="small muted">'+fmtKg(last.y)+' '+S2.unit+
+        (pts.length>1?' · <span style="color:'+(diff>=0?'var(--ok)':'var(--warn)')+'">'+(diff>=0?'+':'−')+fmtKg(Math.abs(diff))+'</span>':'')+'</div></div>'+chartSVG(pts.slice(-12),84,28,true)+'<span class="chev">'+I('right')+'</span></summary>';
+      if(open){
+        h+='<div class="small muted" style="margin-top:6px">'+(S2.unit==='kg'?'Geschätztes 1RM':'Beste Wiederholungen')+' · '+pts.length+' Trainings seit '+fmtDate(pts[0].x)+'</div>'+chartSVG(pts,600,180,false)+
+          '<div class="list" style="margin-top:6px">'+pts.slice(-5).reverse().map(p=>'<div class="item small"><span style="width:90px">'+fmtDate(p.x)+'</span><span class="muted" style="flex:1">'+p.sets.map(s=>(s.kg?fmtKg(s.kg)+'×':'')+s.reps).join(', ')+'</span><b>'+fmtKg(p.y)+'</b></div>').join('')+'</div>';
+      }
+      h+='</details>';
+    });
+  });
+  return h+'</div>';
+}
+document.addEventListener('toggle', ev=>{ const d=ev.target; if(!d.matches||!d.matches('details.exr')) return; S.openEx=S.openEx||new Set();
+  const n=d.dataset.ex, was=S.openEx.has(n); if(d.open) S.openEx.add(n); else S.openEx.delete(n); if(was!==d.open) render(); }, true);
 function lineChart(el, pts, unit){
   if(!el) return; if(pts.length<2){ el.innerHTML='<div class="small muted" style="padding:8px 0">Ab dem zweiten Eintrag erscheint hier eine Kurve.</div>'; return; }
   const W=600,H=180,P={l:40,r:12,t:12,b:24};
@@ -1048,7 +1094,6 @@ function lineChart(el, pts, unit){
   el.innerHTML='<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Verlauf">'+g+'<path d="'+path+'" fill="none" stroke="'+acc+'" stroke-width="2.5" stroke-linejoin="round"/>'+dots+'</svg>';
 }
 function drawCharts(){
-  if(S.view==='verlauf' && S.progressEx) lineChart($('#chartEx'), exerciseSeries(S.progressEx).map(p=>({x:p.date,y:p.e1})), 'kg');
   if(S.view==='koerper') lineChart($('#chartBody'), S.body.filter(b=>b.weight).slice().reverse().map(b=>({x:b.date,y:b.weight})), 'kg');
 }
 
