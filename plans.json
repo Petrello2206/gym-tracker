@@ -1,5 +1,5 @@
 {
- "version": 4,
+ "version": 5,
  "updated": "2026-12-03",
  "note": "Trainingspläne und Technik-Hinweise. Bei jeder Änderung version um 1 erhöhen – die App übernimmt die neue Version beim nächsten Start.",
  "plans": {
@@ -254,6 +254,27 @@
         "note": "Beinblock · auf die Bank absitzen (Knie ca. 90°), Kurzhantel vor der Brust, Knie über den Zehen, keine Drehung. Nur wenn das Knie stabil ist – sonst weglassen",
         "maxKg": 22.5
        }
+      },
+      {
+       "name": "Wadenheben Beinpresse",
+       "note": "Beinblock · direkt nach der Beinpresse, gleiche Maschine: Fussballen an den unteren Plattenrand, Knie gestreckt aber nicht durchgedrückt; unten 1–2 s tief dehnen, oben kurz halten. Alternative: Wadenheben stehend an der Multipresse (Fussballen auf einer Stufe)",
+       "repMin": 10,
+       "repMax": 15,
+       "reps": "10–15",
+       "rest": 60,
+       "rir": "0–1",
+       "sets": 3,
+       "ss": null,
+       "home": {
+        "name": "Wadenheben einbeinig auf Stufe",
+        "reps": "10–20",
+        "repMin": 10,
+        "repMax": 20,
+        "rir": "0–1",
+        "maxKg": 22.5,
+        "note": "Beinblock · Fussballen auf einer Stufe, mit einer Hand an der Wand halten, freie Hand Kurzhantel; unten tief dehnen, Knie gestreckt aber nicht durchgedrückt"
+       },
+       "label": "10"
       }
      ]
     },
@@ -485,6 +506,27 @@
         "note": "Beinblock · auf die Bank absitzen (Knie ca. 90°), Kurzhantel vor der Brust, Knie über den Zehen, keine Drehung. Nur wenn das Knie stabil ist – sonst weglassen",
         "maxKg": 22.5
        }
+      },
+      {
+       "name": "Wadenheben Beinpresse",
+       "note": "Beinblock · direkt nach der Beinpresse, gleiche Maschine: Fussballen an den unteren Plattenrand, Knie gestreckt aber nicht durchgedrückt; unten 1–2 s tief dehnen, oben kurz halten. Alternative: Wadenheben stehend an der Multipresse (Fussballen auf einer Stufe)",
+       "repMin": 10,
+       "repMax": 15,
+       "reps": "10–15",
+       "rest": 60,
+       "rir": "0–1",
+       "sets": 3,
+       "ss": null,
+       "home": {
+        "name": "Wadenheben einbeinig auf Stufe",
+        "reps": "10–20",
+        "repMin": 10,
+        "repMax": 20,
+        "rir": "0–1",
+        "maxKg": 22.5,
+        "note": "Beinblock · Fussballen auf einer Stufe, mit einer Hand an der Wand halten, freie Hand Kurzhantel; unten tief dehnen, Knie gestreckt aber nicht durchgedrückt"
+       },
+       "label": "10"
       }
      ]
     }
@@ -702,6 +744,27 @@
         "note": "Beinblock · auf die Bank absitzen (Knie ca. 90°), Kurzhantel vor der Brust, Knie über den Zehen, keine Drehung. Nur wenn das Knie stabil ist – sonst weglassen",
         "maxKg": 22.5
        }
+      },
+      {
+       "name": "Wadenheben Beinpresse",
+       "note": "Beinblock · direkt nach der Beinpresse, gleiche Maschine: Fussballen an den unteren Plattenrand, Knie gestreckt aber nicht durchgedrückt; unten 1–2 s tief dehnen, oben kurz halten. Alternative: Wadenheben stehend an der Multipresse (Fussballen auf einer Stufe)",
+       "repMin": 10,
+       "repMax": 15,
+       "reps": "10–15",
+       "rest": 60,
+       "rir": "0–1",
+       "sets": 3,
+       "ss": null,
+       "home": {
+        "name": "Wadenheben einbeinig auf Stufe",
+        "reps": "10–20",
+        "repMin": 10,
+        "repMax": 20,
+        "rir": "0–1",
+        "maxKg": 22.5,
+        "note": "Beinblock · Fussballen auf einer Stufe, mit einer Hand an der Wand halten, freie Hand Kurzhantel; unten tief dehnen, Knie gestreckt aber nicht durchgedrückt"
+       },
+       "label": "9"
       }
      ],
      "id": "br-a",
@@ -1070,6 +1133,27 @@
         "note": "Beinblock · auf die Bank absitzen (Knie ca. 90°), Kurzhantel vor der Brust, Knie über den Zehen, keine Drehung. Nur wenn das Knie stabil ist – sonst weglassen",
         "maxKg": 22.5
        }
+      },
+      {
+       "name": "Wadenheben Beinpresse",
+       "note": "Beinblock · direkt nach der Beinpresse, gleiche Maschine: Fussballen an den unteren Plattenrand, Knie gestreckt aber nicht durchgedrückt; unten 1–2 s tief dehnen, oben kurz halten. Alternative: Wadenheben stehend an der Multipresse (Fussballen auf einer Stufe)",
+       "repMin": 10,
+       "repMax": 15,
+       "reps": "10–15",
+       "rest": 60,
+       "rir": "0–1",
+       "sets": 3,
+       "ss": null,
+       "home": {
+        "name": "Wadenheben einbeinig auf Stufe",
+        "reps": "10–20",
+        "repMin": 10,
+        "repMax": 20,
+        "rir": "0–1",
+        "maxKg": 22.5,
+        "note": "Beinblock · Fussballen auf einer Stufe, mit einer Hand an der Wand halten, freie Hand Kurzhantel; unten tief dehnen, Knie gestreckt aber nicht durchgedrückt"
+       },
+       "label": "9"
       }
      ],
      "id": "br-b",
@@ -1929,6 +2013,44 @@
     "Mit dem Oberkörper Schwung holen"
    ],
    "q": "single arm dumbbell preacher curl incline bench"
+  },
+  "Wadenheben Beinpresse": {
+   "f": [
+    "Fussballen an den unteren Rand der Platte, Fersen frei",
+    "Knie gestreckt, aber nicht durchgedrückt",
+    "Unten 1–2 s tief dehnen, ganz hoch auf die Zehen, kurz halten"
+   ],
+   "x": [
+    "Halbe Wiederholungen nur oben",
+    "Wippen mit Schwung",
+    "Füsse rutschen von der Platte"
+   ],
+   "k": "Sicherung der Beinpresse während der Wadenübung nicht lösen, falls möglich; Knie nie ganz durchdrücken.",
+   "q": "leg press calf raise form"
+  },
+  "Wadenheben Multipresse": {
+   "f": [
+    "Fussballen auf einer Stufe, Stange auf dem oberen Rücken",
+    "Knie gestreckt, nicht durchgedrückt",
+    "Unten tief dehnen, oben kurz halten"
+   ],
+   "x": [
+    "Wippen mit Schwung"
+   ],
+   "k": "Stabil stehen, keine Drehung im Knie.",
+   "q": "smith machine calf raise form"
+  },
+  "Wadenheben einbeinig auf Stufe": {
+   "f": [
+    "Fussballen auf einer Stufe, mit einer Hand halten",
+    "Unten tief dehnen, ganz hoch auf die Zehen"
+   ],
+   "x": [
+    "Schwung",
+    "Knie beugen und strecken"
+   ],
+   "k": "Knie gestreckt, aber nicht durchgedrückt; gut festhalten.",
+   "q": "single leg calf raise on step"
   }
  }
 }
