@@ -319,7 +319,7 @@ async function init(){
 }
 
 /* Neue App-Version erkennen: beim Zurückkehren in die App prüfen und neu laden, wenn gerade nichts eingegeben wird */
-const APP_VERSION='29';
+const APP_VERSION='30';
 async function checkUpdate(){
   try{ const r=await fetch('version.json?'+Date.now(),{cache:'no-store'}); if(!r.ok) return; const v=(await r.json()).version;
     if(v && v!==APP_VERSION && !S.dirty && !S.saving && !$('#timer').classList.contains('show') && !S.nutAdd && !(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))) location.reload(); }catch(e){}
@@ -1760,8 +1760,8 @@ const NUT_AHEAD=21; // so viele Tage im Voraus planbar
 // Foto-Auswahl: eigener Mini-Dialog (manche Handys/Web-Ansichten zeigen ohne «capture» nur die Galerie)
 function photoPicker(key, action, text, cls){
   if(S.picker===key) return '<div class="grid2" style="grid-column:1/-1">'+
-    '<label class="btn '+(cls||'')+'" style="cursor:pointer">'+I('camera')+' Kamera<input type="file" accept="image/*" capture="environment" data-action="'+action+'" style="display:none"></label>'+
-    '<label class="btn '+(cls||'')+'" style="cursor:pointer">'+I('image')+' Galerie<input type="file" accept="image/*" data-action="'+action+'" style="display:none"></label></div>';
+    '<label class="btn '+(cls||'')+'" style="cursor:pointer" for="gtCam" data-photo="'+action+'">'+I('camera')+' Kamera</label>'+
+    '<label class="btn '+(cls||'')+'" style="cursor:pointer" for="gtGal" data-photo="'+action+'">'+I('image')+' Galerie</label></div>';
   return '<button type="button" class="btn '+(cls||'')+'" style="grid-column:1/-1;width:100%" data-action="nut-pickphoto" data-k="'+key+'">'+I('camera')+' '+text+'</button>';
 }
 function viewNutAdd(){
@@ -1776,7 +1776,7 @@ function viewNutAdd(){
     '<div class="small muted" style="margin-top:8px">Foto: Barcodes erkennt die App selbst. Gerichte und Nährwerttabellen schätzt Claude (gratis) – Ergebnis kommt mit einem Tipp zurück.</div></div>';
   let h='<div class="card"><div class="row"><h2 style="margin:0">'+({label:'Nährwerttabelle',code:'Barcode',pick:'Meine Produkte & Gerichte',manual:'Manueller Eintrag',product:'Hinzufügen',dish:'Gericht schätzen',import:'Von Claude übernommen',off:'Barcode'}[A.mode]||'')+'</h2><span class="spacer"></span><button class="btn sm" data-action="nut-close">'+I('x')+'</button></div><div style="margin-top:10px">'+mealSelect(A.meal)+'</div>';
   if(A.mode==='code'){
-    if(A.noCode) h+='<div class="last" style="margin-bottom:10px">Kein Barcode im Foto. Ist es ein Gericht oder eine Nährwerttabelle? Claude schätzt das gratis in der Schätz-App.</div><button class="btn primary block" style="margin-bottom:12px" data-action="nut-estimate">'+I('utensils')+' In Claude schätzen</button><div class="small muted" style="margin-bottom:6px">Oder Barcode eintippen:</div>';
+    if(A.noCode) h+='<div class="last" style="margin-bottom:10px"><b>Barcode nicht erkannt.</b> Im Foto wurde kein Barcode gefunden. Tipp: Barcode quer, formatfüllend, scharf und ohne Spiegelung fotografieren.<br>Ist es ein Gericht oder eine Nährwerttabelle? Claude schätzt das gratis in der Schätz-App.</div><button class="btn primary block" style="margin-bottom:12px" data-action="nut-estimate">'+I('utensils')+' In Claude schätzen</button><div class="small muted" style="margin-bottom:6px">Oder Barcode eintippen:</div>';
     h+='<form id="codeForm"><div class="field"><label>Barcode (Zahlen unter den Strichen)</label><input name="code" inputmode="numeric" autocomplete="off" value="'+esc(A.code||'')+'"></div><button class="btn primary block">Weiter</button></form>';
   } else if(A.mode==='pick'){
     const q=(A.q||'').toLowerCase();
@@ -1801,7 +1801,7 @@ function viewNutAdd(){
         '<div class="small" id="nutPreview" style="margin-bottom:10px">'+(m?r0(m.kcal)+' kcal · P '+r0(m.protein)+' g · KH '+r0(m.carbs)+' g · F '+r0(m.fat)+' g':'')+'</div>'+
         '<button class="btn primary block">Hinzufügen</button></form>';
     } else {
-      h+='<div class="last">Barcode <b>'+esc(A.code)+'</b> ist nicht in Open Food Facts. Fotografiere die Nährwerttabelle und lass sie von Claude lesen – dann ist das Produkt gespeichert. Oder erfasse jetzt nur die Menge und trage die Werte später nach.</div>'+
+      h+='<div class="last"><b>'+(A.offline?'Barcode konnte nicht geprüft werden':'Barcode nicht gefunden')+'.</b> '+(A.offline?'Keine Verbindung zu Open Food Facts. ':'')+'Barcode <b>'+esc(A.code)+'</b> ist nicht in Open Food Facts. Fotografiere die Nährwerttabelle und lass sie von Claude lesen – dann ist das Produkt gespeichert. Oder erfasse jetzt nur die Menge und trage die Werte später nach.</div>'+
         '<button class="btn primary block" style="margin-top:10px" data-action="nut-estimate" data-code="'+esc(A.code)+'">'+I('camera')+' Nährwerttabelle in Claude lesen</button>'+
         '<div class="sec" style="margin:16px 0 6px">Oder Werte von der Packung eintippen (pro 100 g)</div>'+
         '<form id="per100Form"><div class="field"><label>Name</label><input name="name" value="'+esc((S.pending[A.code]&&S.pending[A.code].label)||'')+'"></div><div class="grid2">'+
@@ -1918,15 +1918,17 @@ function openProduct(code){
   lookupOFF(code).then(p=>{
     if(!S.nutAdd||S.nutAdd.code!==code) return;
     if(p){ S.products[code]=p; dbWrite(()=>S.db.doc('products/'+code).set(p)); if(S.pending[code]) dbWrite(()=>S.db.doc('pending/'+code).delete()); }
-    S.nutAdd={...S.nutAdd, mode:'product', grams:(p&&p.serving)||'', msg:p?'':(navigator.onLine?'':'Offline – Open Food Facts nicht erreichbar.')}; render();
+    S.nutAdd={...S.nutAdd, mode:'product', grams:(p&&p.serving)||'', msg:'', offline:!p&&lookupOFF.err}; render();
+    toast(p?'Gefunden: '+(p.name||code):lookupOFF.err?'Barcode konnte nicht geprüft werden':'Barcode nicht gefunden');
   });
 }
 /* Open Food Facts direkt abfragen (Daten: ODbL) */
 async function lookupOFF(code){
+  lookupOFF.err=true;
   for(const host of ['world','ch']){
     try{
       const r=await fetch('https://'+host+'.openfoodfacts.org/api/v2/product/'+code+'.json?fields=product_name,product_name_de,brands,nutriments,serving_quantity');
-      if(!r.ok) continue; const j=await r.json(); const p=j&&j.product; if(!p||j.status===0) continue;
+      if(r.status===404){ lookupOFF.err=false; continue; } if(!r.ok) continue; lookupOFF.err=false; const j=await r.json(); const p=j&&j.product; if(!p||j.status===0) continue;
       const n=p.nutriments||{}, kcal=n['energy-kcal_100g']??(n['energy_100g']!=null?n['energy_100g']/4.184:null);
       if(kcal==null||n.proteins_100g==null) continue;
       return {barcode:code, name:p.product_name_de||p.product_name||'Produkt', brand:(p.brands||'').split(',')[0].trim(), per100:{kcal:Math.round(kcal), protein:+n.proteins_100g||0, carbs:+(n.carbohydrates_100g||0), fat:+(n.fat_100g||0)}, serving:+p.serving_quantity||null, source:'Open Food Facts', updatedAt:new Date().toISOString()};
@@ -2038,14 +2040,14 @@ async function nutPhoto(input){
   input.value='';
   if(r.code && validCode(r.code)) { openProduct(r.code); return; }
   // kein Barcode → Nährwerttabelle lesen
-  if(r.why==='notfound'){ S.nutAdd.mode='code'; S.nutAdd.msg=''; S.nutAdd.noCode=true; render(); return; }
+  if(r.why==='notfound'){ S.nutAdd.mode='code'; S.nutAdd.msg=''; S.nutAdd.noCode=true; render(); toast('Barcode nicht erkannt'); return; }
   const msgs={
     image:'Das Foto konnte nicht geöffnet werden (Fehler A). Versuch es nochmals oder tippe die Zahlen ein.',
     lib:'Die Barcode-Erkennung konnte nicht geladen werden (Fehler B). Prüfe die Internetverbindung oder tippe die Zahlen ein.',
     notfound:'Im Foto wurde kein Barcode gefunden (Fehler C). Tipp: Barcode quer, formatfüllend und scharf fotografieren, ohne Spiegelung. Oder Zahlen eintippen.',
     error:'Unerwarteter Fehler beim Lesen (Fehler D'+(r.detail?': '+r.detail:'')+').'
   };
-  S.nutAdd.mode='code'; S.nutAdd.msg=(r.code?'Gelesen: '+r.code+' – ungültig. ':'')+(msgs[r.why]||msgs.error); render();
+  S.nutAdd.mode='code'; S.nutAdd.msg=(r.code?'Barcode nicht erkannt: gelesen wurde «'+r.code+'», das ist kein gültiger Barcode. ':'')+(msgs[r.why]||msgs.error); render(); toast(r.code?'Barcode nicht erkannt':'Foto konnte nicht gelesen werden');
 }
 async function nutSubmit(form){
   const A=S.nutAdd, f=new FormData(form);
@@ -2107,8 +2109,29 @@ async function nutSubmit(form){
     if(!any){ A.msg='Bitte mindestens Kalorien oder Protein eintragen.'; render(); return; }
     await addItem(it); S.nutAdd=null; render(); toast('Hinzugefügt'); return; }
 }
+/* Foto-Eingaben liegen ausserhalb der neu gezeichneten Seite: Wird die Seite neu aufgebaut, während die Kamera offen ist,
+   geht das Foto so nicht mehr verloren. Merker erkennt, wenn Android die App während der Kamera ganz schliesst. */
+(function(){
+  for(const [id,cap] of [['gtCam',true],['gtGal',false]]){
+    if(document.getElementById(id)) continue;
+    const i=document.createElement('input'); i.type='file'; i.accept='image/*'; i.id=id; i.style.display='none'; if(cap) i.setAttribute('capture','environment');
+    document.body.appendChild(i);
+  }
+  document.addEventListener('click', ev=>{ const l=ev.target.closest('[data-photo]'); if(!l) return;
+    ['gtCam','gtGal'].forEach(id=>{ document.getElementById(id).dataset.action=l.dataset.photo; });
+    try{ localStorage.setItem('gt-photo', JSON.stringify({t:Date.now(), act:l.dataset.photo, meal:(S.nutAdd&&S.nutAdd.meal)||null})); }catch(_){}
+  }, true);
+  document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='visible') setTimeout(()=>{ try{ localStorage.removeItem('gt-photo'); }catch(_){} }, 5000); });
+  window.addEventListener('load', ()=>setTimeout(()=>{
+    let m=null; try{ m=JSON.parse(localStorage.getItem('gt-photo')||'null'); localStorage.removeItem('gt-photo'); }catch(_){}
+    if(!m || Date.now()-m.t>5*60000) return;
+    S.view='ernaehrung'; S.nutAdd={mode:'code', meal:m.meal||defaultMeal(), msg:'Das Foto ist nicht angekommen: Android hat die App geschlossen, während die Kamera offen war (meist zu wenig Arbeitsspeicher). Tipp: Foto mit der normalen Kamera-App machen und hier über «Galerie» auswählen – oder Barcode eintippen.'};
+    render();
+  }, 300));
+})();
 document.addEventListener('change', ev=>{
   const el=ev.target;
+  if(el.id==='gtCam'||el.id==='gtGal'){ try{ localStorage.removeItem('gt-photo'); }catch(_){} }
   if(/^(nut|label|dish)-photo$/.test(el.dataset.action||'')) S.picker=null;
   if(el.dataset.action==='nut-photo') nutPhoto(el);
   if(el.dataset.action==='label-photo' && S.nutAdd){ const f=el.files&&el.files[0]; el.value=''; if(f) readLabel(f, S.nutAdd.code, false); }
