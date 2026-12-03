@@ -326,7 +326,7 @@ async function init(){
 }
 
 /* Neue App-Version erkennen: beim Zurückkehren in die App prüfen und neu laden, wenn gerade nichts eingegeben wird */
-const APP_VERSION='32';
+const APP_VERSION='33';
 async function checkUpdate(){
   try{ const r=await fetch('version.json?'+Date.now(),{cache:'no-store'}); if(!r.ok) return; const v=(await r.json()).version;
     if(v && v!==APP_VERSION && !S.dirty && !S.saving && !$('#timer').classList.contains('show') && !S.nutAdd && !(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))) location.reload(); }catch(e){}
@@ -997,10 +997,6 @@ function viewCycle(){
       const curN=workoutsInWeek(mondayOf(today())).length;
       h+='<div class="row small" style="margin-top:10px"><span>Diese Woche: <b>'+curN+' / '+perWeek+'</b></span><span class="spacer"></span>'+
         (possible?'<span>Bisher: <b>'+pastDone+' / '+possible+'</b> Trainings ('+Math.round(pastDone/possible*100)+' %)</span>':'')+'</div>';
-      // Hauptübungen seit Zyklusstart
-      const rows=MAIN_LIFTS.map(n=>{ const pts=exerciseSeries(n).filter(p=>p.date>=st); if(pts.length<1) return null;
-        const a=pts[0].e1, b=pts[pts.length-1].e1; return {n,a,b,d:b-a,pct:a?(b-a)/a*100:0,k:pts.length}; }).filter(Boolean);
-      if(rows.length) h+='<h3 style="margin-top:14px">Hauptübungen seit Start</h3><div class="list">'+rows.map(r=>'<div class="item small"><span style="flex:1">'+esc(r.n)+'</span><span class="muted">'+fmtKg(r.a)+' → '+fmtKg(r.b)+' kg</span><b style="width:64px;text-align:right;color:'+(r.d>0?'var(--ok)':'var(--muted)')+'">'+(r.k<2?'–':(r.d>=0?'+':'')+Math.round(r.pct)+' %')+'</b></div>').join('')+'</div><p class="small muted" style="margin:6px 0 0">Geschätztes 1RM (e1RM), erstes vs. letztes Training im Zyklus.</p>';
     }
   }
   h+='<details style="margin-top:10px"><summary class="small muted">Zyklus-Start ändern</summary><form id="cycleForm" class="row" style="margin-top:8px"><input type="date" name="start" value="'+esc(st||mondayOf(today()))+'" style="flex:1;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px"><button class="btn sm">Speichern</button></form><p class="small muted">Wird auf den Montag der gewählten Woche gesetzt.</p></details>';
@@ -1013,8 +1009,7 @@ function viewProgress(){
   const recent=ws.filter(w=>w.date>=iso28);
   const setsRecent=recent.reduce((n,w)=>n+(w.entries||[]).reduce((m,e)=>m+(e.log||[]).filter(s=>s.done).length,0),0);
   const durs=ws.slice(0,12).map(w=>w.durationSec).filter(Boolean); const avgDur=durs.length?durs.reduce((a,b)=>a+b,0)/durs.length:0;
-  let h=viewCycle()+'<div class="kpis"><div class="kpi"><b>'+ws.length+'</b><span>Trainings · '+recent.length+' in 4 Wo.</span></div><div class="kpi"><b>'+Math.round(setsRecent/4)+'</b><span>Sätze / Woche</span></div><div class="kpi"><b>'+fmtMin(avgDur)+'</b><span>Ø Dauer</span></div></div>';
-  h+=viewExerciseList(ws);
+  let h=viewCycle()+viewExerciseList(ws)+'<div class="kpis"><div class="kpi"><b>'+ws.length+'</b><span>Trainings · '+recent.length+' in 4 Wo.</span></div><div class="kpi"><b>'+Math.round(setsRecent/4)+'</b><span>Sätze / Woche</span></div><div class="kpi"><b>'+fmtMin(avgDur)+'</b><span>Ø Dauer</span></div></div>';
   h+='<div class="card"><h2>Verlauf</h2>'+ws.slice(0,40).map(w=>{
     const sets=(w.entries||[]).reduce((n,e)=>n+(e.log||[]).filter(s=>s.done).length,0);
     const vol=(w.entries||[]).reduce((n,e)=>n+(e.log||[]).filter(s=>s.done&&s.kg&&s.reps).reduce((m,s)=>m+s.kg*s.reps,0),0);
