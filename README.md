@@ -16,3 +16,6 @@ Persönliche Trainings- und Ernährungs-App (Web-App / PWA).
 
 Produktdaten: [Open Food Facts](https://openfoodfacts.org) (ODbL).
 Der Code enthält keine Zugangsdaten – der Schlüssel zum Skript wird nur auf dem Handy gespeichert.
+
+## Bildnachweis
+Die Übungsbilder in `img/ex/` stammen aus der [Free Exercise DB](https://github.com/yuhonas/free-exercise-db) (Unlicense, gemeinfrei).

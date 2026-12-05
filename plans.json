@@ -1,5 +1,5 @@
 {
- "version": 8,
+ "version": 9,
  "updated": "2026-12-05",
  "note": "Trainingspläne und Technik-Hinweise. Bei jeder Änderung version um 1 erhöhen – die App übernimmt die neue Version beim nächsten Start.",
  "plans": {
@@ -1328,7 +1328,8 @@
     "Schultern nach vorne rollen",
     "Gesäss hebt vom Sitz ab"
    ],
-   "q": "Brustpresse Maschine richtige Ausführung"
+   "q": "Brustpresse Maschine richtige Ausführung",
+   "img": "Leverage_Chest_Press"
   },
   "Schrägbankpresse Maschine": {
    "f": [
@@ -1339,7 +1340,8 @@
    "x": [
     "Hohlkreuz, um mehr Gewicht zu schaffen"
    ],
-   "q": "incline chest press machine form"
+   "q": "incline chest press machine form",
+   "img": "Leverage_Incline_Chest_Press"
   },
   "Schrägbank-Brust-Maschine": {
    "f": [
@@ -1348,7 +1350,8 @@
    "x": [
     "Schultern hochziehen"
    ],
-   "q": "incline chest press machine form"
+   "q": "incline chest press machine form",
+   "img": "Leverage_Incline_Chest_Press"
   },
   "Schrägbankdrücken Multipresse": {
    "f": [
@@ -1360,7 +1363,8 @@
     "Stange auf die Brust prallen lassen",
     "Ellbogen 90° seitlich abgespreizt"
    ],
-   "q": "Schrägbankdrücken Multipresse Ausführung"
+   "q": "Schrägbankdrücken Multipresse Ausführung",
+   "img": "Smith_Machine_Incline_Bench_Press"
   },
   "Butterfly Maschine": {
    "f": [
@@ -1371,7 +1375,8 @@
    "x": [
     "Mit den Armen statt der Brust drücken (Ellbogen beugen)"
    ],
-   "q": "pec deck butterfly machine form"
+   "q": "pec deck butterfly machine form",
+   "img": "Butterfly"
   },
   "Kabel-Fliegende einarmig": {
    "f": [
@@ -1383,7 +1388,8 @@
     "Oberkörper mitdrehen"
    ],
    "k": "Stabil auf beiden Beinen stehen, Knie locker (nicht durchgedrückt), keine Drehung im Knie.",
-   "q": "single arm cable fly form"
+   "q": "single arm cable fly form",
+   "img": "Single-Arm_Cable_Crossover"
   },
   "Latzug breit": {
    "f": [
@@ -1395,7 +1401,8 @@
     "Weit nach hinten lehnen und schwingen",
     "Stange hinter den Kopf ziehen"
    ],
-   "q": "lat pulldown wide grip form"
+   "q": "lat pulldown wide grip form",
+   "img": "Wide-Grip_Lat_Pulldown"
   },
   "Latzug eng / Neutralgriff": {
    "f": [
@@ -1406,7 +1413,8 @@
    "x": [
     "Mit dem Bizeps ziehen statt mit dem Rücken"
    ],
-   "q": "close grip lat pulldown neutral grip form"
+   "q": "close grip lat pulldown neutral grip form",
+   "img": "V-Bar_Pulldown"
   },
   "Latzug einarmig Kabel": {
    "f": [
@@ -1417,7 +1425,8 @@
    "x": [
     "Rumpf zur Seite kippen"
    ],
-   "q": "single arm cable pulldown form"
+   "q": "single arm cable pulldown form",
+   "img": "One_Arm_Lat_Pulldown"
   },
   "Kabelrudern sitzend": {
    "f": [
@@ -1429,7 +1438,8 @@
     "Mit dem Oberkörper vor- und zurückschwingen"
    ],
    "k": "Füsse fest auf der Fussplatte, Knie leicht gebeugt.",
-   "q": "seated cable row v grip form"
+   "q": "seated cable row v grip form",
+   "img": "Seated_Cable_Rows"
   },
   "Rudern einarmig Kabel": {
    "f": [
@@ -1440,7 +1450,8 @@
     "Rumpf mitdrehen"
    ],
    "k": "Stabil auf beiden Beinen stehen, Knie locker (nicht durchgedrückt), keine Drehung im Knie.",
-   "q": "single arm cable row form"
+   "q": "single arm cable row form",
+   "img": "Seated_One-arm_Cable_Pulley_Rows"
   },
   "Rudermaschine brustgestützt": {
    "f": [
@@ -1451,7 +1462,8 @@
    "x": [
     "Brust vom Polster heben"
    ],
-   "q": "chest supported row machine wide grip"
+   "q": "chest supported row machine wide grip",
+   "img": "Leverage_Iso_Row"
   },
   "Jefferson Curl": {
    "f": [
@@ -1475,7 +1487,8 @@
    "x": [
     "Hohlkreuz"
    ],
-   "q": "shoulder press machine form"
+   "q": "shoulder press machine form",
+   "img": "Leverage_Shoulder_Press"
   },
   "Seitheben Kabel einarmig": {
    "f": [
@@ -1488,7 +1501,9 @@
     "Schultern hochziehen"
    ],
    "k": "Stabil auf beiden Beinen stehen, Knie locker (nicht durchgedrückt), keine Drehung im Knie.",
-   "q": "behind the back cable lateral raise"
+   "q": "behind the back cable lateral raise",
+   "img": "Cable_Seated_Lateral_Raise",
+   "imgSim": true
   },
   "Seitheben Maschine": {
    "f": [
@@ -1510,7 +1525,8 @@
     "Zu schwer – Rumpf lehnt zurück"
    ],
    "k": "Stabil auf beiden Beinen stehen, Knie locker (nicht durchgedrückt), keine Drehung im Knie.",
-   "q": "face pull rope form"
+   "q": "face pull rope form",
+   "img": "Face_Pull"
   },
   "Reverse Butterfly Maschine": {
    "f": [
@@ -1521,7 +1537,8 @@
    "x": [
     "Mit Schwung"
    ],
-   "q": "reverse pec deck form"
+   "q": "reverse pec deck form",
+   "img": "Reverse_Machine_Flyes"
   },
   "Reverse Fly Kabel einarmig": {
    "f": [
@@ -1532,7 +1549,9 @@
     "Oberkörper dreht mit"
    ],
    "k": "Stabil auf beiden Beinen stehen, Knie locker (nicht durchgedrückt), keine Drehung im Knie.",
-   "q": "single arm cable reverse fly"
+   "q": "single arm cable reverse fly",
+   "img": "Cable_Rear_Delt_Fly",
+   "imgSim": true
   },
   "Shrugs Multipresse": {
    "f": [
@@ -1544,7 +1563,9 @@
     "Kopf nach vorne schieben"
    ],
    "k": "Stabil auf beiden Beinen stehen, Knie locker (nicht durchgedrückt), keine Drehung im Knie.",
-   "q": "smith machine shrug form"
+   "q": "smith machine shrug form",
+   "img": "Barbell_Shrug",
+   "imgSim": true
   },
   "Bayesian Curl Kabel": {
    "f": [
@@ -1567,7 +1588,8 @@
     "Schwung aus dem Rücken"
    ],
    "k": "Stabil auf beiden Beinen stehen, Knie locker (nicht durchgedrückt), keine Drehung im Knie.",
-   "q": "cable bar curl form"
+   "q": "cable bar curl form",
+   "img": "Standing_Biceps_Cable_Curl"
   },
   "Hammercurls Kabel (Seil)": {
    "f": [
@@ -1578,7 +1600,8 @@
     "Ellbogen nach vorne"
    ],
    "k": "Stabil auf beiden Beinen stehen, Knie locker (nicht durchgedrückt), keine Drehung im Knie.",
-   "q": "cable rope hammer curl"
+   "q": "cable rope hammer curl",
+   "img": "Cable_Hammer_Curls_-_Rope_Attachment"
   },
   "Überkopf-Trizepsstrecken Kabel": {
    "f": [
@@ -1590,7 +1613,8 @@
     "Ellbogen gehen weit auseinander"
    ],
    "k": "Stabil auf beiden Beinen stehen, Knie locker (nicht durchgedrückt), keine Drehung im Knie.",
-   "q": "overhead cable triceps extension rope"
+   "q": "overhead cable triceps extension rope",
+   "img": "Cable_Rope_Overhead_Triceps_Extension"
   },
   "Trizepsdrücken Kabel": {
    "f": [
@@ -1601,7 +1625,8 @@
     "Oberkörper drückt mit"
    ],
    "k": "Stabil auf beiden Beinen stehen, Knie locker (nicht durchgedrückt), keine Drehung im Knie.",
-   "q": "triceps rope pushdown form"
+   "q": "triceps rope pushdown form",
+   "img": "Triceps_Pushdown"
   },
   "Kurzhantel-Bankdrücken": {
    "f": [
@@ -1613,7 +1638,8 @@
     "Hanteln unkontrolliert fallen lassen"
    ],
    "k": "Hanteln zum Start im Sitzen auf die Oberschenkel legen und mit dem Zurücklegen hochbringen – nicht mit den Beinen hochkicken.",
-   "q": "Kurzhantel Bankdrücken Ausführung"
+   "q": "Kurzhantel Bankdrücken Ausführung",
+   "img": "Dumbbell_Bench_Press"
   },
   "Kurzhantel-Bankdrücken Neutralgriff": {
    "f": [
@@ -1624,7 +1650,8 @@
     "Hohlkreuz"
    ],
    "k": "Start wie beim Kurzhantel-Bankdrücken, nicht hochkicken.",
-   "q": "neutral grip dumbbell bench press"
+   "q": "neutral grip dumbbell bench press",
+   "img": "Dumbbell_Bench_Press_with_Neutral_Grip"
   },
   "Liegestütze": {
    "f": [
@@ -1636,7 +1663,8 @@
     "Hüfte hängt durch"
    ],
    "k": "Auf den Füssen, nicht auf den Knien. Über Hocke/Seitlage in Position gehen, nicht auf das operierte Knie stützen.",
-   "q": "Liegestütze richtige Ausführung"
+   "q": "Liegestütze richtige Ausführung",
+   "img": "Pushups"
   },
   "Liegestütze Füsse erhöht": {
    "f": [
@@ -1647,7 +1675,8 @@
     "Kopf hängt nach unten"
    ],
    "k": "Nicht über die Knie in Position gehen.",
-   "q": "decline push up form"
+   "q": "decline push up form",
+   "img": "Push-Ups_With_Feet_Elevated"
   },
   "Kurzhantel-Fliegende": {
    "f": [
@@ -1658,7 +1687,8 @@
    "x": [
     "Zu schwer – wird zum Drücken"
    ],
-   "q": "dumbbell fly form"
+   "q": "dumbbell fly form",
+   "img": "Dumbbell_Flyes"
   },
   "Kurzhantel-Pullover": {
    "f": [
@@ -1669,7 +1699,8 @@
    "x": [
     "Hohlkreuz"
    ],
-   "q": "dumbbell pullover form"
+   "q": "dumbbell pullover form",
+   "img": "Straight-Arm_Dumbbell_Pullover"
   },
   "Band-Latzug sitzend": {
    "f": [
@@ -1713,7 +1744,8 @@
     "Rumpf dreht auf"
    ],
    "k": "Nicht mit dem operierten Knie auf die Bank knien – beide Füsse am Boden in Schrittstellung.",
-   "q": "one arm dumbbell row form"
+   "q": "one arm dumbbell row form",
+   "img": "One-Arm_Dumbbell_Row"
   },
   "Langhantel-Rudern breit": {
    "f": [
@@ -1726,7 +1758,8 @@
     "Hochreissen mit Schwung"
    ],
    "k": "Stange mit geradem Rücken und leicht gebeugten Knien aufnehmen; keine Drehung im Knie, moderates Gewicht.",
-   "q": "barbell row form"
+   "q": "barbell row form",
+   "img": "Bent_Over_Barbell_Row"
   },
   "Kurzhantel-Schulterdrücken sitzend": {
    "f": [
@@ -1736,7 +1769,8 @@
    "x": [
     "Hohlkreuz"
    ],
-   "q": "seated dumbbell shoulder press form"
+   "q": "seated dumbbell shoulder press form",
+   "img": "Dumbbell_Shoulder_Press"
   },
   "Seitheben Kurzhantel": {
    "f": [
@@ -1748,7 +1782,8 @@
     "Schultern hochziehen"
    ],
    "k": "Stehend: Stabil auf beiden Beinen stehen, Knie locker (nicht durchgedrückt), keine Drehung im Knie.",
-   "q": "dumbbell lateral raise form"
+   "q": "dumbbell lateral raise form",
+   "img": "Side_Lateral_Raise"
   },
   "Band-Curl hinter dem Körper": {
    "f": [
@@ -1780,7 +1815,8 @@
    "x": [
     "Ellbogen gehen auseinander"
    ],
-   "q": "seated dumbbell overhead triceps extension"
+   "q": "seated dumbbell overhead triceps extension",
+   "img": "Standing_Dumbbell_Triceps_Extension"
   },
   "Reverse Flys Kurzhantel": {
    "f": [
@@ -1790,7 +1826,9 @@
    "x": [
     "Zu schwer, Schwung"
    ],
-   "q": "seated bent over dumbbell reverse fly"
+   "q": "seated bent over dumbbell reverse fly",
+   "img": "Seated_Bent-Over_Rear_Delt_Raise",
+   "imgSim": true
   },
   "Langhantel-Curls": {
    "f": [
@@ -1801,7 +1839,8 @@
     "Schwung aus dem Rücken"
    ],
    "k": "Stange mit geradem Rücken aufnehmen. Stabil auf beiden Beinen stehen, Knie locker (nicht durchgedrückt), keine Drehung im Knie.",
-   "q": "barbell curl form"
+   "q": "barbell curl form",
+   "img": "Barbell_Curl"
   },
   "Kurzhantel-Shrugs": {
    "f": [
@@ -1811,7 +1850,8 @@
     "Schultern kreisen"
    ],
    "k": "Stabil auf beiden Beinen stehen, Knie locker (nicht durchgedrückt), keine Drehung im Knie.",
-   "q": "dumbbell shrug form"
+   "q": "dumbbell shrug form",
+   "img": "Dumbbell_Shrug"
   },
   "Hammercurls Kurzhantel": {
    "f": [
@@ -1822,7 +1862,8 @@
     "Schwung"
    ],
    "k": "Stabil auf beiden Beinen stehen, Knie locker (nicht durchgedrückt), keine Drehung im Knie.",
-   "q": "dumbbell hammer curl form"
+   "q": "dumbbell hammer curl form",
+   "img": "Hammer_Curls"
   },
   "Band-Überkopf-Trizepsstrecken": {
    "f": [
@@ -1857,7 +1898,8 @@
     "Schwung mit den Beinen (Kipping)"
    ],
    "k": "Nicht von der Stange springen und nicht abspringen: über einen Stuhl oder die Bank hoch- und kontrolliert wieder absteigen. Beine ruhig, nicht schwingen.",
-   "q": "Klimmzüge richtige Ausführung"
+   "q": "Klimmzüge richtige Ausführung",
+   "img": "Pullups"
   },
   "Klimmzüge eng (Untergriff/Neutral)": {
    "f": [
@@ -1870,7 +1912,8 @@
     "Schwung"
    ],
    "k": "Nicht von der Stange springen und nicht abspringen: über einen Stuhl oder die Bank hoch- und kontrolliert wieder absteigen. Beine ruhig, nicht schwingen.",
-   "q": "chin up proper form"
+   "q": "chin up proper form",
+   "img": "Chin-Up"
   },
   "Langhantel-Rudern eng (Untergriff)": {
    "f": [
@@ -1883,7 +1926,8 @@
     "Schwung aus der Hüfte"
    ],
    "k": "Stange mit geradem Rücken und leicht gebeugten Knien aufnehmen; keine Drehung im Knie.",
-   "q": "underhand barbell row form"
+   "q": "underhand barbell row form",
+   "img": "Reverse_Grip_Bent-Over_Rows"
   },
   "Kurzhantel-Curls": {
    "f": [
@@ -1895,7 +1939,8 @@
     "Ellbogen wandern nach vorne"
    ],
    "k": "Stabil auf beiden Beinen stehen, Knie locker (nicht durchgedrückt), keine Drehung im Knie.",
-   "q": "dumbbell biceps curl form"
+   "q": "dumbbell biceps curl form",
+   "img": "Dumbbell_Bicep_Curl"
   },
   "Y-Raises bäuchlings": {
    "f": [
@@ -1920,7 +1965,8 @@
     "Zu schwer – Schultern drücken mit"
    ],
    "k": "Stange im Sitzen auf die Oberschenkel legen und mit dem Zurücklegen in Position bringen.",
-   "q": "barbell skull crusher form"
+   "q": "barbell skull crusher form",
+   "img": "Lying_Triceps_Press"
   },
   "Abduktoren Maschine": {
    "f": [
@@ -1932,7 +1978,8 @@
     "Mit Schwung arbeiten",
     "Oberkörper nach vorne kippen, um mehr Gewicht zu schaffen"
    ],
-   "q": "hip abduction machine form"
+   "q": "hip abduction machine form",
+   "img": "Thigh_Abductor"
   },
   "Adduktoren Maschine": {
    "f": [
@@ -1944,7 +1991,8 @@
     "Polster direkt am Knie",
     "Gewicht in der gedehnten Position fallen lassen"
    ],
-   "q": "hip adduction machine form"
+   "q": "hip adduction machine form",
+   "img": "Thigh_Adductor"
   },
   "Beinpresse": {
    "f": [
@@ -1958,7 +2006,8 @@
     "Becken rollt unten vom Polster ab",
     "Knie verdreht"
    ],
-   "q": "leg press proper form knee"
+   "q": "leg press proper form knee",
+   "img": "Leg_Press"
   },
   "Seitliches Beinheben liegend": {
    "f": [
@@ -1994,7 +2043,9 @@
     "Auf die Bank plumpsen",
     "Drehen im Knie"
    ],
-   "q": "goblet box squat form"
+   "q": "goblet box squat form",
+   "img": "Goblet_Squat",
+   "imgSim": true
   },
   "Scott-Curls Kurzhantel (Schrägbank)": {
    "f": [
@@ -2007,7 +2058,9 @@
     "Gewicht unten fallen lassen",
     "Mit dem Oberkörper Schwung holen"
    ],
-   "q": "single arm dumbbell preacher curl incline bench"
+   "q": "single arm dumbbell preacher curl incline bench",
+   "img": "One_Arm_Dumbbell_Preacher_Curl",
+   "imgSim": true
   },
   "Wadenheben Beinpresse": {
    "f": [
@@ -2021,7 +2074,8 @@
     "Füsse rutschen von der Platte"
    ],
    "k": "Sicherung der Beinpresse während der Wadenübung nicht lösen, falls möglich; Knie nie ganz durchdrücken.",
-   "q": "leg press calf raise form"
+   "q": "leg press calf raise form",
+   "img": "Calf_Press_On_The_Leg_Press_Machine"
   },
   "Wadenheben Multipresse": {
    "f": [
@@ -2033,7 +2087,8 @@
     "Wippen mit Schwung"
    ],
    "k": "Stabil stehen, keine Drehung im Knie.",
-   "q": "smith machine calf raise form"
+   "q": "smith machine calf raise form",
+   "img": "Smith_Machine_Calf_Raise"
   },
   "Wadenheben einbeinig auf Stufe": {
    "f": [
@@ -2045,7 +2100,9 @@
     "Knie beugen und strecken"
    ],
    "k": "Knie gestreckt, aber nicht durchgedrückt; gut festhalten.",
-   "q": "single leg calf raise on step"
+   "q": "single leg calf raise on step",
+   "img": "Standing_Dumbbell_Calf_Raise",
+   "imgSim": true
   },
   "Serratus Punch Kabel einarmig": {
    "f": [
@@ -2073,7 +2130,12 @@
     "Auf dem Knie abstützen"
    ],
    "k": "Nicht auf dem operierten Knie knien.",
-   "q": "incline push up plus serratus"
+   "q": "incline push up plus serratus",
+   "img": "Incline_Push-Up",
+   "imgSim": true
+  },
+  "Pallof Press Kabel": {
+   "img": "Pallof_Press"
   }
  }
 }
