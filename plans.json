@@ -1,6 +1,6 @@
 {
- "version": 9,
- "updated": "2026-12-05",
+ "version": 10,
+ "updated": "2026-12-06",
  "note": "Trainingspläne und Technik-Hinweise. Bei jeder Änderung version um 1 erhöhen – die App übernimmt die neue Version beim nächsten Start.",
  "plans": {
   "pushpull": {
@@ -11,7 +11,7 @@
     "Aufwärmen 5–8 min Armergometer + 2 leichte Aufwärmsätze der ersten Übung.",
     "Doppelte Progression: alle Sätze am oberen Wdh.-Ende mit Ziel-RIR → nächstes Mal +1 Gewichtsstufe.",
     "RIR = Wiederholungen in Reserve. Alle 6–8 Wochen eine leichtere Woche (Deload).",
-    "Knie: Beine dürfen abstützen; nicht springen, nicht auf dem operierten Knie knien, keine Drehung im Knie."
+    "Knie: Beine dürfen abstützen; nicht springen, nicht knien, keine Drehung im Knie."
    ],
    "days": [
     {
@@ -237,7 +237,7 @@
       {
        "label": "9a",
        "name": "Beinpresse",
-       "note": "Beinblock · Supersatz mit dem Wadenheben · Knie nur bis ca. 90° beugen (oder so weit die Physio freigibt); Füsse schulterbreit mittig-hoch auf der Platte, Knie zeigen Richtung Zehen, nicht nach innen fallen lassen, oben nicht durchdrücken; keine Drehung im Knie. Mit Reserve trainieren – Schmerz über der Schmerzgrenze: abbrechen",
+       "note": "Beinblock · Supersatz mit dem Wadenheben · Knie nur bis ca. 90° beugen (oder so weit beschwerdefrei); Füsse schulterbreit mittig-hoch auf der Platte, Knie zeigen Richtung Zehen, nicht nach innen fallen lassen, oben nicht durchdrücken; keine Drehung im Knie. Mit Reserve trainieren – Schmerz über der Schmerzgrenze: abbrechen",
        "repMin": 10,
        "repMax": 15,
        "reps": "10–15",
@@ -386,7 +386,7 @@
       },
       {
        "name": "Serratus Punch Kabel einarmig",
-       "note": "Ersatz für Kabel-Pullover (Schulterschmerz rechts) · zielt auf den Serratus anterior: Kabel auf Brusthöhe hinter dir, Arm gestreckt leicht über Schulterhöhe nach vorne-oben, am Ende das Schulterblatt aktiv nach vorne schieben („Plus“), 1 s halten, Schultern nicht hochziehen. Leicht beginnen, schmerzfrei – rechte Seite zuerst",
+       "note": "Ersatz für Kabel-Pullover · zielt auf den Serratus anterior: Kabel auf Brusthöhe hinter dir, Arm gestreckt leicht über Schulterhöhe nach vorne-oben, am Ende das Schulterblatt aktiv nach vorne schieben („Plus“), 1 s halten, Schultern nicht hochziehen. Leicht beginnen, schmerzfrei – schwächere Seite zuerst",
        "sets": 3,
        "reps": "12–15",
        "repMin": 12,
@@ -489,7 +489,7 @@
       {
        "label": "9a",
        "name": "Beinpresse",
-       "note": "Beinblock · Supersatz mit dem Wadenheben · Knie nur bis ca. 90° beugen (oder so weit die Physio freigibt); Füsse schulterbreit mittig-hoch auf der Platte, Knie zeigen Richtung Zehen, nicht nach innen fallen lassen, oben nicht durchdrücken; keine Drehung im Knie. Mit Reserve trainieren – Schmerz über der Schmerzgrenze: abbrechen",
+       "note": "Beinblock · Supersatz mit dem Wadenheben · Knie nur bis ca. 90° beugen (oder so weit beschwerdefrei); Füsse schulterbreit mittig-hoch auf der Platte, Knie zeigen Richtung Zehen, nicht nach innen fallen lassen, oben nicht durchdrücken; keine Drehung im Knie. Mit Reserve trainieren – Schmerz über der Schmerzgrenze: abbrechen",
        "repMin": 10,
        "repMax": 15,
        "reps": "10–15",
@@ -541,7 +541,7 @@
     "Aufwärmen 5–8 min Armergometer + 2 leichte Aufwärmsätze der ersten Übung.",
     "Doppelte Progression: alle Sätze am oberen Wdh.-Ende mit Ziel-RIR → nächstes Mal +1 Gewichtsstufe.",
     "RIR = Wiederholungen in Reserve (2 = du hättest noch 2 geschafft).",
-    "Knie: Beine dürfen abstützen; nicht springen, nicht auf dem operierten Knie knien, keine Drehung im Knie.",
+    "Knie: Beine dürfen abstützen; nicht springen, nicht knien, keine Drehung im Knie.",
     "Supersätze (a/b) an derselben Einzelrolle: gleiche Höhe, gleicher Griff, im Wechsel.",
     "16-Wochen-Zyklus: Woche 7 und 14 sind Deload-Wochen (halbe Sätze, die App passt das automatisch an). Ab Woche 8 sind 5 Isolationsübungen getauscht, die Hauptübungen bleiben."
    ],
@@ -730,7 +730,7 @@
       {
        "label": "8a",
        "name": "Beinpresse",
-       "note": "Beinblock · Supersatz mit dem Wadenheben · Knie nur bis ca. 90° beugen (oder so weit die Physio freigibt); Füsse schulterbreit mittig-hoch auf der Platte, Knie zeigen Richtung Zehen, nicht nach innen fallen lassen, oben nicht durchdrücken; keine Drehung im Knie. Mit Reserve trainieren – Schmerz über der Schmerzgrenze: abbrechen",
+       "note": "Beinblock · Supersatz mit dem Wadenheben · Knie nur bis ca. 90° beugen (oder so weit beschwerdefrei); Füsse schulterbreit mittig-hoch auf der Platte, Knie zeigen Richtung Zehen, nicht nach innen fallen lassen, oben nicht durchdrücken; keine Drehung im Knie. Mit Reserve trainieren – Schmerz über der Schmerzgrenze: abbrechen",
        "repMin": 10,
        "repMax": 15,
        "reps": "10–15",
@@ -1058,7 +1058,7 @@
       },
       {
        "name": "Serratus Punch Kabel einarmig",
-       "note": "Ersatz für Kabel-Pullover (Schulterschmerz rechts) · zielt auf den Serratus anterior: Kabel auf Brusthöhe hinter dir, Arm gestreckt leicht über Schulterhöhe nach vorne-oben, am Ende das Schulterblatt aktiv nach vorne schieben („Plus“), 1 s halten, Schultern nicht hochziehen. Leicht beginnen, schmerzfrei – rechte Seite zuerst",
+       "note": "Ersatz für Kabel-Pullover · zielt auf den Serratus anterior: Kabel auf Brusthöhe hinter dir, Arm gestreckt leicht über Schulterhöhe nach vorne-oben, am Ende das Schulterblatt aktiv nach vorne schieben („Plus“), 1 s halten, Schultern nicht hochziehen. Leicht beginnen, schmerzfrei – schwächere Seite zuerst",
        "sets": 3,
        "reps": "12–15",
        "repMin": 12,
@@ -1122,7 +1122,7 @@
       {
        "label": "8a",
        "name": "Beinpresse",
-       "note": "Beinblock · Supersatz mit dem Wadenheben · Knie nur bis ca. 90° beugen (oder so weit die Physio freigibt); Füsse schulterbreit mittig-hoch auf der Platte, Knie zeigen Richtung Zehen, nicht nach innen fallen lassen, oben nicht durchdrücken; keine Drehung im Knie. Mit Reserve trainieren – Schmerz über der Schmerzgrenze: abbrechen",
+       "note": "Beinblock · Supersatz mit dem Wadenheben · Knie nur bis ca. 90° beugen (oder so weit beschwerdefrei); Füsse schulterbreit mittig-hoch auf der Platte, Knie zeigen Richtung Zehen, nicht nach innen fallen lassen, oben nicht durchdrücken; keine Drehung im Knie. Mit Reserve trainieren – Schmerz über der Schmerzgrenze: abbrechen",
        "repMin": 10,
        "repMax": 15,
        "reps": "10–15",
@@ -1475,7 +1475,7 @@
     "Zu schweres Gewicht",
     "Schnell oder ruckartig"
    ],
-   "k": "Knie leicht gebeugt, nicht durchdrücken – ein Knie ohne Kreuzband neigt zum Überstrecken.",
+   "k": "Knie leicht gebeugt, nicht durchdrücken – ein instabiles Knie neigt zum Überstrecken.",
    "q": "Jefferson curl Ausführung"
   },
   "Schulterpresse Maschine": {
@@ -1662,7 +1662,7 @@
    "x": [
     "Hüfte hängt durch"
    ],
-   "k": "Auf den Füssen, nicht auf den Knien. Über Hocke/Seitlage in Position gehen, nicht auf das operierte Knie stützen.",
+   "k": "Auf den Füssen, nicht auf den Knien. Über Hocke/Seitlage in Position gehen, nicht auf ein Knie stützen.",
    "q": "Liegestütze richtige Ausführung",
    "img": "Pushups"
   },
@@ -1743,7 +1743,7 @@
    "x": [
     "Rumpf dreht auf"
    ],
-   "k": "Nicht mit dem operierten Knie auf die Bank knien – beide Füsse am Boden in Schrittstellung.",
+   "k": "Nicht mit dem Knie auf die Bank knien – beide Füsse am Boden in Schrittstellung.",
    "q": "one arm dumbbell row form",
    "img": "One-Arm_Dumbbell_Row"
   },
@@ -2129,7 +2129,7 @@
     "Hohlkreuz",
     "Auf dem Knie abstützen"
    ],
-   "k": "Nicht auf dem operierten Knie knien.",
+   "k": "Nicht knien.",
    "q": "incline push up plus serratus",
    "img": "Incline_Push-Up",
    "imgSim": true

@@ -334,7 +334,7 @@ async function init(){
 }
 
 /* Neue App-Version erkennen: beim Zurückkehren in die App prüfen und neu laden, wenn gerade nichts eingegeben wird */
-const APP_VERSION='43';
+const APP_VERSION='44';
 async function checkUpdate(){
   try{ const r=await fetch('version.json?'+Date.now(),{cache:'no-store'}); if(!r.ok) return; const v=(await r.json()).version;
     if(v && v!==APP_VERSION && !S.dirty && !S.saving && !$('#timer').classList.contains('show') && !S.nutAdd && !(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))) location.reload(); }catch(e){}
@@ -1192,7 +1192,7 @@ function viewSync(){
   h+='<div class="grid2" style="margin-top:10px"><button class="btn" data-action="export">Daten exportieren</button><label class="btn" style="cursor:pointer">Backup importieren<input type="file" accept="application/json,.json" data-action="import" style="display:none"></label></div></div>';
   return h;
 }
-/* ---------- Velo (Knie-Reha / Aufbau vor der 2. OP) ---------- */
+/* ---------- Velo (Knie-Aufbau) ---------- */
 const CARDIO_DEF={sessions:3, startMin:20, maxMin:45, step:5, painMax:3, note:''};
 function cardioCfg(){ return {...CARDIO_DEF, ...(S.cardioCfg||{})}; }
 const isBike=c=>/cycl|bik|ride|velo|ergo/.test((c.type||'')+' '+(c.name||'').toLowerCase());
@@ -1217,7 +1217,7 @@ function viewCardio(){
   const cfg=cardioCfg(), P=cardioPlan(), mon=mondayOf(today()), wk=cardioWeek(mon);
   const doneMin=wk.reduce((a,c)=>a+(c.min||0),0), tgtMin=P.min*P.sessions, todayDone=wk.some(c=>c.date===today());
   const age=(S.calc&&S.calc.age)||null, hfmax=age?Math.round(208-0.7*age):null;
-  let h='<div class="card"><div class="small muted">Velo · Knie-Reha und Aufbau</div><h2 style="margin:2px 0 6px">Diese Woche: '+P.sessions+' × '+P.min+' min'+(P.deload?' (Deload)':'')+'</h2>'+
+  let h='<div class="card"><div class="small muted">Velo · Knie-Aufbau</div><h2 style="margin:2px 0 6px">Diese Woche: '+P.sessions+' × '+P.min+' min'+(P.deload?' (Deload)':'')+'</h2>'+
     '<div class="track" style="height:10px"><div class="fill" style="width:'+Math.min(100,tgtMin?doneMin/tgtMin*100:0)+'%"></div></div>'+
     '<div class="small" style="margin-top:6px">'+wk.length+' von '+P.sessions+' Einheiten · '+doneMin+' von '+tgtMin+' min</div>'+
     (()=>{ const pid=currentPlanId(), wp=pid&&S.plans&&S.plans[pid]?planWeek(pid):null; if(!wp) return '';
