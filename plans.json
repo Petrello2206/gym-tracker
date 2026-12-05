@@ -1,6 +1,6 @@
 {
- "version": 7,
- "updated": "2026-12-04",
+ "version": 8,
+ "updated": "2026-12-05",
  "note": "Trainingspläne und Technik-Hinweise. Bei jeder Änderung version um 1 erhöhen – die App übernimmt die neue Version beim nächsten Start.",
  "plans": {
   "pushpull": {
@@ -385,15 +385,15 @@
        "ss": null
       },
       {
-       "label": "3",
-       "name": "Kabel-Pullover",
+       "name": "Serratus Punch Kabel einarmig",
+       "note": "Ersatz für Kabel-Pullover (Schulterschmerz rechts) · zielt auf den Serratus anterior: Kabel auf Brusthöhe hinter dir, Arm gestreckt leicht über Schulterhöhe nach vorne-oben, am Ende das Schulterblatt aktiv nach vorne schieben („Plus“), 1 s halten, Schultern nicht hochziehen. Leicht beginnen, schmerzfrei – rechte Seite zuerst",
        "sets": 3,
-       "reps": "10–15",
-       "repMin": 10,
+       "reps": "12–15",
+       "repMin": 12,
        "repMax": 15,
-       "rir": "0–1",
-       "rest": 120,
-       "note": "Stehend, Arme fast gestreckt",
+       "rir": "2–3",
+       "rest": 90,
+       "label": "3",
        "ss": null
       },
       {
@@ -1057,25 +1057,25 @@
        }
       },
       {
-       "label": "6",
-       "name": "Kabel-Pullover",
-       "note": "Rolle oben; Arme fast gestreckt",
-       "repMax": 15,
-       "repMin": 10,
-       "reps": "10–15",
-       "rest": 120,
-       "rir": "0–1",
+       "name": "Serratus Punch Kabel einarmig",
+       "note": "Ersatz für Kabel-Pullover (Schulterschmerz rechts) · zielt auf den Serratus anterior: Kabel auf Brusthöhe hinter dir, Arm gestreckt leicht über Schulterhöhe nach vorne-oben, am Ende das Schulterblatt aktiv nach vorne schieben („Plus“), 1 s halten, Schultern nicht hochziehen. Leicht beginnen, schmerzfrei – rechte Seite zuerst",
        "sets": 3,
-       "ss": null,
+       "reps": "12–15",
+       "repMin": 12,
+       "repMax": 15,
+       "rir": "2–3",
+       "rest": 90,
        "home": {
-        "name": "Kurzhantel-Pullover",
+        "name": "Liegestütz-Plus an der Bank",
         "reps": "10–15",
         "repMin": 10,
         "repMax": 15,
-        "rir": "0–1",
-        "note": "Längs auf der Bank liegen, eine Hantel beidhändig, Arme fast gestreckt hinter den Kopf",
-        "maxKg": 22.5
-       }
+        "rir": "2–3",
+        "unit": "bw",
+        "note": "Hände auf der Bank, Füsse am Boden (nicht knien), oben die Schulterblätter zusätzlich auseinanderschieben („Plus“), schmerzfrei"
+       },
+       "label": "6",
+       "ss": null
       },
       {
        "label": "7a",
@@ -1452,18 +1452,6 @@
     "Brust vom Polster heben"
    ],
    "q": "chest supported row machine wide grip"
-  },
-  "Kabel-Pullover": {
-   "f": [
-    "Rolle oben, Arme fast gestreckt",
-    "In einem Bogen bis zu den Oberschenkeln ziehen – der Rücken (Lat) arbeitet",
-    "Leicht vorgebeugt, Rumpf fest"
-   ],
-   "x": [
-    "Ellbogen beugen (wird zum Trizepsdrücken)"
-   ],
-   "k": "Stabil auf beiden Beinen stehen, Knie locker (nicht durchgedrückt), keine Drehung im Knie.",
-   "q": "cable straight arm pulldown form"
   },
   "Jefferson Curl": {
    "f": [
@@ -2058,6 +2046,34 @@
    ],
    "k": "Knie gestreckt, aber nicht durchgedrückt; gut festhalten.",
    "q": "single leg calf raise on step"
+  },
+  "Serratus Punch Kabel einarmig": {
+   "f": [
+    "Mit dem Rücken zum Kabelzug, Kabel auf Brusthöhe",
+    "Arm gestreckt leicht über Schulterhöhe nach vorne-oben stossen",
+    "Am Ende das Schulterblatt nach vorne schieben und 1 s halten",
+    "Langsam zurück, Schulterblatt kontrolliert zurückziehen"
+   ],
+   "x": [
+    "Schultern zum Ohr hochziehen",
+    "Mit dem Oberkörper mitdrehen",
+    "Ellbogen beugen (wird zum Drücken)"
+   ],
+   "k": "Nur schmerzfrei; bei Schmerz Gewicht senken oder Winkel flacher wählen.",
+   "q": "cable serratus punch"
+  },
+  "Liegestütz-Plus an der Bank": {
+   "f": [
+    "Hände auf der Bank, Körper gerade, Füsse am Boden",
+    "Normal hochdrücken, oben Schulterblätter zusätzlich auseinanderschieben",
+    "Kurz halten, kontrolliert zurück"
+   ],
+   "x": [
+    "Hohlkreuz",
+    "Auf dem Knie abstützen"
+   ],
+   "k": "Nicht auf dem operierten Knie knien.",
+   "q": "incline push up plus serratus"
   }
  }
 }
