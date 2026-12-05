@@ -128,7 +128,6 @@ label.btn{text-align:center}
 .mini3>div{background:var(--bg);border-radius:10px;padding:8px}
 .mini3 b{display:block;font-size:17px}
 .mini3 span{display:block;font-size:12px;color:var(--muted)}
-.zs{font-size:.85em;opacity:.75;font-weight:400}
 .mini3 .track.sm{height:6px;margin:5px 0 3px;background:var(--card);border-color:var(--line)}
 .comp{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
 .comp td{padding:4px 2px;border-top:1px solid var(--line)}
@@ -335,7 +334,7 @@ async function init(){
 }
 
 /* Neue App-Version erkennen: beim Zurückkehren in die App prüfen und neu laden, wenn gerade nichts eingegeben wird */
-const APP_VERSION='42';
+const APP_VERSION='43';
 async function checkUpdate(){
   try{ const r=await fetch('version.json?'+Date.now(),{cache:'no-store'}); if(!r.ok) return; const v=(await r.json()).version;
     if(v && v!==APP_VERSION && !S.dirty && !S.saving && !$('#timer').classList.contains('show') && !S.nutAdd && !(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))) location.reload(); }catch(e){}
@@ -1542,17 +1541,15 @@ init();
 <script>
 /* ============================================================
    Ernährung
-   products/<barcode>      { barcode, name, brand, per100:{kcal,protein,carbs,fat,sugar?}, serving, source, updatedAt }
+   products/<barcode>      { barcode, name, brand, per100:{kcal,protein,carbs,fat}, serving, source, updatedAt }
    pending/<barcode>       { barcode, label, firstScan, status: offen | nicht gefunden }
-   nutrition/<YYYY-MM-DD>  { date, items:[{id, meal, barcode?, name, grams, kcal?, protein?, carbs?, fat?, sugar? (davon Zucker), addedAt}] }
+   nutrition/<YYYY-MM-DD>  { date, items:[{id, meal, barcode?, name, grams, kcal?, protein?, carbs?, fat?, addedAt}] }
    settings/nutrition      { kcal, protein, carbs, fat }
    Werte von Barcode-Einträgen werden immer aus products/ berechnet:
    sobald Claude einen offenen Barcode abgeglichen hat, stimmen auch die alten Einträge.
    ============================================================ */
 const MEALS=['Frühstück','Mittagessen','Abendessen','Snacks'];
-const MACROS=[['kcal','Kalorien','kcal'],['protein','Protein','g'],['carbs','Kohlenhydrate','g'],['fat','Fett','g'],['sugar','davon Zucker','g']];
-const OPTIONAL_MACROS=['sugar']; // Zucker ist Teil der Kohlenhydrate: wird nur klein angezeigt, ist freiwillig und hat kein Tagesziel
-const zs=v=>v==null?'':' <span class="zs">(Zucker '+fmtKg(v)+' g)</span>';
+const MACROS=[['kcal','Kalorien','kcal'],['protein','Protein','g'],['carbs','Kohlenhydrate','g'],['fat','Fett','g']];
 Object.assign(S,{dishes:[], sample:null, sampleImages:false, products:{}, pending:{}, nut:{}, nutGoals:{}, nutDate:today(), nutAdd:null, nutBusy:false});
 
 function nutInit(db){
@@ -1576,7 +1573,7 @@ async function deleteOwn(kind,id){
   // bereits erfasste Einträge behalten ihre Werte: Nährwerte fest in den Eintrag schreiben
   for(const d of Object.keys(S.nut)){
     const items=dayItems(d); if(!items.some(i=>i.barcode===id)) continue;
-    const fixed=items.map(i=>{ if(i.barcode!==id) return i; const m=itemMacros(i)||{}; const {barcode,...rest}=i; const o={...rest, name:itemName(i)}; MACROS.forEach(([k])=>{ if(m[k]!=null||!OPTIONAL_MACROS.includes(k)) o[k]=Math.round((m[k]||0)*10)/10; }); return o; });
+    const fixed=items.map(i=>{ if(i.barcode!==id) return i; const m=itemMacros(i)||{}; const {barcode,...rest}=i; const o={...rest, name:itemName(i)}; MACROS.forEach(([k])=>o[k]=Math.round((m[k]||0)*10)/10); return o; });
     if(!await dbWrite(()=>S.db.doc('nutrition/'+d).set({...S.nut[d], items:fixed}))) return;
   }
   if(await dbWrite(()=>S.db.doc('products/'+id).delete())){ delete S.products[id]; render(); toast('Produkt gelöscht – bisherige Einträge bleiben'); }
@@ -1584,14 +1581,14 @@ async function deleteOwn(kind,id){
 function itemMacros(it){
   if(it.barcode){
     const p=S.products[it.barcode]; if(!p||!p.per100) return null;
-    const f=(it.grams||0)/100; const r={}; MACROS.forEach(([k])=>r[k]=(p.per100[k]==null&&OPTIONAL_MACROS.includes(k))?null:(p.per100[k]||0)*f); return r;
+    const f=(it.grams||0)/100; const r={}; MACROS.forEach(([k])=>r[k]=(p.per100[k]||0)*f); return r;
   }
-  const r={}; MACROS.forEach(([k])=>r[k]=(it[k]==null&&OPTIONAL_MACROS.includes(k))?null:(it[k]||0)); return r;
+  const r={}; MACROS.forEach(([k])=>r[k]=it[k]||0); return r;
 }
 function itemName(it){ if(it.barcode){ const p=S.products[it.barcode]; if(p) return (p.name||'Produkt')+(p.brand?' · '+p.brand:''); return it.name||('Barcode '+it.barcode); } return it.name||'Eintrag'; }
 function dayItems(date){ return (S.nut[date]&&S.nut[date].items)||[]; }
 function dayTotals(date){
-  const t={kcal:0,protein:0,carbs:0,fat:0,sugar:0}; let open=0;
+  const t={kcal:0,protein:0,carbs:0,fat:0}; let open=0;
   dayItems(date).forEach(it=>{ const m=itemMacros(it); if(!m){open++;return;} MACROS.forEach(([k])=>t[k]+=m[k]); });
   return {t,open};
 }
@@ -1673,15 +1670,15 @@ function latestWeight(){ const b=(S.body||[]).find(x=>x.weight); return b?b.weig
 
 /* Typische Nährwerte pro 100 g (Richtwerte) für Protein-Vorschläge */
 const PROTEIN_FOODS=[
-  {name:'Magerquark',            per100:{kcal:67, protein:12, carbs:4,  fat:0.3, sugar:4}, portion:250, unit:'1 Becher'},
-  {name:'Skyr nature',           per100:{kcal:63, protein:11, carbs:4,  fat:0.2, sugar:4}, portion:170, unit:'1 Becher'},
-  {name:'Hüttenkäse',            per100:{kcal:98, protein:12, carbs:3,  fat:4.3, sugar:3}, portion:200, unit:'1 Becher'},
-  {name:'Proteinpulver (Whey)',  per100:{kcal:390,protein:78, carbs:7,  fat:6, sugar:5},   portion:30,  unit:'1 Shake'},
-  {name:'Pouletbrust (gegart)',  per100:{kcal:165,protein:31, carbs:0,  fat:3.6, sugar:0}, portion:150, unit:'1 Stück'},
-  {name:'Thon in Wasser (abgetropft)', per100:{kcal:116,protein:26, carbs:0, fat:1, sugar:0}, portion:120, unit:'1 Dose'},
-  {name:'Eier',                  per100:{kcal:155,protein:13, carbs:1,  fat:11, sugar:1},  portion:120, unit:'2 Eier'},
-  {name:'Tofu nature',           per100:{kcal:125,protein:13, carbs:2,  fat:7, sugar:1},   portion:150, unit:'½ Packung'},
-  {name:'Edamame',               per100:{kcal:120,protein:11, carbs:9,  fat:5, sugar:2},   portion:150, unit:'1 Schale'},
+  {name:'Magerquark',            per100:{kcal:67, protein:12, carbs:4,  fat:0.3}, portion:250, unit:'1 Becher'},
+  {name:'Skyr nature',           per100:{kcal:63, protein:11, carbs:4,  fat:0.2}, portion:170, unit:'1 Becher'},
+  {name:'Hüttenkäse',            per100:{kcal:98, protein:12, carbs:3,  fat:4.3}, portion:200, unit:'1 Becher'},
+  {name:'Proteinpulver (Whey)',  per100:{kcal:390,protein:78, carbs:7,  fat:6},   portion:30,  unit:'1 Shake'},
+  {name:'Pouletbrust (gegart)',  per100:{kcal:165,protein:31, carbs:0,  fat:3.6}, portion:150, unit:'1 Stück'},
+  {name:'Thon in Wasser (abgetropft)', per100:{kcal:116,protein:26, carbs:0, fat:1}, portion:120, unit:'1 Dose'},
+  {name:'Eier',                  per100:{kcal:155,protein:13, carbs:1,  fat:11},  portion:120, unit:'2 Eier'},
+  {name:'Tofu nature',           per100:{kcal:125,protein:13, carbs:2,  fat:7},   portion:150, unit:'½ Packung'},
+  {name:'Edamame',               per100:{kcal:120,protein:11, carbs:9,  fat:5},   portion:150, unit:'1 Schale'},
 ];
 function proteinSuggestions(missP, kcalLeft){
   const own=Object.values(S.products).filter(p=>p.per100&&p.per100.protein>=15&&p.per100.kcal&&p.per100.protein*4/p.per100.kcal>=0.25)
@@ -1698,20 +1695,20 @@ function proteinSuggestions(missP, kcalLeft){
 }
 // Einfache Gerichte (max. ~5 Zutaten, ≤ 20 min). Richtwerte pro Portion.
 const MEAL_DISHES=[
- {m:'Frühstück', n:'Skyr-Bowl', z:'250 g Skyr nature, 40 g Haferflocken, Beeren', p:33, k:330, c:42, f:3, s:17},
- {m:'Frühstück', n:'Rührei auf Vollkornbrot', z:'3 Eier, 2 Scheiben Vollkornbrot', p:26, k:400, c:30, f:18, s:4},
- {m:'Frühstück', n:'Hüttenkäse-Brot', z:'200 g Hüttenkäse, 2 Scheiben Vollkornbrot, Tomate', p:30, k:380, c:35, f:9, s:9},
- {m:'Frühstück', n:'Proteinshake mit Banane', z:'30 g Whey, 300 ml Milch, 1 Banane', p:38, k:390, c:45, f:7, s:30},
- {m:'Haupt', n:'Poulet-Reis-Pfanne', z:'200 g Pouletbrust, 80 g Reis, TK-Gemüse', p:50, k:600, c:70, f:6, s:6},
- {m:'Haupt', n:'Thon-Pasta', z:'100 g Pasta, 1 Dose Thon in Wasser, Tomatensauce', p:40, k:560, c:78, f:5, s:10},
- {m:'Haupt', n:'Lachs, Kartoffeln & Broccoli', z:'150 g Lachs, 250 g Kartoffeln, Broccoli', p:36, k:600, c:45, f:22, s:4},
- {m:'Haupt', n:'Hackfleisch-Chili', z:'150 g Rindshack, Kidneybohnen, Tomaten, 60 g Reis', p:45, k:650, c:70, f:15, s:10},
- {m:'Haupt', n:'Omelette mit Hüttenkäse', z:'4 Eier, 100 g Hüttenkäse, Salat', p:40, k:450, c:8, f:28, s:5},
- {m:'Haupt', n:'Poulet-Wrap', z:'150 g Pouletbrust, 2 Tortillas, Salat, Joghurtsauce', p:45, k:520, c:50, f:10, s:6},
- {m:'Snacks', n:'Magerquark mit Beeren', z:'250 g Magerquark, Beeren', p:30, k:220, c:14, f:1, s:16},
- {m:'Snacks', n:'Proteinpudding', z:'1 Becher (200 g)', p:20, k:150, c:12, f:3, s:8},
- {m:'Snacks', n:'Proteinshake', z:'30 g Whey mit Wasser', p:24, k:120, c:3, f:2, s:2},
- {m:'Snacks', n:'Hüttenkäse mit Gurke', z:'200 g Hüttenkäse, Gurke', p:24, k:190, c:6, f:9, s:7},
+ {m:'Frühstück', n:'Skyr-Bowl', z:'250 g Skyr nature, 40 g Haferflocken, Beeren', p:33, k:330, c:42, f:3},
+ {m:'Frühstück', n:'Rührei auf Vollkornbrot', z:'3 Eier, 2 Scheiben Vollkornbrot', p:26, k:400, c:30, f:18},
+ {m:'Frühstück', n:'Hüttenkäse-Brot', z:'200 g Hüttenkäse, 2 Scheiben Vollkornbrot, Tomate', p:30, k:380, c:35, f:9},
+ {m:'Frühstück', n:'Proteinshake mit Banane', z:'30 g Whey, 300 ml Milch, 1 Banane', p:38, k:390, c:45, f:7},
+ {m:'Haupt', n:'Poulet-Reis-Pfanne', z:'200 g Pouletbrust, 80 g Reis, TK-Gemüse', p:50, k:600, c:70, f:6},
+ {m:'Haupt', n:'Thon-Pasta', z:'100 g Pasta, 1 Dose Thon in Wasser, Tomatensauce', p:40, k:560, c:78, f:5},
+ {m:'Haupt', n:'Lachs, Kartoffeln & Broccoli', z:'150 g Lachs, 250 g Kartoffeln, Broccoli', p:36, k:600, c:45, f:22},
+ {m:'Haupt', n:'Hackfleisch-Chili', z:'150 g Rindshack, Kidneybohnen, Tomaten, 60 g Reis', p:45, k:650, c:70, f:15},
+ {m:'Haupt', n:'Omelette mit Hüttenkäse', z:'4 Eier, 100 g Hüttenkäse, Salat', p:40, k:450, c:8, f:28},
+ {m:'Haupt', n:'Poulet-Wrap', z:'150 g Pouletbrust, 2 Tortillas, Salat, Joghurtsauce', p:45, k:520, c:50, f:10},
+ {m:'Snacks', n:'Magerquark mit Beeren', z:'250 g Magerquark, Beeren', p:30, k:220, c:14, f:1},
+ {m:'Snacks', n:'Proteinpudding', z:'1 Becher (200 g)', p:20, k:150, c:12, f:3},
+ {m:'Snacks', n:'Proteinshake', z:'30 g Whey mit Wasser', p:24, k:120, c:3, f:2},
+ {m:'Snacks', n:'Hüttenkäse mit Gurke', z:'200 g Hüttenkäse, Gurke', p:24, k:190, c:6, f:9},
 ];
 function openMeals(date){
   const done=new Set(dayItems(date).map(i=>i.meal)), h=new Date().getHours(), isT=date===today();
@@ -1757,7 +1754,7 @@ function viewNutrition(){
     const pc=g[k]?t[k]/g[k]*100:0;
     return '<div><span>'+l+'</span><b>'+r0(t[k])+(k==='kcal'?'':' g')+'</b>'+
       (g[k]?'<div class="track sm"><div class="fill'+(pc>=110?' red':'')+'" style="width:'+Math.min(100,pc)+'%"></div></div>':'')+
-      '<span>'+(g[k]?'von '+r0(g[k])+' '+u:'&nbsp;')+'</span>'+(k==='carbs'?'<span class="zs">davon Zucker '+r0(t.sugar)+' g</span>':'')+'</div>'; }).join('')+'</div>';
+      '<span>'+(g[k]?'von '+r0(g[k])+' '+u:'&nbsp;')+'</span></div>'; }).join('')+'</div>';
   if(!g.kcal||!g.carbs||!g.fat){
     const r=calcMacros(S.calc);
     if(r){ const P=g.protein||r.protein, fat=r.fat, carbs=Math.max(0,Math.round((r.kcal-P*4-fat*9)/4));
@@ -1788,7 +1785,7 @@ function viewNutrition(){
     items.forEach(it=>{
       const m=itemMacros(it);
       h+='<div class="mi"><div class="mi-main" data-action="nut-move" data-id="'+esc(it.id)+'" style="cursor:pointer"><div class="mi-name">'+(it.est?'≈ ':'')+esc(itemName(it))+'</div><div class="mi-sub">'+
-        (m? (it.grams?r0(it.grams)+' g · ':'')+r0(m.kcal)+' kcal · KH '+r0(m.carbs)+' g'+zs(m.sugar)+' · F '+r0(m.fat)+' g' : I('clock')+' Nährwerte fehlen')+'</div></div>'+
+        (m? (it.grams?r0(it.grams)+' g · ':'')+r0(m.kcal)+' kcal · KH '+r0(m.carbs)+' g · F '+r0(m.fat)+' g' : I('clock')+' Nährwerte fehlen')+'</div></div>'+
         (m?'<span class="pill">'+r0(m.protein)+' g</span>':'')+
         (S.confirm==='nutdel:'+it.id ? '<button class="btn sm danger" data-action="nut-del-yes" data-id="'+esc(it.id)+'">Löschen</button><button class="btn sm ghost" data-action="confirm-no">'+I('x')+'</button>'
           : '<button class="btn sm ghost" data-action="nut-del" data-id="'+esc(it.id)+'" aria-label="Löschen">'+I('trash')+'</button>')+'</div>';
@@ -1873,10 +1870,10 @@ function viewNutAdd(){
     const p=S.products[A.code];
     if(p){
       const g=num(A.grams)||0, m=itemMacros({barcode:A.code,grams:g});
-      h+='<div><b>'+esc(p.name||'Produkt')+'</b>'+(p.brand?' <span class="muted">· '+esc(p.brand)+'</span>':'')+'<div class="small muted">pro 100 g: '+r0(p.per100.kcal)+' kcal · P '+fmtKg(p.per100.protein)+' · KH '+fmtKg(p.per100.carbs)+zs(p.per100.sugar)+' · F '+fmtKg(p.per100.fat)+'</div></div>';
+      h+='<div><b>'+esc(p.name||'Produkt')+'</b>'+(p.brand?' <span class="muted">· '+esc(p.brand)+'</span>':'')+'<div class="small muted">pro 100 g: '+r0(p.per100.kcal)+' kcal · P '+fmtKg(p.per100.protein)+' · KH '+fmtKg(p.per100.carbs)+' · F '+fmtKg(p.per100.fat)+'</div></div>';
       h+='<form id="prodForm" style="margin-top:10px"><div class="field"><label>Menge (g)</label><input name="grams" data-f="nutgrams" inputmode="decimal" value="'+esc(A.grams??'')+'"></div>'+
         (p.serving?'<div class="row" style="margin:-4px 0 10px"><button type="button" class="btn sm" data-action="nut-serv" data-g="'+p.serving+'">1 Portion ('+r0(p.serving)+' g)</button><button type="button" class="btn sm" data-action="nut-serv" data-g="100">100 g</button></div>':'')+
-        '<div class="small" id="nutPreview" style="margin-bottom:10px">'+(m?r0(m.kcal)+' kcal · P '+r0(m.protein)+' g · KH '+r0(m.carbs)+' g'+zs(p.per100.sugar!=null?m.sugar:null)+' · F '+r0(m.fat)+' g':'')+'</div>'+
+        '<div class="small" id="nutPreview" style="margin-bottom:10px">'+(m?r0(m.kcal)+' kcal · P '+r0(m.protein)+' g · KH '+r0(m.carbs)+' g · F '+r0(m.fat)+' g':'')+'</div>'+
         '<button class="btn primary block">Hinzufügen</button></form>';
     } else {
       h+='<div class="last"><b>'+(A.offline?'Barcode konnte nicht geprüft werden':'Barcode nicht gefunden')+'.</b> '+(A.offline?'Keine Verbindung zu Open Food Facts. ':'')+'Barcode <b>'+esc(A.code)+'</b> ist nicht in Open Food Facts. Fotografiere die Nährwerttabelle und lass sie von Claude lesen – dann ist das Produkt gespeichert. Oder erfasse jetzt nur die Menge und trage die Werte später nach.</div>'+
@@ -1893,10 +1890,10 @@ function viewNutAdd(){
     h+='<div class="last">'+I('clock')+' Suche Barcode '+esc(A.code)+' in Open Food Facts …</div>';
   } else if(A.mode==='import'){
     const P=A.imp||{}, per=P.per100;
-    const g=num(A.grams??P.g), m=per?(g?{kcal:per.kcal*g/100,protein:per.protein*g/100,carbs:per.carbs*g/100,fat:per.fat*g/100,sugar:per.sugar!=null?per.sugar*g/100:null}:null):{kcal:P.k,protein:P.p,carbs:P.c,fat:P.f,sugar:P.z};
-    h+='<div><b>'+esc(P.n||'Gericht')+'</b>'+(P.brand?' <span class="muted">· '+esc(P.brand)+'</span>':'')+(per?'<div class="small muted">pro 100 g: '+r0(per.kcal)+' kcal · P '+fmtKg(per.protein)+' · KH '+fmtKg(per.carbs)+zs(per.sugar)+' · F '+fmtKg(per.fat)+'</div>':'')+'</div>'+
+    const g=num(A.grams??P.g), m=per?(g?{kcal:per.kcal*g/100,protein:per.protein*g/100,carbs:per.carbs*g/100,fat:per.fat*g/100}:null):{kcal:P.k,protein:P.p,carbs:P.c,fat:P.f};
+    h+='<div><b>'+esc(P.n||'Gericht')+'</b>'+(P.brand?' <span class="muted">· '+esc(P.brand)+'</span>':'')+(per?'<div class="small muted">pro 100 g: '+r0(per.kcal)+' kcal · P '+fmtKg(per.protein)+' · KH '+fmtKg(per.carbs)+' · F '+fmtKg(per.fat)+'</div>':'')+'</div>'+
       '<form id="impForm" style="margin-top:10px">'+(per?'<div class="field"><label>Gegessen (g)</label><input name="grams" data-f="impgrams" inputmode="decimal" value="'+esc(A.grams??(P.g||P.serving||''))+'"></div>':'')+
-      '<div class="small" style="margin-bottom:10px">'+(m?r0(m.kcal)+' kcal · <b>P '+r0(m.protein)+' g</b> · KH '+r0(m.carbs)+' g'+zs(m.sugar)+' · F '+r0(m.fat)+' g':'Menge eingeben')+'</div>'+
+      '<div class="small" style="margin-bottom:10px">'+(m?r0(m.kcal)+' kcal · <b>P '+r0(m.protein)+' g</b> · KH '+r0(m.carbs)+' g · F '+r0(m.fat)+' g':'Menge eingeben')+'</div>'+
       (per?'<div class="small muted" style="margin-bottom:8px">Wird '+(A.code?'unter Barcode '+esc(A.code):'unter «Meine Produkte»')+' gespeichert.</div>':
         (A.code&&itemsWithBarcode(A.code).some(i=>i.grams)?'<div class="last" style="margin-bottom:10px">Wird deinem Eintrag <b>'+esc(itemsWithBarcode(A.code)[0].name||A.code)+'</b> ('+r0(itemsWithBarcode(A.code)[0].grams)+' g, '+fmtDate(itemsWithBarcode(A.code)[0].date)+') zugeordnet – es entsteht kein doppelter Eintrag.</div>':'<label class="row small" style="margin-bottom:10px"><input type="checkbox" name="save"> Als «Mein Gericht» speichern</label>'))+
       '<button class="btn primary block">Hinzufügen</button></form>';
@@ -1929,7 +1926,7 @@ function viewNutAdd(){
 /* --- Gericht schätzen (Claude) --- */
 const REST_FAT=10; // Zuschlag Kochfett in g für Restaurantessen (Foto-/Text-Schätzungen unterschätzen Fett typischerweise)
 function dishTotals(r, rest){
-  const t={kcal:0,protein:0,carbs:0,fat:0,sugar:0};
+  const t={kcal:0,protein:0,carbs:0,fat:0};
   (r.components||[]).forEach(c=>MACROS.forEach(([k])=>t[k]+=num(c[k])||0));
   if(rest){ t.fat+=REST_FAT; t.kcal+=REST_FAT*9; }
   return t;
@@ -1946,7 +1943,7 @@ function viewDish(A){
     h+='<label class="row small" style="margin-top:8px"><input type="checkbox" data-f="dishrest" '+(A.rest!==false?'checked':'')+'> Restaurant / Take-away (+'+REST_FAT+' g Kochfett)</label>';
     if(A.auto) h+='<div class="small muted" style="margin-top:4px">Nur aus dem Foto geschätzt. Genauer wird es mit kurzer Beschreibung: «Neu schätzen».</div>';
     h+='<form id="dishForm" style="margin-top:10px"><div class="field"><label>Name</label><input name="name" value="'+esc(r.name||A.desc||'Gericht')+'"></div><div class="grid2">'+
-      [['protein','Protein (g)'],['kcal','Kalorien (kcal)'],['carbs','Kohlenhydrate (g)'],['fat','Fett (g)'],['sugar','davon Zucker (g)']].map(([k,l])=>'<div class="field"><label>'+l+'</label><input name="'+k+'" inputmode="decimal" value="'+r0(t[k])+'"></div>').join('')+
+      [['protein','Protein (g)'],['kcal','Kalorien (kcal)'],['carbs','Kohlenhydrate (g)'],['fat','Fett (g)']].map(([k,l])=>'<div class="field"><label>'+l+'</label><input name="'+k+'" inputmode="decimal" value="'+r0(t[k])+'"></div>').join('')+
       '</div><label class="small row" style="margin:0 0 10px"><input type="checkbox" name="save"> Als «Mein Gericht» speichern (für nächstes Mal)</label>'+
       '<button class="btn primary block">Hinzufügen</button></form><button class="btn block" style="margin-top:8px" data-action="nut-est-again">Neu schätzen</button>';
     return h;
@@ -1970,14 +1967,14 @@ async function estimateDish(){
     (A.photo?'Ein Foto des Tellers ist beigefügt: nutze es für Bestandteile und Portionsgrösse, die Beschreibung hat aber Vorrang.\n':'')+
     'Regeln:\n- Zerlege das Gericht in Bestandteile mit Gramm-Angaben.\n- Verwende Werte aus Standard-Nährwerttabellen (z. B. Schweizer Nährwertdatenbank).\n'+
     '- Rechne verstecktes Fett (Bratöl, Butter, Rahm in Saucen, Dressing) als eigene Bestandteile ein, realistisch für '+(rest?'Restaurantküche':'Hausmannskost')+'.\n'+
-    '- Bei Unklarheit typische Schweizer Portionen annehmen. Protein nicht überschätzen.\n- sugar = davon Zucker (Teil der Kohlenhydrate, inkl. natürlicher Zucker aus Obst und Milch).\n'+
-    'Antworte nur mit JSON in genau dieser Form:\n{"name":"kurzer Name","components":[{"name":"Bestandteil","grams":0,"kcal":0,"protein":0,"carbs":0,"fat":0,"sugar":0}],"confidence":"niedrig|mittel|hoch","notes":"ein kurzer Satz, was unsicher ist"}';
+    '- Bei Unklarheit typische Schweizer Portionen annehmen. Protein nicht überschätzen.\n'+
+    'Antworte nur mit JSON in genau dieser Form:\n{"name":"kurzer Name","components":[{"name":"Bestandteil","grams":0,"kcal":0,"protein":0,"carbs":0,"fat":0}],"confidence":"niedrig|mittel|hoch","notes":"ein kurzer Satz, was unsicher ist"}';
   try{
     const opts={signal:ctl.signal, cache:false, modelTier:'default'};
     if(A.photo && S.sampleImages) opts.images=[A.photo];
     const r=await S.sample.json(prompt, opts);
     if(!r || !Array.isArray(r.components) || !r.components.length) throw {code:'invalid_json'};
-    r.components=r.components.map(c=>({name:String(c.name||'Bestandteil'), grams:num(c.grams)||0, kcal:num(c.kcal)||0, protein:num(c.protein)||0, carbs:num(c.carbs)||0, fat:num(c.fat)||0, sugar:num(c.sugar)||0}));
+    r.components=r.components.map(c=>({name:String(c.name||'Bestandteil'), grams:num(c.grams)||0, kcal:num(c.kcal)||0, protein:num(c.protein)||0, carbs:num(c.carbs)||0, fat:num(c.fat)||0}));
     A.result={name:String(r.name||desc||'Gericht'), components:r.components, confidence:String(r.confidence||''), notes:String(r.notes||'')};
   }catch(e){
     const c=e&&e.code;
@@ -2014,7 +2011,7 @@ async function lookupOFF(code){
       if(r.status===404){ lookupOFF.err=false; continue; } if(!r.ok) continue; lookupOFF.err=false; const j=await r.json(); const p=j&&j.product; if(!p||j.status===0) continue;
       const n=p.nutriments||{}, kcal=n['energy-kcal_100g']??(n['energy_100g']!=null?n['energy_100g']/4.184:null);
       if(kcal==null||n.proteins_100g==null) continue;
-      return {barcode:code, name:p.product_name_de||p.product_name||'Produkt', brand:(p.brands||'').split(',')[0].trim(), per100:{kcal:Math.round(kcal), protein:+n.proteins_100g||0, carbs:+(n.carbohydrates_100g||0), fat:+(n.fat_100g||0), ...(n.sugars_100g!=null?{sugar:+n.sugars_100g||0}:{})}, serving:+p.serving_quantity||null, source:'Open Food Facts', updatedAt:new Date().toISOString()};
+      return {barcode:code, name:p.product_name_de||p.product_name||'Produkt', brand:(p.brands||'').split(',')[0].trim(), per100:{kcal:Math.round(kcal), protein:+n.proteins_100g||0, carbs:+(n.carbohydrates_100g||0), fat:+(n.fat_100g||0)}, serving:+p.serving_quantity||null, source:'Open Food Facts', updatedAt:new Date().toISOString()};
     }catch(e){}
   }
   return null;
@@ -2079,7 +2076,7 @@ function nutClick(b,act){
     case 'nut-pick': openProduct(b.dataset.code); break;
     case 'nut-serv': S.nutAdd.grams=b.dataset.g; render(); break;
     case 'nut-del': S.confirm='nutdel:'+b.dataset.id; render(); break;
-    case 'nut-fill': { const d=(S._fillSug||[])[+b.dataset.i]; if(d){ addItem({meal:d.meal, name:d.n, est:true, kcal:d.k, protein:d.p, carbs:d.c, fat:d.f, sugar:d.s}).then(()=>toast(d.n+' bei '+d.meal+' eingetragen')); } break; }
+    case 'nut-fill': { const d=(S._fillSug||[])[+b.dataset.i]; if(d){ addItem({meal:d.meal, name:d.n, est:true, kcal:d.k, protein:d.p, carbs:d.c, fat:d.f}).then(()=>toast(d.n+' bei '+d.meal+' eingetragen')); } break; }
     case 'nut-psuggest': { const v=+b.dataset.g; dbWrite(()=>S.db.doc('settings/nutrition').set({...(S.nutGoals||{}), protein:v})).then(ok=>ok&&toast('Proteinziel: '+v+' g')); break; }
     case 'nut-delask': S.confirmDel=b.dataset.kind+':'+b.dataset.id; render(); clearTimeout(S.confirmT); S.confirmT=setTimeout(()=>{ S.confirmDel=null; render(); },4000); break;
     case 'nut-owndel': S.confirmDel=null; deleteOwn(b.dataset.kind,b.dataset.id); break;
@@ -2096,17 +2093,17 @@ async function readLabel(file, code, fromScan){
     (fromScan?'':'Erwartet wird eine Nährwerttabelle.\n')+
     'Bei "label" lies die Werte ab.\n'+
     'Regeln:\n- Gib Werte PRO 100 g bzw. 100 ml an. Steht nur pro Portion da, rechne mit der Portionsgrösse auf 100 g um.\n'+
-    '- kcal: Energie in kcal (falls nur kJ: kJ/4.184).\n- carbs = Kohlenhydrate gesamt (nicht nur Zucker), sugar = «davon Zucker», fat = Fett gesamt.\n'+
+    '- kcal: Energie in kcal (falls nur kJ: kJ/4.184).\n- carbs = Kohlenhydrate gesamt (nicht nur Zucker), fat = Fett gesamt.\n'+
     '- Nur ablesen, nichts schätzen. Ist keine Nährwerttabelle lesbar, setze found auf false.\n'+
     '- serving: Portionsgrösse in g, falls angegeben, sonst null. barcode: Ziffern eines sichtbaren EAN-Codes, sonst "".\n'+
-    'Antworte nur mit JSON: {"type":"label|dish|other","found":true,"name":"Produktname falls sichtbar","brand":"","per100":{"kcal":0,"protein":0,"carbs":0,"fat":0,"sugar":0},"serving":null,"barcode":""}. Bei "dish" oder "other": found=false und per100 leer lassen.';
+    'Antworte nur mit JSON: {"type":"label|dish|other","found":true,"name":"Produktname falls sichtbar","brand":"","per100":{"kcal":0,"protein":0,"carbs":0,"fat":0},"serving":null,"barcode":""}. Bei "dish" oder "other": found=false und per100 leer lassen.';
   try{
     const r=await S.sample.json(prompt,{images:[file], cache:false, modelTier:'default'});
     if(fromScan && r && r.type==='dish'){ A.mode='dish'; A.photo=file; A.desc=''; A.result=null; A.busy=false; A.auto=true; setTimeout(estimateDish,0); return true; }
     if(!r || !r.found || !r.per100 || num(r.per100.kcal)==null) throw {code:'nolabel'};
     const bc=String(r.barcode||'').replace(/\D/g,'');
     if(!A.code && validCode(bc)) A.code=bc;
-    A.label={name:String(r.name||''), brand:String(r.brand||''), per100:{kcal:num(r.per100.kcal), protein:num(r.per100.protein)||0, carbs:num(r.per100.carbs)||0, fat:num(r.per100.fat)||0, sugar:num(r.per100.sugar)}, serving:num(r.serving)||null};
+    A.label={name:String(r.name||''), brand:String(r.brand||''), per100:{kcal:num(r.per100.kcal), protein:num(r.per100.protein)||0, carbs:num(r.per100.carbs)||0, fat:num(r.per100.fat)||0}, serving:num(r.serving)||null};
     A.grams=A.label.serving||'';
     return true;
   }catch(e){
@@ -2145,7 +2142,7 @@ async function nutSubmit(form){
     if(label && S.pending[A.code] && !S.pending[A.code].label) await dbWrite(()=>S.db.doc('pending/'+A.code).update({label}));
     await addItem({meal:A.meal, barcode:A.code, name:label, grams:g}); S.nutAdd=null; render(); toast('Erfasst – Nährwerte fehlen noch'); return; }
   if(form.id==='per100Form'){
-    const per100={}; for(const [k] of MACROS){ const v=num(f.get(k)); if(v==null){ if(OPTIONAL_MACROS.includes(k)) continue; A.msg='Bitte Kalorien, Protein, Kohlenhydrate und Fett pro 100 g ausfüllen.'; render(); return; } per100[k]=v; }
+    const per100={}; for(const [k] of MACROS){ const v=num(f.get(k)); if(v==null){ A.msg='Bitte alle vier Werte pro 100 g ausfüllen.'; render(); return; } per100[k]=v; }
     const code=A.code, prod={barcode:code, name:String(f.get('name')||'').trim()||'Produkt', brand:'', per100, serving:null, source:'manuell', updatedAt:new Date().toISOString()};
     if(!await dbWrite(()=>S.db.doc('products/'+code).set(prod))) return;
     S.products[code]=prod; if(S.pending[code]) await dbWrite(()=>S.db.doc('pending/'+code).delete());
@@ -2155,25 +2152,25 @@ async function nutSubmit(form){
     if(P.per100){
       const g=num(f.get('grams')); if(!g){ A.msg='Bitte die gegessene Menge in Gramm eingeben.'; render(); return; }
       const id=A.code||('eigen-'+Date.now().toString(36));
-      const prod={barcode:id, name:P.n||'Produkt', brand:P.brand||'', per100:{kcal:+P.per100.kcal||0, protein:+P.per100.protein||0, carbs:+P.per100.carbs||0, fat:+P.per100.fat||0, ...(P.per100.sugar!=null?{sugar:+P.per100.sugar||0}:{})}, serving:+P.serving||null, source:'Foto Nährwerttabelle', updatedAt:new Date().toISOString()};
+      const prod={barcode:id, name:P.n||'Produkt', brand:P.brand||'', per100:{kcal:+P.per100.kcal||0, protein:+P.per100.protein||0, carbs:+P.per100.carbs||0, fat:+P.per100.fat||0}, serving:+P.serving||null, source:'Foto Nährwerttabelle', updatedAt:new Date().toISOString()};
       if(!await dbWrite(()=>S.db.doc('products/'+id).set(prod))) return;
       S.products[id]=prod; if(A.code && S.pending[A.code]) await dbWrite(()=>S.db.doc('pending/'+A.code).delete());
       await addItem({meal:A.meal, barcode:id, name:prod.name, grams:g});
     } else if(A.code && itemsWithBarcode(A.code).some(i=>i.grams)){
       // Schätzung gehört zu einem bereits erfassten Barcode-Eintrag: Werte pro 100 g daraus ableiten
       const ref=itemsWithBarcode(A.code).find(i=>i.grams), f100=100/ref.grams;
-      const prod={barcode:A.code, name:ref.name||P.n||'Produkt', brand:'', per100:{kcal:Math.round((+P.k||0)*f100), protein:Math.round((+P.p||0)*f100*10)/10, carbs:Math.round((+P.c||0)*f100*10)/10, fat:Math.round((+P.f||0)*f100*10)/10, ...(P.z!=null?{sugar:Math.round((+P.z||0)*f100*10)/10}:{})}, serving:null, source:'Schätzung Claude', updatedAt:new Date().toISOString()};
+      const prod={barcode:A.code, name:ref.name||P.n||'Produkt', brand:'', per100:{kcal:Math.round((+P.k||0)*f100), protein:Math.round((+P.p||0)*f100*10)/10, carbs:Math.round((+P.c||0)*f100*10)/10, fat:Math.round((+P.f||0)*f100*10)/10}, serving:null, source:'Schätzung Claude', updatedAt:new Date().toISOString()};
       if(!await dbWrite(()=>S.db.doc('products/'+A.code).set(prod))) return;
       S.products[A.code]=prod; if(S.pending[A.code]) await dbWrite(()=>S.db.doc('pending/'+A.code).delete());
     } else {
-      const it={meal:A.meal, name:P.n||'Gericht', est:true, kcal:+P.k||0, protein:+P.p||0, carbs:+P.c||0, fat:+P.f||0, ...(P.z!=null?{sugar:+P.z||0}:{})};
+      const it={meal:A.meal, name:P.n||'Gericht', est:true, kcal:+P.k||0, protein:+P.p||0, carbs:+P.c||0, fat:+P.f||0};
       await addItem(it);
-      if(f.get('save')) await dbWrite(()=>S.db.collection('dishes').doc().set({name:it.name, kcal:it.kcal, protein:it.protein, carbs:it.carbs, fat:it.fat, ...(it.sugar!=null?{sugar:it.sugar}:{})}));
+      if(f.get('save')) await dbWrite(()=>S.db.collection('dishes').doc().set({name:it.name, kcal:it.kcal, protein:it.protein, carbs:it.carbs, fat:it.fat}));
     }
     try{ localStorage.removeItem('gt-await'); }catch(e){}
     S.nutAdd=null; render(); toast('Hinzugefügt'); return; }
   if(form.id==='labelForm'){
-    const per100={}; for(const [k] of MACROS){ const v=num(f.get(k)); if(v==null){ if(OPTIONAL_MACROS.includes(k)) continue; A.msg='Bitte Kalorien, Protein, Kohlenhydrate und Fett pro 100 g ausfüllen.'; render(); return; } per100[k]=v; }
+    const per100={}; for(const [k] of MACROS){ const v=num(f.get(k)); if(v==null){ A.msg='Bitte alle vier Werte pro 100 g ausfüllen.'; render(); return; } per100[k]=v; }
     const g=num(f.get('grams')); if(!g){ A.msg='Bitte die gegessene Menge in Gramm eingeben.'; render(); return; }
     const id=A.code||('eigen-'+Date.now().toString(36)), name=String(f.get('name')||'').trim()||'Produkt';
     const prod={barcode:id, name, brand:String(f.get('brand')||'').trim(), per100, serving:num(f.get('serving'))||null, source:'Foto Nährwerttabelle', updatedAt:new Date().toISOString()};
@@ -2228,7 +2225,7 @@ document.addEventListener('input', ev=>{
   if(el.dataset.f==='dishdesc'){ S.nutAdd.desc=el.value; return; }
   if(el.dataset.f==='movedate' && S.moveItem && el.value){ S.moveItem.date=el.value; softRender(); }
   if(el.dataset.f==='impgrams' && S.nutAdd){ S.nutAdd.grams=el.value; softRender(); }
-  if(el.dataset.f==='nutgrams'){ S.nutAdd.grams=el.value; const m=itemMacros({barcode:S.nutAdd.code,grams:num(el.value)||0}); const pv=document.getElementById('nutPreview'); if(pv&&m) pv.textContent=r0(m.kcal)+' kcal · P '+r0(m.protein)+' g · KH '+r0(m.carbs)+' g'+(S.products[S.nutAdd.code]&&S.products[S.nutAdd.code].per100.sugar!=null?' (Zucker '+fmtKg(m.sugar)+' g)':'')+' · F '+r0(m.fat)+' g'; }
+  if(el.dataset.f==='nutgrams'){ S.nutAdd.grams=el.value; const m=itemMacros({barcode:S.nutAdd.code,grams:num(el.value)||0}); const pv=document.getElementById('nutPreview'); if(pv&&m) pv.textContent=r0(m.kcal)+' kcal · P '+r0(m.protein)+' g · KH '+r0(m.carbs)+' g · F '+r0(m.fat)+' g'; }
 });
 if(S.db) nutInit(S.db);
 function loadZXing(){
