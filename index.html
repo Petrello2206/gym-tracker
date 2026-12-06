@@ -158,6 +158,16 @@ label.btn{text-align:center}
 .wd.train{background:var(--accent-soft);color:var(--accent)}
 .wd.today{outline:2px solid var(--accent)}
 .wd.past.rest{opacity:.6}
+#rtModal{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center}
+#rtModal .rt-back{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+#rtModal .rt-sheet{position:relative;background:var(--card);color:var(--text);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+.rt-item{display:flex;gap:10px;align-items:flex-start;width:100%;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:12px;padding:10px;margin-top:6px;cursor:pointer;font:inherit}
+.rt-item.on{border-color:var(--ok);background:var(--ok-soft)}
+.rt-chk{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--ok)}
+.rt-item.on .rt-chk{border-color:var(--ok)}
+.rt-img{flex:none;width:64px}
+.rtcard{display:flex;gap:10px;align-items:center;width:100%;cursor:pointer;font:inherit;color:var(--text);text-align:left}
+.rtic{flex:none;color:var(--accent)}
 .exanim{position:relative;overflow:hidden;border-radius:10px;background:#000;aspect-ratio:4/3}
 .exanim img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .exanim img.b{animation:exflip 1.6s steps(1,end) infinite}
@@ -327,6 +337,7 @@ async function init(){
   db.doc('settings/calc').onSnapshot(snap=>{ if(snap.exists){ S.calc=snap.data(); if(S.view==='koerper') softRender(); } }, ()=>{});
   db.collection('cardio').onSnapshot(snap=>{ S.cardio=snap.docs.map(d=>({...d.data(), id:d.id})).sort((a,b)=>(b.date+(b.start||''))>(a.date+(a.start||''))?1:-1); if(S.view==='velo') softRender(); }, ()=>{});
   db.doc('settings/cardio').onSnapshot(snap=>{ S.cardioCfg=snap.exists?snap.data():null; if(S.view==='velo') softRender(); }, ()=>{});
+  db.collection('routine').onSnapshot(snap=>{ const r={}; snap.docs.forEach(d=>{ r[d.id]=d.data(); }); S.routine=r; if(!S.rtDraft) renderRoutine(); if(S.view==='training'&&!S.active&&!S.preview) softRender(); setTimeout(routineAuto, 800); }, ()=>{});
   db.collection('body').orderBy('date','desc').limit(500).onSnapshot(snap=>{
     S.body = snap.docs.map(d=>({id:d.id, ...d.data()}));
     if(!snap.metadata.fromCache) done('body'); if(S.view==='koerper') softRender();
@@ -852,6 +863,66 @@ function viewReport(){
   if(list.length>1) h+='<div class="sec">Frühere Berichte</div><div class="card"><div class="list">'+list.filter(x=>x.id!==r.id).map(x=>'<div class="item"><span style="flex:1">'+esc(x.title||'Bericht')+'<span class="small muted" style="display:block">'+fmtDate(x.date)+'</span></span><button class="btn sm" data-action="report-open" data-id="'+esc(x.id)+'">Öffnen</button></div>').join('')+'</div></div>';
   return h;
 }
+/* ── Serratus-Morgenroutine (Bewegungskontrolle, täglich, leicht) ─────────────────────────────
+   Ziel: Ansteuerung/Kontrolle des Serratus anterior nach Nervenschädigung – sauber statt schwer.
+   Am Tag mit Serratus Punch im Gym nur Mobilität + Aktivierung. */
+const ROUTINE=[
+  {id:'pec', name:'Brustdehnung im Türrahmen', dose:'2 × 30 s pro Seite', how:'Unterarm am Rahmen, Ellbogen auf Schulterhöhe, Brust sanft nach vorne.'},
+  {id:'tspine', name:'Brustwirbelsäule über die Stuhllehne strecken', dose:'8 langsame Wdh.', how:'Hände hinter dem Kopf, über die Lehne nach hinten strecken, dabei ausatmen.'},
+  {id:'slide', name:'Wall Slides', dose:'2 × 6–10 saubere Wdh.', how:'Unterarme an der Wand, langsam nach oben gleiten, oben leicht von der Wand wegdrücken. Schultern unten lassen – vor dem Spiegel.'},
+  {id:'wallplus', name:'Push-Up-Plus an der Wand', dose:'2 × 8–12, oben 2 s halten', how:'Arme gestreckt, nur die Schulterblätter nach vorne schieben. Schulterblatt bleibt flach am Brustkorb.'},
+  {id:'benchplus', name:'Push-Up-Plus an der Bank', dose:'1–2 × 6–10', how:'Nur wenn die Wand-Variante sauber und schmerzfrei geht. Hände auf der Bank, nicht knien.', img:'Incline_Push-Up', strength:true}
+];
+function routineLight(){ // Tag mit Serratus Punch im Gym → ohne Kraftteil
+  const has=d=>d&&d.exercises&&d.exercises.some(e=>/Serratus/.test(e.name));
+  try{ const pid=currentPlanId(), wp=S.active?null:planWeek(pid), t=wp&&wp.today;
+    if(S.active&&S.active.date===today()&&S.active.entries.some(e=>/Serratus/.test(e.name))) return true;
+    if(doneWorkouts().some(w=>w.date===today()&&(w.entries||[]).some(e=>/Serratus/.test(e.name)))) return true;
+    return !!(t&&t.status==='train'&&has(t.day)); }catch(_){ return false; }
+}
+function routineItems(){ const light=routineLight(); return ROUTINE.filter(r=>!(light&&r.strength)); }
+function routineToday(){ return (S.routine||{})[today()]||null; }
+function routineAuto(){ // Popup am Morgen (5–12 Uhr), wenn heute noch offen
+  const h=new Date().getHours(), r=routineToday();
+  if(h<5||h>=12||S.active||S.rtOpen||!S.routine) return;
+  if(r&&r.status!=='open') return; // nur einmal pro Morgen automatisch
+  let later=0; try{ later=+localStorage.getItem('gt-rt-later')||0; }catch(_){}
+  if(Date.now()-later<2*3600e3) return;
+  openRoutine();
+}
+function openRoutine(){ const r=routineToday()||{}; S.rtDraft={done:[...(r.done||[])], feel:r.feel||'', note:r.note||''}; S.rtOpen=true; renderRoutine(); }
+function renderRoutine(){
+  let el=document.getElementById('rtModal');
+  if(!S.rtOpen){ if(el) el.remove(); return; }
+  if(!el){ el=document.createElement('div'); el.id='rtModal'; document.body.appendChild(el); }
+  const D=S.rtDraft, items=routineItems(), light=routineLight();
+  const hr=new Date().getHours(), greet=hr<12?'Guten Morgen':hr<18?'Hallo':'Guten Abend';
+  let h='<div class="rt-back" data-action="rt-later"></div><div class="rt-sheet" role="dialog" aria-label="Serratus-Routine">'+
+    '<div class="small muted">'+greet+' · ca. 5 Minuten</div><h2 style="margin:2px 0 6px">Serratus-Routine</h2>'+
+    '<div class="small muted" style="margin-bottom:8px">Sauber statt viel: Satz beenden, sobald das Schulterblatt absteht oder die Schulter hochzieht. Nur schmerzfrei.'+(light?' Heute ohne Kraftteil – der Serratus Punch kommt im Training.':'')+'</div>';
+  items.forEach(r=>{ const on=D.done.includes(r.id);
+    h+='<button class="rt-item'+(on?' on':'')+'" data-action="rt-tog" data-id="'+r.id+'"><span class="rt-chk">'+(on?I('check'):'')+'</span><span style="flex:1;min-width:0;text-align:left"><b>'+esc(r.name)+'</b><span class="small" style="display:block">'+esc(r.dose)+'</span><span class="small muted" style="display:block">'+esc(r.how)+'</span></span>'+
+      (r.img?'<span class="rt-img">'+exAnimId(r.img)+'</span>':'')+'</button>'; });
+  h+='<div class="small" style="margin:10px 0 4px"><b>Schulter heute</b></div><div class="seg" style="width:100%">'+
+    [['gut','Gut'],['müde','Müde'],['schmerz','Schmerz']].map(([v,l])=>'<button data-action="rt-feel" data-v="'+v+'" class="'+(D.feel===v?'on':'')+'" style="flex:1">'+l+'</button>').join('')+'</div>'+
+    '<input id="rtNote" placeholder="Notiz (optional), z. B. «Schulterblatt rechts steht bei Wall Slides ab»" value="'+esc(D.note)+'" style="margin-top:8px;width:100%">'+
+    '<button class="btn primary block" style="margin-top:10px" data-action="rt-save">'+(D.done.length>=items.length?'Fertig':'Speichern ('+D.done.length+'/'+items.length+')')+'</button>'+
+    '<div class="row" style="margin-top:6px"><button class="btn sm" data-action="rt-later" style="flex:1">Später</button><button class="btn sm" data-action="rt-skip" style="flex:1">Heute auslassen</button></div></div>';
+  el.innerHTML=h;
+}
+function exAnimId(id){ const b='img/ex/'+encodeURIComponent(id)+'/'; return '<div class="exanim"><img src="'+b+'0.jpg" alt=""><img class="b" src="'+b+'1.jpg" alt=""></div>'; }
+function saveRoutine(status){
+  const D=S.rtDraft||{done:[]}, items=routineItems(), n=document.getElementById('rtNote'); if(n) D.note=n.value.trim();
+  const st=status||(D.done.length>=items.length?'done':D.done.length?'partial':'open');
+  const doc={date:today(), status:st, done:D.done, total:items.length, light:routineLight(), feel:D.feel||null, note:D.note||'', at:new Date().toISOString()};
+  S.routine={...(S.routine||{}), [today()]:doc}; S.rtOpen=false; S.rtDraft=null; renderRoutine(); softRender();
+  if(S.db) dbWrite(()=>S.db.doc('routine/'+today()).set(doc)).then(ok=>ok&&toast(st==='skip'?'Heute ausgelassen':st==='done'?'Routine erledigt':'Gespeichert'));
+}
+function viewRoutineCard(){
+  const r=routineToday(), n=routineItems().length;
+  const txt=!r||r.status==='open'?'Noch offen · ca. 5 Min.':r.status==='done'?'Erledigt'+(r.feel?' · Schulter: '+r.feel:''):r.status==='skip'?'Heute ausgelassen':(r.done||[]).length+'/'+n+' erledigt';
+  return '<button class="card rtcard" data-action="rt-open"><span class="rtic">'+((r&&r.status==='done')?I('checkc'):I('sun'))+'</span><span style="flex:1;text-align:left"><b>Serratus-Routine</b><span class="small muted" style="display:block">'+txt+'</span></span>'+I('right')+'</button>';
+}
 function viewStart(){
   const plans=planList();
   if(!plans.length) return S.loaded.plans ? '<div class="card empty">Noch kein Trainingsplan hinterlegt.</div>' : '<div class="empty">Lädt Pläne …</div>';
@@ -864,6 +935,7 @@ function viewStart(){
   if(info) h+='<div class="cyc'+(info.deload?' deload':'')+'"><b>'+(info.pre?'Zyklus startet am '+fmtDate(info.start):'Woche '+info.week+(info.done?'':' von 16')+' · '+esc(info.name))+'</b>'+
     (info.deload?'<span>Halbe Satzzahl, 3 Wiederholungen Reserve – Erholung ist das Ziel.</span>':info.block2&&info.week===8?'<span>Neu in Block 2: einige Isolationsübungen sind getauscht.</span>':'')+'</div>';
   if(wp) h+=viewTodayCard(wp,pid);
+  h+=viewRoutineCard();
   h += '<div class="card"><h2>Alle Trainingstage</h2>';
   h += '<div class="seg">'+plans.map(([id,p])=>'<button data-action="plan" data-id="'+esc(id)+'" class="'+(id===pid?'on':'')+'">'+esc(p.short||p.name)+'</button>').join('')+'</div>';
   h += '<div class="days">'+plan.days.map(d=>{
@@ -1434,6 +1506,7 @@ function keepAwake(){
     else if(!S.active && T.wl){ T.wl.release(); T.wl=null; }
   }catch(_){}
 }
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') setTimeout(routineAuto, 1500); });
 document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'){ if(T.beeped||!$('#timer').classList.contains('show')) clearNotify(); keepAwake(); if($('#timer').classList.contains('show')) tick(); } });
 function startTimer(e){
   askNotify();
@@ -1479,6 +1552,12 @@ document.addEventListener('click', ev=>{
     case 'export': { const blob=new Blob([JSON.stringify(GT.exportAll())],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='gym-tracker-'+today()+'.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),5000); break; }
     case 'calc-apply': { const r=calcMacros(S.calc); if(r&&S.db) dbWrite(()=>S.db.doc('settings/nutrition').set({kcal:r.kcal, protein:r.protein, carbs:r.carbs, fat:r.fat, source:'rechner', goal:S.calc.goal, updated:today()})).then(ok=>ok&&toast('Tagesziele übernommen: '+r.kcal+' kcal · '+r.protein+' g Protein')); break; }
     case 'loc': { const v=['home','gym2'].includes(b.dataset.loc)?b.dataset.loc:'gym'; S.settings.location=v; render(); if(S.db) dbWrite(()=>S.db.doc('settings/app').set({...S.settings, location:v})); break; }
+    case 'rt-open': openRoutine(); break;
+    case 'rt-tog': { const D=S.rtDraft, n=document.getElementById('rtNote'); if(n) D.note=n.value; const i=D.done.indexOf(b.dataset.id); if(i<0) D.done.push(b.dataset.id); else D.done.splice(i,1); renderRoutine(); break; }
+    case 'rt-feel': { const D=S.rtDraft, n=document.getElementById('rtNote'); if(n) D.note=n.value; D.feel=D.feel===b.dataset.v?'':b.dataset.v; renderRoutine(); break; }
+    case 'rt-save': saveRoutine(); break;
+    case 'rt-skip': saveRoutine('skip'); break;
+    case 'rt-later': { try{ localStorage.setItem('gt-rt-later', String(Date.now())); }catch(_){} const D=S.rtDraft; if(D&&(D.done.length||D.feel)) saveRoutine(); else { S.rtOpen=false; S.rtDraft=null; renderRoutine(); } break; }
     case 'ex-img': S.exImg = S.exImg===b.dataset.name ? null : b.dataset.name; render(); break;
     case 'technik': S.techDay=b.dataset.day; S.view='technik'; render(); window.scrollTo(0,0); break;
     case 'tech-back': S.view='training'; render(); window.scrollTo(0,0); break;
