@@ -870,8 +870,8 @@ const ROUTINE=[
   {id:'pec', name:'Brustdehnung im Türrahmen', dose:'2 × 30 s pro Seite', how:'Unterarm am Rahmen, Ellbogen auf Schulterhöhe, Brust sanft nach vorne.'},
   {id:'tspine', name:'Brustwirbelsäule über die Stuhllehne strecken', dose:'8 langsame Wdh.', how:'Hände hinter dem Kopf, über die Lehne nach hinten strecken, dabei ausatmen.'},
   {id:'slide', name:'Wall Slides', dose:'2 × 6–10 saubere Wdh.', how:'Unterarme an der Wand, langsam nach oben gleiten, oben leicht von der Wand wegdrücken. Schultern unten lassen – vor dem Spiegel.'},
-  {id:'wallplus', name:'Push-Up-Plus an der Wand', dose:'2 × 8–12, oben 2 s halten', how:'Arme gestreckt, nur die Schulterblätter nach vorne schieben. Schulterblatt bleibt flach am Brustkorb.'},
-  {id:'benchplus', name:'Push-Up-Plus an der Bank', dose:'1–2 × 6–10', how:'Nur wenn die Wand-Variante sauber und schmerzfrei geht. Hände auf der Bank, nicht knien.', img:'Incline_Push-Up', strength:true}
+  {id:'punch', name:'Serratus Punch liegend mit Kurzhantel', dose:'2 × 10–15 pro Seite, oben 2 s halten', how:'Auf dem Rücken, Arm gestreckt senkrecht über der Schulter, leichte Hantel. Nur das Schulterblatt schiebt die Hantel 3–5 cm zur Decke, Ellbogen bleibt gestreckt.'},
+  {id:'benchplus', name:'Push-Up-Plus an der Bank', dose:'1–2 × 6–10', how:'Nur wenn Wall Slides und Punch sauber und schmerzfrei gehen. Hände auf der Bank, nicht knien.', img:'Incline_Push-Up', strength:true}
 ];
 function routineLight(){ // Tag mit Serratus Punch im Gym → ohne Kraftteil
   const has=d=>d&&d.exercises&&d.exercises.some(e=>/Serratus/.test(e.name));
