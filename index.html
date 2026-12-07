@@ -345,7 +345,7 @@ async function init(){
 }
 
 /* Neue App-Version erkennen: beim Zurückkehren in die App prüfen und neu laden, wenn gerade nichts eingegeben wird */
-const APP_VERSION='44';
+const APP_VERSION='45';
 async function checkUpdate(){
   try{ const r=await fetch('version.json?'+Date.now(),{cache:'no-store'}); if(!r.ok) return; const v=(await r.json()).version;
     if(v && v!==APP_VERSION && !S.dirty && !S.saving && !$('#timer').classList.contains('show') && !S.nutAdd && !(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))) location.reload(); }catch(e){}
@@ -505,7 +505,7 @@ function planVelo(days){
   })(0, []);
   planVelo._last=null;
   best.pick.forEach(({c})=>{
-    c.velo='plan'; c.veloMin=P.min; c.veloShared=(c.status==='train'||c.status==='done');
+    c.velo='plan'; c.veloMin=P.min; c.veloW=P.watt; c.veloShared=(c.status==='train'||c.status==='done');
     if(c.status==='rest' && !c.past) c.label='Velo';
   });
   if(days[6].velo) planVelo._last=days[6].iso;
@@ -629,8 +629,8 @@ function veloTodayHint(t){
   if(!t||t.velo!=='plan') return '';
   const strength=t.status==='train'||t.status==='done';
   const txt=strength
-    ? 'Dazu heute <b>Velo '+t.veloMin+' min</b> locker – am besten <b>nach</b> dem Krafttraining oder mit mindestens 6 h Abstand (z. B. Kraft am Morgen, Velo am Abend). Diese Woche passt es nicht anders an einen freien Tag.'
-    : '<b>Velo '+t.veloMin+' min</b> locker – ein freier Tag ohne Krafttraining ist dafür ideal.';
+    ? 'Dazu heute <b>Velo '+t.veloMin+' min'+(t.veloW?' bei ca. '+t.veloW+' W':'')+'</b> locker – am besten <b>nach</b> dem Krafttraining oder mit mindestens 6 h Abstand (z. B. Kraft am Morgen, Velo am Abend). Diese Woche passt es nicht anders an einen freien Tag.'
+    : '<b>Velo '+t.veloMin+' min'+(t.veloW?' bei ca. '+t.veloW+' W':'')+'</b> locker – ein freier Tag ohne Krafttraining ist dafür ideal.';
   return '<div class="last" style="margin-top:10px;display:flex;gap:8px;align-items:flex-start"><span style="flex:none">'+I('bike')+'</span><span>'+txt+' <a href="#" data-action="goto-velo">Zum Velo</a></span></div>';
 }
 function viewTodayCard(wp, pid){
@@ -1271,33 +1271,60 @@ function cardioCfg(){ return {...CARDIO_DEF, ...(S.cardioCfg||{})}; }
 const isBike=c=>/cycl|bik|ride|velo|ergo/.test((c.type||'')+' '+(c.name||'').toLowerCase());
 function cardioWeek(mon){ const end=addDays(mon,6); return (S.cardio||[]).filter(c=>c.date>=mon&&c.date<=end&&isBike(c)); }
 /* Wochenziel: Start mit startMin; +step pro Woche, wenn letzte Woche erfüllt und Knie ruhig; Rückschritt bei Schmerz > painMax oder Schwellung */
+/* Velo-Vorgabe nach jeder Einheit (Garmin oder manuell):
+   Dauer: Schmerz > Grenze oder Schwellung → sofort −1 Stufe; 2 gute Einheiten in Folge (Knie ≤ Grenze, am Morgen danach
+          nicht geschwollen, Dauer ≥ 90 % der Vorgabe) und ≥ 5 Tage seit der letzten Steigerung → +1 Stufe (max. maxMin).
+   Watt:  Ziel Puls 60–70 % HFmax (lockerer Grundlagenbereich). Puls darunter → +10 W, darüber → −10 W, Knie gereizt → −10 %.
+          Die Belastung des Kreuzbands bleibt beim Velofahren auch bei mehr Watt niedrig; die Gelenkkompression steigt aber
+          mit der Last – deshalb Watt nur steigern, wenn das Knie ruhig ist. */
+function hfMaxEst(){ const age=(S.calc&&S.calc.age)||null; return age?Math.round(208-0.7*age):null; }
 function cardioPlan(){
-  const cfg=cardioCfg(), all=(S.cardio||[]).filter(isBike); const mon=mondayOf(today());
-  const first=all.length?mondayOf(all[all.length-1].date):mon;
-  let min=cfg.startMin, flag=null, w=first;
-  while(w<mon){
-    const s=cardioWeek(w), pains=s.map(c=>c.pain).filter(v=>v!=null), swell=s.some(c=>c.swell);
-    const bad=swell||pains.some(p=>p>cfg.painMax), good=s.length>=cfg.sessions && s.every(c=>c.min>=min*0.8) && !bad && pains.length>=Math.min(s.length,1);
-    if(bad){ min=Math.max(10,min-cfg.step); flag='Letzte Woche: Schmerz über '+cfg.painMax+'/10 oder Schwellung → Dauer reduziert. Mit der Physio besprechen.'; }
-    else if(good){ min=Math.min(cfg.maxMin,min+cfg.step); flag=null; }
-    else flag=null;
-    w=addDays(w,7);
+  const cfg=cardioCfg(), bikes=(S.cardio||[]).filter(isBike).slice().sort((a,b)=>(a.date+(a.start||''))<(b.date+(b.start||''))?-1:1);
+  const hf=hfMaxEst(), lo=hf?Math.round(hf*0.6):null, hi=hf?Math.round(hf*0.7):null;
+  let min=cfg.startMin, lastChange=null, goodRun=0, flag=null, why=[], watt=null;
+  bikes.forEach(c=>{
+    const bad=c.swell===true || (c.pain!=null && c.pain>cfg.painMax);
+    const good=!bad && c.pain!=null && c.swell===false && (c.min||0)>=min*0.9;
+    if(bad){ min=Math.max(10,min-cfg.step); lastChange=c.date; goodRun=0; flag='Letzte Einheit: Knie über '+cfg.painMax+'/10 oder geschwollen → Dauer und Watt reduziert. Mit der Physio besprechen.'; }
+    else if(good){ goodRun++; flag=null;
+      const done5=Math.min(cfg.maxMin, Math.floor((c.min||0)/5)*5); if(done5>min){ min=done5; lastChange=c.date; goodRun=0; } // was gut ging, wird übernommen
+      if(goodRun>=2 && min<cfg.maxMin && (!lastChange || daysBetween(lastChange,c.date)>=5)){ min=Math.min(cfg.maxMin,min+cfg.step); lastChange=c.date; goodRun=0; } }
+    // Watt-Vorschlag aus dieser Einheit
+    if(c.avgW){
+      let w=c.avgW;
+      if(bad) w=w*0.9;
+      else if(c.avgHr&&lo&&c.avgHr<lo) w=w+10;
+      else if(c.avgHr&&hi&&c.avgHr>hi) w=w-10;
+      watt=Math.max(40, Math.round(w/5)*5);
+    }
+  });
+  const last=bikes[bikes.length-1];
+  if(last){
+    const pend=last.pain==null?'Knie-Schmerz noch nicht erfasst':last.swell==null?'Knie am Morgen danach noch offen':'';
+    if(last.avgW&&last.avgHr&&hf){ const pct=Math.round(last.avgHr/hf*100);
+      const lb=last.swell===true||(last.pain!=null&&last.pain>cfg.painMax);
+      why.push('Letzte Einheit '+fmtDate(last.date)+': Ø '+last.avgW+' W bei Puls '+last.avgHr+' ('+pct+' % HFmax) → '+(lb?'Knie gereizt, −10 %':last.avgHr<lo?'zu locker, +10 W':last.avgHr>hi?'zu hart, −10 W':'im Zielbereich, Watt bleibt')); }
+    if(last.pain!=null) why.push('Knie '+last.pain+'/10'+(last.swell===true?', geschwollen':last.swell===false?', ruhig':''));
+    if(pend) why.push(pend+' – danach wird die Dauer angepasst');
+    if(min<cfg.maxMin && !flag) why.push(goodRun>=1?'Noch '+(2-goodRun)+' gute Einheit bis zur nächsten Steigerung (+'+cfg.step+' min)':'Nach 2 guten Einheiten in Folge: +'+cfg.step+' min');
   }
-  const info=cycleInfo(); if(info&&info.deload) min=Math.max(10,Math.round(min*0.75/5)*5);
-  return {min, sessions:cfg.sessions, flag, deload:!!(info&&info.deload)};
+  const info=cycleInfo(); if(info&&info.deload){ min=Math.max(10,Math.round(min*0.75/5)*5); if(watt) watt=Math.round(watt*0.9/5)*5; }
+  return {min, sessions:cfg.sessions, flag, deload:!!(info&&info.deload), watt, hrLo:lo, hrHi:hi, why};
 }
 function viewCardio(){
   const cfg=cardioCfg(), P=cardioPlan(), mon=mondayOf(today()), wk=cardioWeek(mon);
   const doneMin=wk.reduce((a,c)=>a+(c.min||0),0), tgtMin=P.min*P.sessions, todayDone=wk.some(c=>c.date===today());
   const age=(S.calc&&S.calc.age)||null, hfmax=age?Math.round(208-0.7*age):null;
-  let h='<div class="card"><div class="small muted">Velo · Knie-Aufbau</div><h2 style="margin:2px 0 6px">Diese Woche: '+P.sessions+' × '+P.min+' min'+(P.deload?' (Deload)':'')+'</h2>'+
+  let h='<div class="card"><div class="small muted">Velo · Knie-Aufbau</div><h2 style="margin:2px 0 6px">Nächste Einheit: '+P.min+' min'+(P.watt?' · ca. '+P.watt+' W':'')+(P.deload?' (Deload)':'')+'</h2>'+
+    '<div class="small muted" style="margin-bottom:6px">Ziel: '+P.sessions+' Einheiten pro Woche</div>'+
     '<div class="track" style="height:10px"><div class="fill" style="width:'+Math.min(100,tgtMin?doneMin/tgtMin*100:0)+'%"></div></div>'+
     '<div class="small" style="margin-top:6px">'+wk.length+' von '+P.sessions+' Einheiten · '+doneMin+' von '+tgtMin+' min</div>'+
     (()=>{ const pid=currentPlanId(), wp=pid&&S.plans&&S.plans[pid]?planWeek(pid):null; if(!wp) return '';
       const pl=wp.days.filter(d=>d.velo==='plan'); if(!pl.length) return '';
       return '<div class="small" style="margin-top:6px"><b>Eingeplant:</b> '+pl.map(d=>(d.isToday?'heute':d.wd)+(d.veloShared?' (nach Kraft)':'')).join(', ')+' – im Trainingskalender abgestimmt.</div>'; })()+
     (P.flag?'<div class="last" style="margin-top:8px;color:var(--warn)">'+esc(P.flag)+'</div>':'')+
-    '<div class="last" style="margin-top:8px">'+(todayDone?I('checkc')+' Heute erledigt.':wk.length>=P.sessions?'Wochenziel erreicht – weitere Einheiten nur locker und wenn das Knie ruhig ist.':'Heute passt eine Einheit: <b>'+P.min+' min</b> locker im Sitzen, Trittfrequenz 80–90, leichter Widerstand'+(hfmax?', Puls etwa '+Math.round(hfmax*0.6)+'–'+Math.round(hfmax*0.7):'')+'.')+'</div>'+
+    '<div class="last" style="margin-top:8px">'+(todayDone?I('checkc')+' Heute erledigt.':wk.length>=P.sessions?'Wochenziel erreicht – weitere Einheiten nur locker und wenn das Knie ruhig ist.':'Heute passt eine Einheit: <b>'+P.min+' min'+(P.watt?' bei ca. '+P.watt+' W':'')+'</b> locker im Sitzen, Trittfrequenz 80–90'+(P.hrLo?', Puls '+P.hrLo+'–'+P.hrHi:'')+'.')+'</div>'+
+    (P.why&&P.why.length?'<div class="small muted" style="margin-top:6px">'+P.why.map(esc).join(' · ')+'</div>':'')+
     (cfg.note?'<div class="small" style="margin-top:8px"><b>Vorgabe Physio:</b> '+esc(cfg.note)+'</div>':'')+'</div>';
   // offene Knie-Abfrage
   const open=(S.cardio||[]).filter(isBike).filter(c=>c.pain==null && daysBetween(c.date,today())<=7).slice(0,3);
