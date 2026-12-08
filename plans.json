@@ -1,6 +1,6 @@
 {
- "version": 10,
- "updated": "2026-12-06",
+ "version": 11,
+ "updated": "2026-12-08",
  "note": "Trainingspläne und Technik-Hinweise. Bei jeder Änderung version um 1 erhöhen – die App übernimmt die neue Version beim nächsten Start.",
  "plans": {
   "pushpull": {
@@ -275,6 +275,18 @@
         "note": "Beinblock · Supersatz · Fussballen auf einer Stufe, mit einer Hand an der Wand halten, freie Hand Kurzhantel; unten tief dehnen, Knie gestreckt aber nicht durchgedrückt"
        },
        "label": "9b"
+      },
+      {
+       "label": "10",
+       "name": "Serratus Punch Kabel einarmig",
+       "note": "Ziel: rechter Serratus auf das Niveau von links. Immer rechts beginnen, links nur so viele Wdh. wie rechts geschafft hat; rechts zusätzlich 1 Satz. Kabel auf Brusthöhe hinter dir, Arm gestreckt leicht über Schulterhöhe nach vorne-oben, am Ende das Schulterblatt aktiv nach vorne schieben, 1 s halten, Schultern nicht hochziehen",
+       "sets": 3,
+       "reps": "10–15",
+       "repMin": 10,
+       "repMax": 15,
+       "rir": "1–2",
+       "rest": 90,
+       "ss": null
       }
      ]
     },
@@ -386,12 +398,12 @@
       },
       {
        "name": "Serratus Punch Kabel einarmig",
-       "note": "Ersatz für Kabel-Pullover · zielt auf den Serratus anterior: Kabel auf Brusthöhe hinter dir, Arm gestreckt leicht über Schulterhöhe nach vorne-oben, am Ende das Schulterblatt aktiv nach vorne schieben („Plus“), 1 s halten, Schultern nicht hochziehen. Leicht beginnen, schmerzfrei – schwächere Seite zuerst",
+       "note": "Ziel: rechter Serratus auf das Niveau von links. Immer rechts beginnen, links nur so viele Wdh. wie rechts geschafft hat; rechts zusätzlich 1 Satz. Kabel auf Brusthöhe hinter dir, Arm gestreckt leicht über Schulterhöhe nach vorne-oben, am Ende das Schulterblatt aktiv nach vorne schieben, 1 s halten, Schultern nicht hochziehen",
        "sets": 3,
-       "reps": "12–15",
-       "repMin": 12,
+       "reps": "10–15",
+       "repMin": 10,
        "repMax": 15,
-       "rir": "2–3",
+       "rir": "1–2",
        "rest": 90,
        "label": "3",
        "ss": null
@@ -1058,21 +1070,21 @@
       },
       {
        "name": "Serratus Punch Kabel einarmig",
-       "note": "Ersatz für Kabel-Pullover · zielt auf den Serratus anterior: Kabel auf Brusthöhe hinter dir, Arm gestreckt leicht über Schulterhöhe nach vorne-oben, am Ende das Schulterblatt aktiv nach vorne schieben („Plus“), 1 s halten, Schultern nicht hochziehen. Leicht beginnen, schmerzfrei – schwächere Seite zuerst",
+       "note": "Ziel: rechter Serratus auf das Niveau von links. Immer rechts beginnen, links nur so viele Wdh. wie rechts geschafft hat; rechts zusätzlich 1 Satz. Kabel auf Brusthöhe hinter dir, Arm gestreckt leicht über Schulterhöhe nach vorne-oben, am Ende das Schulterblatt aktiv nach vorne schieben, 1 s halten, Schultern nicht hochziehen",
        "sets": 3,
-       "reps": "12–15",
-       "repMin": 12,
+       "reps": "10–15",
+       "repMin": 10,
        "repMax": 15,
-       "rir": "2–3",
+       "rir": "1–2",
        "rest": 90,
        "home": {
         "name": "Liegestütz-Plus an der Bank",
         "reps": "10–15",
         "repMin": 10,
         "repMax": 15,
-        "rir": "2–3",
+        "rir": "1–2",
         "unit": "bw",
-        "note": "Hände auf der Bank, Füsse am Boden (nicht knien), oben die Schulterblätter zusätzlich auseinanderschieben („Plus“), schmerzfrei"
+        "note": "Hände auf der Bank, Füsse am Boden (nicht knien), oben die Schulterblätter zusätzlich auseinanderschieben"
        },
        "label": "6",
        "ss": null
@@ -1308,6 +1320,27 @@
         "rir": "0–1",
         "maxKg": 22.5,
         "note": "Supersatz mit 5a; auf dem Bankende sitzend, vorgebeugt, leichte Hanteln"
+       }
+      },
+      {
+       "label": "6",
+       "name": "Serratus Punch Kabel einarmig",
+       "note": "Ziel: rechter Serratus auf das Niveau von links. Immer rechts beginnen, links nur so viele Wdh. wie rechts geschafft hat; rechts zusätzlich 1 Satz. Kabel auf Brusthöhe hinter dir, Arm gestreckt leicht über Schulterhöhe nach vorne-oben, am Ende das Schulterblatt aktiv nach vorne schieben, 1 s halten, Schultern nicht hochziehen",
+       "sets": 3,
+       "reps": "10–15",
+       "repMin": 10,
+       "repMax": 15,
+       "rir": "1–2",
+       "rest": 90,
+       "ss": null,
+       "home": {
+        "name": "Liegestütz-Plus an der Bank",
+        "reps": "10–15",
+        "repMin": 10,
+        "repMax": 15,
+        "rir": "1–2",
+        "unit": "bw",
+        "note": "Hände auf der Bank, Füsse am Boden (nicht knien), oben die Schulterblätter zusätzlich auseinanderschieben"
        }
       }
      ],
@@ -2116,7 +2149,7 @@
     "Mit dem Oberkörper mitdrehen",
     "Ellbogen beugen (wird zum Drücken)"
    ],
-   "k": "Nur schmerzfrei; bei Schmerz Gewicht senken oder Winkel flacher wählen.",
+   "k": "Rechte Seite zuerst; sauber und kontrolliert, Schulter nicht hochziehen.",
    "q": "cable serratus punch"
   },
   "Liegestütz-Plus an der Bank": {
