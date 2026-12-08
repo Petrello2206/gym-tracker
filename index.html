@@ -345,7 +345,7 @@ async function init(){
 }
 
 /* Neue App-Version erkennen: beim Zurückkehren in die App prüfen und neu laden, wenn gerade nichts eingegeben wird */
-const APP_VERSION='45';
+const APP_VERSION='46';
 async function checkUpdate(){
   try{ const r=await fetch('version.json?'+Date.now(),{cache:'no-store'}); if(!r.ok) return; const v=(await r.json()).version;
     if(v && v!==APP_VERSION && !S.dirty && !S.saving && !$('#timer').classList.contains('show') && !S.nutAdd && !(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))) location.reload(); }catch(e){}
@@ -863,11 +863,12 @@ function viewReport(){
   if(list.length>1) h+='<div class="sec">Frühere Berichte</div><div class="card"><div class="list">'+list.filter(x=>x.id!==r.id).map(x=>'<div class="item"><span style="flex:1">'+esc(x.title||'Bericht')+'<span class="small muted" style="display:block">'+fmtDate(x.date)+'</span></span><button class="btn sm" data-action="report-open" data-id="'+esc(x.id)+'">Öffnen</button></div>').join('')+'</div></div>';
   return h;
 }
-/* ── Serratus-Morgenroutine (Bewegungskontrolle, täglich, leicht) ─────────────────────────────
-   Ziel: Ansteuerung/Kontrolle des Serratus anterior nach Nervenschädigung – sauber statt schwer.
+/* ── Schulter-Morgenroutine (Stabilität + Serratus-Kontrolle, täglich, leicht) ─────────────────
+   Hintergrund: Instabilität der rechten Schulter, Serratus anterior schwach aber ansteuerbar.
+   Ziel: Rotatorenmanschette und Schulterblattkontrolle – sauber statt schwer, keine Dehnung in Abspreizung + Aussenrotation.
    Am Tag mit Serratus Punch im Gym nur Mobilität + Aktivierung. */
 const ROUTINE=[
-  {id:'pec', name:'Brustdehnung im Türrahmen', dose:'2 × 30 s pro Seite', how:'Unterarm am Rahmen, Ellbogen auf Schulterhöhe, Brust sanft nach vorne.'},
+  {id:'er', name:'Aussenrotation seitlich liegend', dose:'2 × 12–15 pro Seite, leichte Hantel', how:'Auf der linken Seite liegen, Handtuchrolle zwischen rechtem Ellbogen und Rumpf, Ellbogen 90°. Unterarm langsam nach oben drehen, Ellbogen bleibt am Körper. Nur schmerzfrei, 1–3 kg.', img:'External_Rotation'},
   {id:'tspine', name:'Brustwirbelsäule über die Stuhllehne strecken', dose:'8 langsame Wdh.', how:'Hände hinter dem Kopf, über die Lehne nach hinten strecken, dabei ausatmen.'},
   {id:'slide', name:'Wall Slides', dose:'2 × 6–10, Absenken 4 s', how:'Unterarme an der Wand, nach oben gleiten, oben leicht von der Wand wegdrücken. Beim Absenken weiter leicht in die Wand drücken und 4 s langsam runter. Schultern unten lassen.'},
   {id:'lower', name:'Arm langsam senken', dose:'2 × 5–8 pro Seite, 4–5 s runter, 3 s halten', how:'Arm mit Hilfe der anderen Hand gestreckt nach vorne-oben bringen, allein langsam bis Schulterhöhe senken, knapp darunter 3 s halten, solange das Schulterblatt anliegt – darunter übernimmt die Hilfshand. Stand 06.12.: steht ab Schulterhöhe ab. Grenze nach 3 sauberen Tagen ein paar cm tiefer. Ohne Gewicht, vor Spiegel oder mit Video.'},
