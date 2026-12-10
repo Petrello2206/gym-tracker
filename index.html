@@ -345,7 +345,7 @@ async function init(){
 }
 
 /* Neue App-Version erkennen: beim Zurückkehren in die App prüfen und neu laden, wenn gerade nichts eingegeben wird */
-const APP_VERSION='47';
+const APP_VERSION='48';
 async function checkUpdate(){
   try{ const r=await fetch('version.json?'+Date.now(),{cache:'no-store'}); if(!r.ok) return; const v=(await r.json()).version;
     if(v && v!==APP_VERSION && !S.dirty && !S.saving && !$('#timer').classList.contains('show') && !S.nutAdd && !(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))) location.reload(); }catch(e){}
@@ -365,10 +365,11 @@ function applyPlanToActive(){
   ex.forEach(e=>{
     const en=a.entries.find(x=>x.name===e.name);
     if(en){ [['label',e.label],['ss',e.ss||null],['rest',e.rest],['note',e.note||'']].forEach(([k,v])=>{ if(v!==undefined && en[k]!==v){ en[k]=v; ch=true; } }); }
-    if(en){ if(e.sets && en.log && en.log.length!==e.sets){ // Satzzahl angleichen, erledigte Sätze bleiben
-      while(en.log.length<e.sets){ en.log.push({kg:null,reps:null,rir:null,done:false}); ch=true; }
-      while(en.log.length>e.sets && !en.log[en.log.length-1].done){ en.log.pop(); ch=true; }
-      en.sets=en.log.length; } }
+    if(en){ if(e.sets && en.log && en.sets!==e.sets){ // nur wenn sich die Satzzahl im PLAN geändert hat; − Satz / + Satz von Hand bleiben
+      const diff=e.sets-(en.sets||en.log.length);
+      for(let i=0;i<diff;i++) en.log.push({kg:null,reps:null,rir:null,done:false});
+      for(let i=0;i<-diff && en.log.length>1 && !en.log[en.log.length-1].done;i++) en.log.pop();
+      en.sets=e.sets; ch=true; } }
     else { a.entries.push({ name:e.name, label:e.label, ss:e.ss||null, sets:e.sets, reps:e.reps, repMin:e.repMin, repMax:e.repMax, unit:e.unit||null, maxKg:e.maxKg||null,
       rir:e.rir, rest:e.rest, note:e.note||'', log:Array.from({length:e.sets},()=>({kg:null,reps:null,rir:null,done:false})) }); ch=true; }
   });
