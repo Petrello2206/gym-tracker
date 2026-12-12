@@ -346,7 +346,7 @@ async function init(){
 }
 
 /* Neue App-Version erkennen: beim Zurückkehren in die App prüfen und neu laden, wenn gerade nichts eingegeben wird */
-const APP_VERSION='51';
+const APP_VERSION='52';
 async function checkUpdate(){
   try{ const r=await fetch('version.json?'+Date.now(),{cache:'no-store'}); if(!r.ok) return; const v=(await r.json()).version;
     if(v && v!==APP_VERSION && !S.dirty && !S.saving && !$('#timer').classList.contains('show') && !S.nutAdd && !(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))) location.reload(); }catch(e){}
@@ -901,8 +901,8 @@ function renderRoutine(){
   if(!el){ el=document.createElement('div'); el.id='rtModal'; document.body.appendChild(el); }
   const D=S.rtDraft, items=routineItems(), light=routineLight();
   const hr=new Date().getHours(), greet=hr<12?'Guten Morgen':hr<18?'Hallo':'Guten Abend';
-  let h='<div class="rt-back" data-action="rt-later"></div><div class="rt-sheet" role="dialog" aria-label="Morgenroutine">'+
-    '<div class="small muted">'+greet+' · ca. 6 Minuten</div><h2 style="margin:2px 0 6px">Morgenroutine</h2>'+
+  let h='<div class="rt-back" data-action="rt-later"></div><div class="rt-sheet" role="dialog" aria-label="Morgen Routine">'+
+    '<div class="small muted">'+greet+' · ca. 6 Minuten</div><h2 style="margin:2px 0 6px">Morgen Routine</h2>'+
     '<div class="small muted" style="margin-bottom:8px">Erst locker vitalisieren, dann je 1 Satz Serratus. Satz beenden, sobald das Schulterblatt absteht oder die Schulter hochzieht.'+(light?' Heute ohne Serratus Punch – der kommt im Training.':'')+'</div>';
   items.forEach(r=>{ const on=D.done.includes(r.id);
     h+='<button class="rt-item'+(on?' on':'')+'" data-action="rt-tog" data-id="'+r.id+'"><span class="rt-chk">'+(on?I('check'):'')+'</span><span style="flex:1;min-width:0;text-align:left"><b>'+esc(r.name)+'</b><span class="small" style="display:block">'+esc(r.dose)+'</span><span class="small muted" style="display:block">'+esc(r.how)+'</span></span>'+
@@ -926,7 +926,7 @@ function saveRoutine(status){
 function viewRoutineCard(){
   const r=routineToday(), n=routineItems().length;
   const txt=!r||r.status==='open'?'Noch offen · ca. 5 Min.':r.status==='done'?'Erledigt'+(r.feel?' · Schulter: '+r.feel:''):r.status==='skip'?'Heute ausgelassen':(r.done||[]).length+'/'+n+' erledigt';
-  return '<button class="card rtcard" data-action="rt-open"><span class="rtic">'+((r&&r.status==='done')?I('checkc'):I('sun'))+'</span><span style="flex:1;text-align:left"><b>Morgenroutine</b><span class="small muted" style="display:block">'+txt+'</span></span>'+I('right')+'</button>';
+  return '<button class="card rtcard" data-action="rt-open"><span class="rtic">'+((r&&r.status==='done')?I('checkc'):I('sun'))+'</span><span style="flex:1;text-align:left"><b>Morgen Routine</b><span class="small muted" style="display:block">'+txt+'</span></span>'+I('right')+'</button>';
 }
 function viewStart(){
   const plans=planList();
