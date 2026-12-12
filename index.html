@@ -346,7 +346,7 @@ async function init(){
 }
 
 /* Neue App-Version erkennen: beim Zurückkehren in die App prüfen und neu laden, wenn gerade nichts eingegeben wird */
-const APP_VERSION='54';
+const APP_VERSION='55';
 async function checkUpdate(){
   try{ const r=await fetch('version.json?'+Date.now(),{cache:'no-store'}); if(!r.ok) return; const v=(await r.json()).version;
     if(v && v!==APP_VERSION && !S.dirty && !S.saving && !$('#timer').classList.contains('show') && !S.nutAdd && !(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))) location.reload(); }catch(e){}
@@ -868,9 +868,10 @@ function viewReport(){
 /* ── Schulter-Morgenroutine (Stabilität + Serratus-Kontrolle, täglich, leicht) ─────────────────
    Hintergrund: rechte Schulter voll belastbar, Serratus anterior rechts schwach aber ansteuerbar – Ziel: seitengleich wie links.
    Die Routine trainiert die Kontrolle beim Absenken; der Kraftaufbau läuft im Gym (Serratus Punch 2×/Woche).
-   Seit 12.12.: Golf Swings, leichtes Hüpfen, Gaumenübung + je 1 Satz Wall Slides und Serratus Punch.
+   Seit 12.12.: Armschwingen, Golf Swings, leichtes Hüpfen, Gaumenübung + je 1 Satz Wall Slides und Serratus Punch.
    Am Tag mit Serratus Punch im Gym ohne den Punch. */
 const ROUTINE=[
+  {id:'swing', name:'Armschwingen (Shuai Shou Gong)', dose:'ca. 1 min', how:'Füsse schulterbreit, Knie weich. Gestreckte Arme locker nach vorne bis Schulterhöhe schwingen und nach hinten fallen lassen. Ruhig durch die Nase atmen.', img:'Qi_Armschwingen', vid:'QuHuJ-4JjcU'},
   {id:'golf', name:'Golf Swings / Armkreisen', dose:'ca. 1–2 min', how:'Füsse gerade, Knie weich. Arme in einem grossen, fliessenden Kreis um den Körper führen – unten zur einen Seite, über den Kopf zur anderen. Die hintere Ferse hebt ab und dreht mit, damit das Knie nicht verdreht. Erst klein, dann grösser. Zum Schluss ein paar grosse Armkreise nach vorne.', img:'Qi_GolfSwing', vid:'FhOrCVrUKm4'},
   {id:'hop', name:'Leichtes Hüpfen', dose:'20–30 ×', how:'Locker auf dem Vorfuss federn, Knie weich, nur wenige cm vom Boden, Schultern locker mitwippen, durch die Nase atmen. Bei Knieschmerz stattdessen auf die Zehen hoch und Fersen weich absenken.', img:'Qi_Huepfen', vid:'FhOrCVrUKm4'},
   {id:'palate', name:'Gaumenübung mit Drehung', dose:'3–4 pro Seite', how:'Saubere Hände. Rechten Daumen an die rechte Seite des Gaumens legen, mit dem linken Daumen abstützen. Durch die Nase einatmen, Brustkorb weit werden lassen, ein paar Sekunden halten, dann den Oberkörper langsam nach rechts drehen (Ferse dreht mit). Andere Seite. Nur sanfter Druck (20–30 %), aufhören bei Schmerz in Kiefer oder Zähnen.', img:'Qi_Gaumen', vid:'FhOrCVrUKm4'},
@@ -902,7 +903,7 @@ function renderRoutine(){
   const D=S.rtDraft, items=routineItems(), light=routineLight();
   const hr=new Date().getHours(), greet=hr<12?'Guten Morgen':hr<18?'Hallo':'Guten Abend';
   let h='<div class="rt-back" data-action="rt-later"></div><div class="rt-sheet" role="dialog" aria-label="Morgen Routine">'+
-    '<div class="small muted">'+greet+' · ca. 6 Minuten</div><h2 style="margin:2px 0 6px">Morgen Routine</h2>'+
+    '<div class="small muted">'+greet+' · ca. 7 Minuten</div><h2 style="margin:2px 0 6px">Morgen Routine</h2>'+
     '<div class="small muted" style="margin-bottom:8px">Erst locker vitalisieren, dann je 1 Satz Serratus. Satz beenden, sobald das Schulterblatt absteht oder die Schulter hochzieht.'+(light?' Heute ohne Serratus Punch – der kommt im Training.':'')+'</div>';
   items.forEach(r=>{ const on=D.done.includes(r.id);
     h+='<button class="rt-item'+(on?' on':'')+'" data-action="rt-tog" data-id="'+r.id+'"><span class="rt-chk">'+(on?I('check'):'')+'</span><span style="flex:1;min-width:0;text-align:left"><b>'+esc(r.name)+'</b><span class="small" style="display:block">'+esc(r.dose)+'</span><span class="small muted" style="display:block">'+esc(r.how)+'</span></span>'+
@@ -925,7 +926,7 @@ function saveRoutine(status){
 }
 function viewRoutineCard(){
   const r=routineToday(), n=routineItems().length;
-  const txt=!r||r.status==='open'?'Noch offen · ca. 6 Min.':r.status==='done'?'Erledigt'+(r.feel?' · Schulter: '+r.feel:''):r.status==='skip'?'Heute ausgelassen':(r.done||[]).length+'/'+n+' erledigt';
+  const txt=!r||r.status==='open'?'Noch offen · ca. 7 Min.':r.status==='done'?'Erledigt'+(r.feel?' · Schulter: '+r.feel:''):r.status==='skip'?'Heute ausgelassen':(r.done||[]).length+'/'+n+' erledigt';
   return '<button class="card rtcard" data-action="rt-open"><span class="rtic">'+((r&&r.status==='done')?I('checkc'):I('sun'))+'</span><span style="flex:1;text-align:left"><b>Morgen Routine</b><span class="small muted" style="display:block">'+txt+'</span></span>'+I('right')+'</button>';
 }
 function viewStart(){
