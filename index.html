@@ -338,7 +338,7 @@ async function init(){
   db.doc('settings/calc').onSnapshot(snap=>{ if(snap.exists){ S.calc=snap.data(); if(S.view==='koerper') softRender(); } }, ()=>{});
   db.collection('cardio').onSnapshot(snap=>{ S.cardio=snap.docs.map(d=>({...d.data(), id:d.id})).sort((a,b)=>(b.date+(b.start||''))>(a.date+(a.start||''))?1:-1); if(S.view==='velo') softRender(); }, ()=>{});
   db.doc('settings/cardio').onSnapshot(snap=>{ S.cardioCfg=snap.exists?snap.data():null; if(S.view==='velo') softRender(); }, ()=>{});
-  db.collection('routine').onSnapshot(snap=>{ const r={}; snap.docs.forEach(d=>{ r[d.id]=d.data(); }); S.routine=r; rtState(); if(!S.rtDraft) renderRoutine(); if(S.view==='training'&&!S.active&&!S.preview) softRender(); setTimeout(routineAuto, 800); }, ()=>{});
+  db.collection('routine').onSnapshot(snap=>{ const r={}; snap.docs.forEach(d=>{ r[d.id]=d.data(); }); S.routine=r; if(!S.rtDraft) renderRoutine(); if(S.view==='training'&&!S.active&&!S.preview) softRender(); setTimeout(routineAuto, 800); }, ()=>{});
   db.collection('body').orderBy('date','desc').limit(500).onSnapshot(snap=>{
     S.body = snap.docs.map(d=>({id:d.id, ...d.data()}));
     if(!snap.metadata.fromCache) done('body'); if(S.view==='koerper') softRender();
@@ -346,7 +346,7 @@ async function init(){
 }
 
 /* Neue App-Version erkennen: beim Zurückkehren in die App prüfen und neu laden, wenn gerade nichts eingegeben wird */
-const APP_VERSION='53';
+const APP_VERSION='54';
 async function checkUpdate(){
   try{ const r=await fetch('version.json?'+Date.now(),{cache:'no-store'}); if(!r.ok) return; const v=(await r.json()).version;
     if(v && v!==APP_VERSION && !S.dirty && !S.saving && !$('#timer').classList.contains('show') && !S.nutAdd && !(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))) location.reload(); }catch(e){}
@@ -886,20 +886,7 @@ function routineLight(){ // Tag mit Serratus Punch im Gym → ohne Kraftteil
 }
 function routineItems(){ const light=routineLight(); return ROUTINE.filter(r=>!(light&&r.strength)); }
 function routineToday(){ return (S.routine||{})[today()]||null; }
-/* Morgen-Benachrichtigung: Periodic Background Sync der installierten App (Android/Chrome).
-   Der Browser bestimmt, wann er die App im Hintergrund weckt – der Service Worker meldet sich nur zwischen 5 und 12 Uhr
-   und nur, wenn die Routine heute noch offen ist. Status liegt im Cache «gt-state», weil der Service Worker kein localStorage hat. */
-function rtState(){ try{ const r=routineToday(); caches.open('gt-state').then(c=>c.put('/rt-state',new Response(JSON.stringify({date:today(), status:r?r.status:'open'})))); }catch(_){} }
-async function rtReminderSetup(){
-  try{ if(!('serviceWorker' in navigator)) return; const reg=await navigator.serviceWorker.ready; if(!reg.periodicSync) return;
-    askNotify();
-    const st=await navigator.permissions.query({name:'periodic-background-sync'}).catch(()=>null);
-    if(st&&st.state==='denied') return;
-    await reg.periodicSync.register('gt-morning',{minInterval:4*3600e3});
-  }catch(_){}
-}
 function routineAuto(){ // Popup am Morgen (5–12 Uhr), wenn heute noch offen
-  if(/[?&]rt=1/.test(location.search)&&S.routine&&!S.active){ history.replaceState(history.state,'',location.pathname); if(!S.rtOpen) openRoutine(); return; }
   const h=new Date().getHours(), r=routineToday();
   if(h<5||h>=12||S.active||S.rtOpen||!S.routine) return;
   if(r&&r.status!=='open') return; // nur einmal pro Morgen automatisch
@@ -933,7 +920,7 @@ function saveRoutine(status){
   const D=S.rtDraft||{done:[]}, items=routineItems(), n=document.getElementById('rtNote'); if(n) D.note=n.value.trim();
   const st=status||(D.done.length>=items.length?'done':D.done.length?'partial':'open');
   const doc={date:today(), status:st, done:D.done, total:items.length, light:routineLight(), feel:D.feel||null, note:D.note||'', at:new Date().toISOString()};
-  S.routine={...(S.routine||{}), [today()]:doc}; S.rtOpen=false; S.rtDraft=null; renderRoutine(); softRender(); rtState(); rtReminderSetup();
+  S.routine={...(S.routine||{}), [today()]:doc}; S.rtOpen=false; S.rtDraft=null; renderRoutine(); softRender();
   if(S.db) dbWrite(()=>S.db.doc('routine/'+today()).set(doc)).then(ok=>ok&&toast(st==='skip'?'Heute ausgelassen':st==='done'?'Routine erledigt':'Gespeichert'));
 }
 function viewRoutineCard(){
@@ -2360,6 +2347,6 @@ function loadZXing(){
 document.addEventListener('submit', ev=>{ if(['goalForm','codeForm','prodForm','pendForm','manForm','dishForm','labelForm','impForm','per100Form'].includes(ev.target.id)){ ev.preventDefault(); nutSubmit(ev.target); } });
 </script>
 
-<script>if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').then(()=>setTimeout(rtReminderSetup,3000));</script>
+<script>if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').then(r=>{ try{ r.periodicSync&&r.periodicSync.unregister('gt-morning'); caches.delete('gt-state'); }catch(_){} });</script>
 </body>
 </html>
