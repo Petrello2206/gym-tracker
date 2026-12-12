@@ -166,6 +166,7 @@ label.btn{text-align:center}
 .rt-chk{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--ok)}
 .rt-item.on .rt-chk{border-color:var(--ok)}
 .rt-img{flex:none;width:64px}
+.rt-vid{display:inline-block;margin:4px 0 0 10px;color:var(--accent,#4a8);text-decoration:none}
 .rtcard{display:flex;gap:10px;align-items:center;width:100%;cursor:pointer;font:inherit;color:var(--text);text-align:left}
 .rtic{flex:none;color:var(--accent)}
 .exanim{position:relative;overflow:hidden;border-radius:10px;background:#000;aspect-ratio:4/3}
@@ -345,7 +346,7 @@ async function init(){
 }
 
 /* Neue App-Version erkennen: beim Zurückkehren in die App prüfen und neu laden, wenn gerade nichts eingegeben wird */
-const APP_VERSION='48';
+const APP_VERSION='49';
 async function checkUpdate(){
   try{ const r=await fetch('version.json?'+Date.now(),{cache:'no-store'}); if(!r.ok) return; const v=(await r.json()).version;
     if(v && v!==APP_VERSION && !S.dirty && !S.saving && !$('#timer').classList.contains('show') && !S.nutAdd && !(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))) location.reload(); }catch(e){}
@@ -867,14 +868,15 @@ function viewReport(){
 /* ── Schulter-Morgenroutine (Stabilität + Serratus-Kontrolle, täglich, leicht) ─────────────────
    Hintergrund: rechte Schulter voll belastbar, Serratus anterior rechts schwach aber ansteuerbar – Ziel: seitengleich wie links.
    Die Routine trainiert die Kontrolle beim Absenken; der Kraftaufbau läuft im Gym (Serratus Punch 2×/Woche).
-   Am Tag mit Serratus Punch im Gym nur Mobilität + Aktivierung. */
+   Seit 12.12.: Qigong-Vitalisierung (Armschwingen, Drehschwung, leichtes Hüpfen, Schütteln) + je 1 Satz Wall Slides und Serratus Punch.
+   Am Tag mit Serratus Punch im Gym ohne den Punch. */
 const ROUTINE=[
-  {id:'er', name:'Aussenrotation seitlich liegend', dose:'2 × 12–15 pro Seite, leichte Hantel', how:'Auf der linken Seite liegen, Handtuchrolle zwischen rechtem Ellbogen und Rumpf, Ellbogen 90°. Unterarm langsam nach oben drehen, Ellbogen bleibt am Körper. Nur schmerzfrei, 1–3 kg.', img:'External_Rotation'},
-  {id:'tspine', name:'Brustwirbelsäule über die Stuhllehne strecken', dose:'8 langsame Wdh.', how:'Hände hinter dem Kopf, über die Lehne nach hinten strecken, dabei ausatmen.'},
-  {id:'slide', name:'Wall Slides', dose:'2 × 6–10, Absenken 4 s', how:'Unterarme an der Wand, nach oben gleiten, oben leicht von der Wand wegdrücken. Beim Absenken weiter leicht in die Wand drücken und 4 s langsam runter. Schultern unten lassen.'},
-  {id:'lower', name:'Arm langsam senken', dose:'2 × 5–8 pro Seite, 4–5 s runter, 3 s halten', how:'Arm mit Hilfe der anderen Hand gestreckt nach vorne-oben bringen, allein langsam bis Schulterhöhe senken, knapp darunter 3 s halten, solange das Schulterblatt anliegt – darunter übernimmt die Hilfshand. Stand 06.12.: steht ab Schulterhöhe ab. Grenze nach 3 sauberen Tagen ein paar cm tiefer. Ohne Gewicht, vor Spiegel oder mit Video.'},
-  {id:'punch', name:'Serratus Punch liegend mit Kurzhantel', dose:'2 × 10–15 pro Seite, oben 2 s halten', how:'Auf dem Rücken, Arm gestreckt senkrecht über der Schulter, leichte Hantel. Nur das Schulterblatt schiebt die Hantel 3–5 cm zur Decke, Ellbogen bleibt gestreckt.'},
-  {id:'benchplus', name:'Push-Up-Plus an der Bank', dose:'1–2 × 6–10', how:'Nur wenn Wall Slides und Punch sauber und schmerzfrei gehen. Hände auf der Bank, nicht knien.', img:'Incline_Push-Up', strength:true}
+  {id:'swing', name:'Armschwingen (Shuai Shou Gong)', dose:'ca. 1½ min', how:'Füsse schulterbreit, Knie weich. Gestreckte Arme locker nach vorne bis Schulterhöhe schwingen und nach hinten fallen lassen. Ruhig durch die Nase atmen.', vid:'QuHuJ-4JjcU'},
+  {id:'twist', name:'Drehschwung', dose:'ca. 1 min', how:'Oberkörper locker links/rechts drehen, Arme hängen schlaff und schwingen um den Körper, Hände klopfen leicht auf Schulter und unteren Rücken. Drehung aus Hüfte und Brustwirbelsäule, Knie weich und nach vorne – nicht im Knie verdrehen.', vid:'GpIg5foR7VM'},
+  {id:'hop', name:'Leichtes Hüpfen / Fersenwippen', dose:'20–30 ×', how:'Locker auf dem Vorfuss federn, Knie weich, nur wenige cm vom Boden. Bei Knieschmerz stattdessen auf die Zehen hoch und Fersen weich absenken.', vid:'9cPYQoB1yik'},
+  {id:'shake', name:'Schütteln & Abklopfen', dose:'ca. 1 min', how:'Arme, Schultern und Beine locker ausschütteln, dann mit lockeren Fäusten Arme, Brust und Oberschenkel abklopfen.', vid:'crm43ntZzeQ'},
+  {id:'slide', name:'Wall Slides', dose:'1 × 8–10, Absenken 4 s', how:'Unterarme an der Wand, nach oben gleiten, oben leicht von der Wand wegdrücken. Beim Absenken weiter leicht in die Wand drücken und 4 s langsam runter. Schultern unten lassen.', vid:'SRrshDCecHY'},
+  {id:'punch', name:'Serratus Punch liegend mit Kurzhantel', dose:'1 × 10–15 pro Seite, oben 2 s halten', how:'Auf dem Rücken, Arm gestreckt senkrecht über der Schulter, leichte Hantel. Nur das Schulterblatt schiebt die Hantel 3–5 cm zur Decke, Ellbogen bleibt gestreckt. Rechts beginnen.', vid:'EA2DVgQ_J_U', strength:true}
 ];
 function routineLight(){ // Tag mit Serratus Punch im Gym → ohne Kraftteil
   const has=d=>d&&d.exercises&&d.exercises.some(e=>/Serratus/.test(e.name));
@@ -900,12 +902,13 @@ function renderRoutine(){
   if(!el){ el=document.createElement('div'); el.id='rtModal'; document.body.appendChild(el); }
   const D=S.rtDraft, items=routineItems(), light=routineLight();
   const hr=new Date().getHours(), greet=hr<12?'Guten Morgen':hr<18?'Hallo':'Guten Abend';
-  let h='<div class="rt-back" data-action="rt-later"></div><div class="rt-sheet" role="dialog" aria-label="Serratus-Routine">'+
-    '<div class="small muted">'+greet+' · ca. 5 Minuten</div><h2 style="margin:2px 0 6px">Serratus-Routine</h2>'+
-    '<div class="small muted" style="margin-bottom:8px">Sauber statt viel: Satz beenden, sobald das Schulterblatt absteht oder die Schulter hochzieht. Nur schmerzfrei.'+(light?' Heute ohne Kraftteil – der Serratus Punch kommt im Training.':'')+'</div>';
+  let h='<div class="rt-back" data-action="rt-later"></div><div class="rt-sheet" role="dialog" aria-label="Morgenroutine">'+
+    '<div class="small muted">'+greet+' · ca. 7 Minuten</div><h2 style="margin:2px 0 6px">Morgenroutine</h2>'+
+    '<div class="small muted" style="margin-bottom:8px">Erst locker vitalisieren, dann je 1 Satz Serratus. Satz beenden, sobald das Schulterblatt absteht oder die Schulter hochzieht.'+(light?' Heute ohne Serratus Punch – der kommt im Training.':'')+'</div>';
   items.forEach(r=>{ const on=D.done.includes(r.id);
     h+='<button class="rt-item'+(on?' on':'')+'" data-action="rt-tog" data-id="'+r.id+'"><span class="rt-chk">'+(on?I('check'):'')+'</span><span style="flex:1;min-width:0;text-align:left"><b>'+esc(r.name)+'</b><span class="small" style="display:block">'+esc(r.dose)+'</span><span class="small muted" style="display:block">'+esc(r.how)+'</span></span>'+
-      (r.img?'<span class="rt-img">'+exAnimId(r.img)+'</span>':'')+'</button>'; });
+      (r.img?'<span class="rt-img">'+exAnimId(r.img)+'</span>':'')+'</button>'+
+      (r.vid?'<a class="small rt-vid" href="https://www.youtube.com/watch?v='+r.vid+'" target="_blank" rel="noopener">▶ Video</a>':''); });
   h+='<div class="small" style="margin:10px 0 4px"><b>Schulter heute</b></div><div class="seg" style="width:100%">'+
     [['gut','Gut'],['müde','Müde'],['schmerz','Schmerz']].map(([v,l])=>'<button data-action="rt-feel" data-v="'+v+'" class="'+(D.feel===v?'on':'')+'" style="flex:1">'+l+'</button>').join('')+'</div>'+
     '<input id="rtNote" placeholder="Notiz (optional), z. B. «Schulterblatt rechts steht bei Wall Slides ab»" value="'+esc(D.note)+'" style="margin-top:8px;width:100%">'+
@@ -924,7 +927,7 @@ function saveRoutine(status){
 function viewRoutineCard(){
   const r=routineToday(), n=routineItems().length;
   const txt=!r||r.status==='open'?'Noch offen · ca. 5 Min.':r.status==='done'?'Erledigt'+(r.feel?' · Schulter: '+r.feel:''):r.status==='skip'?'Heute ausgelassen':(r.done||[]).length+'/'+n+' erledigt';
-  return '<button class="card rtcard" data-action="rt-open"><span class="rtic">'+((r&&r.status==='done')?I('checkc'):I('sun'))+'</span><span style="flex:1;text-align:left"><b>Serratus-Routine</b><span class="small muted" style="display:block">'+txt+'</span></span>'+I('right')+'</button>';
+  return '<button class="card rtcard" data-action="rt-open"><span class="rtic">'+((r&&r.status==='done')?I('checkc'):I('sun'))+'</span><span style="flex:1;text-align:left"><b>Morgenroutine</b><span class="small muted" style="display:block">'+txt+'</span></span>'+I('right')+'</button>';
 }
 function viewStart(){
   const plans=planList();
