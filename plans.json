@@ -1,5 +1,5 @@
 {
- "version": 15,
+ "version": 16,
  "updated": "2026-12-15",
  "note": "Trainingspläne und Technik-Hinweise. Bei jeder Änderung version um 1 erhöhen – die App übernimmt die neue Version beim nächsten Start.",
  "plans": {
@@ -18,6 +18,18 @@
      "id": "push-a",
      "name": "Push A – Brust",
      "exercises": [
+      {
+       "name": "Serratus Punch Kabel einarmig",
+       "note": "Aufwärmen für die Schulter, leichtes Gewicht – kein Ausbelastungssatz. Rechts beginnen, links nur so viele Wdh. wie rechts; rechts zusätzlich 1 Satz. Arm gestreckt nach vorne-oben, am Ende Schulterblatt nach vorne schieben, 1 s halten.",
+       "sets": 2,
+       "reps": "10–15",
+       "repMin": 10,
+       "repMax": 15,
+       "rir": "3",
+       "rest": 60,
+       "label": "W",
+       "ss": null
+      },
       {
        "label": "1",
        "name": "Brustpresse Maschine",
@@ -108,6 +120,18 @@
      "id": "pull-a",
      "name": "Pull A – Breite",
      "exercises": [
+      {
+       "name": "Serratus Punch Kabel einarmig",
+       "note": "Aufwärmen für die Schulter, leichtes Gewicht – kein Ausbelastungssatz. Rechts beginnen, links nur so viele Wdh. wie rechts; rechts zusätzlich 1 Satz. Arm gestreckt nach vorne-oben, am Ende Schulterblatt nach vorne schieben, 1 s halten.",
+       "sets": 2,
+       "reps": "10–15",
+       "repMin": 10,
+       "repMax": 15,
+       "rir": "3",
+       "rest": 60,
+       "label": "W",
+       "ss": null
+      },
       {
        "label": "1",
        "name": "Latzug breit",
@@ -296,18 +320,6 @@
         "unit": "band",
         "note": "Band tief verankert, bäuchlings liegen oder stehend einbeinig; Ferse zum Gesäss"
        }
-      },
-      {
-       "label": "11",
-       "name": "Serratus Punch Kabel einarmig",
-       "note": "Ziel: rechter Serratus auf das Niveau von links. Immer rechts beginnen, links nur so viele Wdh. wie rechts geschafft hat; rechts zusätzlich 1 Satz. Kabel auf Brusthöhe hinter dir, Arm gestreckt leicht über Schulterhöhe nach vorne-oben, am Ende das Schulterblatt aktiv nach vorne schieben, 1 s halten, Schultern nicht hochziehen",
-       "sets": 3,
-       "reps": "10–15",
-       "repMin": 10,
-       "repMax": 15,
-       "rir": "1–2",
-       "rest": 90,
-       "ss": null
       }
      ]
     },
@@ -315,6 +327,18 @@
      "id": "push-b",
      "name": "Push B – Schulter",
      "exercises": [
+      {
+       "name": "Serratus Punch Kabel einarmig",
+       "note": "Aufwärmen für die Schulter, leichtes Gewicht – kein Ausbelastungssatz. Rechts beginnen, links nur so viele Wdh. wie rechts; rechts zusätzlich 1 Satz. Arm gestreckt nach vorne-oben, am Ende Schulterblatt nach vorne schieben, 1 s halten.",
+       "sets": 2,
+       "reps": "10–15",
+       "repMin": 10,
+       "repMax": 15,
+       "rir": "3",
+       "rest": 60,
+       "label": "W",
+       "ss": null
+      },
       {
        "label": "1",
        "name": "Schulterpresse Maschine",
@@ -394,6 +418,18 @@
      "name": "Pull B – Dicke & Arme",
      "exercises": [
       {
+       "name": "Serratus Punch Kabel einarmig",
+       "note": "Aufwärmen für die Schulter, leichtes Gewicht – kein Ausbelastungssatz. Rechts beginnen, links nur so viele Wdh. wie rechts; rechts zusätzlich 1 Satz. Arm gestreckt nach vorne-oben, am Ende Schulterblatt nach vorne schieben, 1 s halten.",
+       "sets": 2,
+       "reps": "10–15",
+       "repMin": 10,
+       "repMax": 15,
+       "rir": "3",
+       "rest": 60,
+       "label": "W",
+       "ss": null
+      },
+      {
        "label": "1",
        "name": "Latzug eng / Neutralgriff",
        "sets": 4,
@@ -418,19 +454,7 @@
        "ss": null
       },
       {
-       "name": "Serratus Punch Kabel einarmig",
-       "note": "Ziel: rechter Serratus auf das Niveau von links. Immer rechts beginnen, links nur so viele Wdh. wie rechts geschafft hat; rechts zusätzlich 1 Satz. Kabel auf Brusthöhe hinter dir, Arm gestreckt leicht über Schulterhöhe nach vorne-oben, am Ende das Schulterblatt aktiv nach vorne schieben, 1 s halten, Schultern nicht hochziehen",
-       "sets": 3,
-       "reps": "10–15",
-       "repMin": 10,
-       "repMax": 15,
-       "rir": "1–2",
-       "rest": 90,
        "label": "3",
-       "ss": null
-      },
-      {
-       "label": "4",
        "name": "Face Pulls Kabel",
        "sets": 3,
        "reps": "12–20",
@@ -442,7 +466,7 @@
        "ss": null
       },
       {
-       "label": "5",
+       "label": "4",
        "name": "Shrugs Multipresse",
        "sets": 3,
        "reps": "10–15",
@@ -454,7 +478,7 @@
        "ss": null
       },
       {
-       "label": "6",
+       "label": "5",
        "name": "Scott-Curls Kurzhantel (Schrägbank)",
        "sets": 3,
        "reps": "10–15",
@@ -466,7 +490,7 @@
        "ss": null
       },
       {
-       "label": "7",
+       "label": "6",
        "name": "Kabel-Crunch stehend",
        "sets": 3,
        "reps": "10–15",
@@ -478,7 +502,7 @@
        "ss": null
       },
       {
-       "label": "8a",
+       "label": "7a",
        "name": "Abduktoren Maschine",
        "note": "Beinblock · Supersatz mit den Adduktoren · wärmt Hüfte und Beine auf. Polster aussen am Oberschenkel, Füsse auf den Rasten, volle Bewegung, langsam öffnen und schliessen",
        "repMin": 12,
@@ -487,7 +511,7 @@
        "rest": 60,
        "rir": "1–2",
        "sets": 2,
-       "ss": "8",
+       "ss": "7",
        "home": {
         "name": "Seitliches Beinheben liegend",
         "reps": "15–25",
@@ -499,7 +523,7 @@
        }
       },
       {
-       "label": "8b",
+       "label": "7b",
        "name": "Adduktoren Maschine",
        "note": "Beinblock · Supersatz mit den Abduktoren · Polster innen am Oberschenkel, volle Öffnung in die Dehnung, langsam zurück",
        "repMin": 12,
@@ -508,7 +532,7 @@
        "rest": 60,
        "rir": "1–2",
        "sets": 2,
-       "ss": "8",
+       "ss": "7",
        "home": {
         "name": "Adduktion seitlich liegend",
         "reps": "15–25",
@@ -520,7 +544,7 @@
        }
       },
       {
-       "label": "9a",
+       "label": "8a",
        "name": "Beinpresse",
        "note": "Beinblock · Supersatz mit dem Wadenheben · volle Bewegung: so tief, wie das Gesäss auf dem Polster bleibt; Füsse schulterbreit, Knie zeigen Richtung Zehen, oben nicht durchdrücken",
        "repMin": 10,
@@ -529,7 +553,7 @@
        "rest": 120,
        "rir": "1–2",
        "sets": 3,
-       "ss": "9",
+       "ss": "8",
        "home": {
         "name": "Box-Squat Kurzhantel (Goblet)",
         "reps": "10–15",
@@ -549,7 +573,7 @@
        "rest": 60,
        "rir": "0–1",
        "sets": 3,
-       "ss": "9",
+       "ss": "8",
        "home": {
         "name": "Wadenheben einbeinig auf Stufe",
         "reps": "10–20",
@@ -559,10 +583,10 @@
         "maxKg": 22.5,
         "note": "Beinblock · Supersatz · Fussballen auf einer Stufe, mit einer Hand an der Wand halten, freie Hand Kurzhantel; unten tief dehnen, Knie gestreckt aber nicht durchgedrückt"
        },
-       "label": "9b"
+       "label": "8b"
       },
       {
-       "label": "10",
+       "label": "9",
        "name": "Beinbeuger sitzend",
        "note": "Beinblock · sitzend statt liegend: mehr Muskelwachstum durch die gedehnte Position. Oberkörper leicht nach vorne, volle Bewegung, 2 s zurück in die Dehnung. Liegt besetzt: Beinbeuger liegend",
        "sets": 3,
@@ -603,6 +627,18 @@
    "days": [
     {
      "exercises": [
+      {
+       "name": "Serratus Punch Kabel einarmig",
+       "note": "Aufwärmen für die Schulter, leichtes Gewicht – kein Ausbelastungssatz. Rechts beginnen, links nur so viele Wdh. wie rechts; rechts zusätzlich 1 Satz. Arm gestreckt nach vorne-oben, am Ende Schulterblatt nach vorne schieben, 1 s halten.",
+       "sets": 2,
+       "reps": "10–15",
+       "repMin": 10,
+       "repMax": 15,
+       "rir": "3",
+       "rest": 60,
+       "label": "W",
+       "ss": null
+      },
       {
        "label": "1",
        "name": "Brustpresse Maschine",
@@ -1028,6 +1064,18 @@
     {
      "exercises": [
       {
+       "name": "Serratus Punch Kabel einarmig",
+       "note": "Aufwärmen für die Schulter, leichtes Gewicht – kein Ausbelastungssatz. Rechts beginnen, links nur so viele Wdh. wie rechts; rechts zusätzlich 1 Satz. Arm gestreckt nach vorne-oben, am Ende Schulterblatt nach vorne schieben, 1 s halten.",
+       "sets": 2,
+       "reps": "10–15",
+       "repMin": 10,
+       "repMax": 15,
+       "rir": "3",
+       "rest": 60,
+       "label": "W",
+       "ss": null
+      },
+      {
        "label": "1",
        "name": "Schrägbankdrücken Multipresse",
        "note": "Hauptübung; Bank ca. 30°",
@@ -1131,27 +1179,6 @@
         "note": "Flachbank, volle Dehnung",
         "maxKg": 22.5
        }
-      },
-      {
-       "name": "Serratus Punch Kabel einarmig",
-       "note": "Ziel: rechter Serratus auf das Niveau von links. Immer rechts beginnen, links nur so viele Wdh. wie rechts geschafft hat; rechts zusätzlich 1 Satz. Kabel auf Brusthöhe hinter dir, Arm gestreckt leicht über Schulterhöhe nach vorne-oben, am Ende das Schulterblatt aktiv nach vorne schieben, 1 s halten, Schultern nicht hochziehen",
-       "sets": 3,
-       "reps": "10–15",
-       "repMin": 10,
-       "repMax": 15,
-       "rir": "1–2",
-       "rest": 90,
-       "home": {
-        "name": "Liegestütz-Plus an der Bank",
-        "reps": "10–15",
-        "repMin": 10,
-        "repMax": 15,
-        "rir": "1–2",
-        "unit": "bw",
-        "note": "Hände auf der Bank, Füsse am Boden (nicht knien), oben die Schulterblätter zusätzlich auseinanderschieben"
-       },
-       "label": "6",
-       "ss": null
       }
      ],
      "id": "br-b",
@@ -1303,28 +1330,7 @@
        }
       },
       {
-       "label": "6",
-       "name": "Serratus Punch Kabel einarmig",
-       "note": "Ziel: rechter Serratus auf das Niveau von links. Immer rechts beginnen, links nur so viele Wdh. wie rechts geschafft hat; rechts zusätzlich 1 Satz. Kabel auf Brusthöhe hinter dir, Arm gestreckt leicht über Schulterhöhe nach vorne-oben, am Ende das Schulterblatt aktiv nach vorne schieben, 1 s halten, Schultern nicht hochziehen",
-       "sets": 3,
-       "reps": "10–15",
-       "repMin": 10,
-       "repMax": 15,
-       "rir": "1–2",
-       "rest": 90,
-       "ss": null,
-       "home": {
-        "name": "Liegestütz-Plus an der Bank",
-        "reps": "10–15",
-        "repMin": 10,
-        "repMax": 15,
-        "rir": "1–2",
-        "unit": "bw",
-        "note": "Hände auf der Bank, Füsse am Boden (nicht knien), oben die Schulterblätter zusätzlich auseinanderschieben"
-       }
-      },
-      {
-       "label": "7a",
+       "label": "6a",
        "name": "Abduktoren Maschine",
        "note": "Beinblock · Supersatz mit den Adduktoren · wärmt Hüfte und Beine auf. Polster aussen am Oberschenkel, Füsse auf den Rasten, volle Bewegung, langsam öffnen und schliessen",
        "repMin": 12,
@@ -1333,7 +1339,7 @@
        "rest": 60,
        "rir": "1–2",
        "sets": 2,
-       "ss": "7",
+       "ss": "6",
        "home": {
         "name": "Seitliches Beinheben liegend",
         "reps": "15–25",
@@ -1345,7 +1351,7 @@
        }
       },
       {
-       "label": "7b",
+       "label": "6b",
        "name": "Adduktoren Maschine",
        "note": "Beinblock · Supersatz mit den Abduktoren · Polster innen am Oberschenkel, volle Öffnung in die Dehnung, langsam zurück",
        "repMin": 12,
@@ -1354,7 +1360,7 @@
        "rest": 60,
        "rir": "1–2",
        "sets": 2,
-       "ss": "7",
+       "ss": "6",
        "home": {
         "name": "Adduktion seitlich liegend",
         "reps": "15–25",
@@ -1366,7 +1372,7 @@
        }
       },
       {
-       "label": "8a",
+       "label": "7a",
        "name": "Beinpresse",
        "note": "Beinblock · Supersatz mit dem Wadenheben · volle Bewegung: so tief, wie das Gesäss auf dem Polster bleibt; Füsse schulterbreit, Knie zeigen Richtung Zehen, oben nicht durchdrücken",
        "repMin": 10,
@@ -1375,7 +1381,7 @@
        "rest": 120,
        "rir": "1–2",
        "sets": 3,
-       "ss": "8",
+       "ss": "7",
        "home": {
         "name": "Box-Squat Kurzhantel (Goblet)",
         "reps": "10–15",
@@ -1395,7 +1401,7 @@
        "rest": 60,
        "rir": "0–1",
        "sets": 3,
-       "ss": "8",
+       "ss": "7",
        "home": {
         "name": "Wadenheben einbeinig auf Stufe",
         "reps": "10–20",
@@ -1405,10 +1411,10 @@
         "maxKg": 22.5,
         "note": "Beinblock · Supersatz · Fussballen auf einer Stufe, mit einer Hand an der Wand halten, freie Hand Kurzhantel; unten tief dehnen, Knie gestreckt aber nicht durchgedrückt"
        },
-       "label": "8b"
+       "label": "7b"
       },
       {
-       "label": "9",
+       "label": "8",
        "name": "Beinbeuger sitzend",
        "note": "Beinblock · sitzend statt liegend: mehr Muskelwachstum durch die gedehnte Position. Oberkörper leicht nach vorne, volle Bewegung, 2 s zurück in die Dehnung. Liegt besetzt: Beinbeuger liegend",
        "sets": 3,
@@ -1455,6 +1461,20 @@
      "id": "ba-1",
      "name": "Band A – Brust & Rücken",
      "exercises": [
+      {
+       "name": "Serratus Punch Band einarmig",
+       "unit": "band",
+       "bandMax": 5,
+       "label": "W",
+       "sets": 2,
+       "reps": "10–15",
+       "repMin": 10,
+       "repMax": 15,
+       "rir": "3",
+       "rest": 60,
+       "ss": null,
+       "note": "Aufwärmen, leichtes Band – kein Ausbelastungssatz. Rechts beginnen, links nur so viele Wdh. wie rechts; rechts zusätzlich 1 Satz. Arm gestreckt nach vorne-oben, am Ende Schulterblatt nach vorne schieben, 1 s halten."
+      },
       {
        "label": "1a",
        "name": "Brustpresse Band stehend",
@@ -1538,20 +1558,6 @@
        "note": "Anker hinter dir auf Brusthöhe, Arme leicht gebeugt im Bogen nach vorne zusammen",
        "unit": "band",
        "bandMax": 5
-      },
-      {
-       "label": "S",
-       "name": "Serratus Punch Band einarmig",
-       "sets": 3,
-       "reps": "10–15",
-       "repMin": 10,
-       "repMax": 15,
-       "rir": "1–2",
-       "rest": 60,
-       "ss": null,
-       "note": "Ziel: rechter Serratus auf das Niveau von links. Rechts beginnen, links nur so viele Wdh. wie rechts; rechts zusätzlich 1 Satz. Band hinter dir auf Brusthöhe verankert, Arm gestreckt nach vorne-oben, am Ende Schulterblatt nach vorne schieben, 1 s halten.",
-       "unit": "band",
-       "bandMax": 5
       }
      ]
     },
@@ -1559,6 +1565,20 @@
      "id": "bb-1",
      "name": "Band B – Schultern, Arme & Beine",
      "exercises": [
+      {
+       "name": "Serratus Punch Band einarmig",
+       "unit": "band",
+       "bandMax": 5,
+       "label": "W",
+       "sets": 2,
+       "reps": "10–15",
+       "repMin": 10,
+       "repMax": 15,
+       "rir": "3",
+       "rest": 60,
+       "ss": null,
+       "note": "Aufwärmen, leichtes Band – kein Ausbelastungssatz. Rechts beginnen, links nur so viele Wdh. wie rechts; rechts zusätzlich 1 Satz. Arm gestreckt nach vorne-oben, am Ende Schulterblatt nach vorne schieben, 1 s halten."
+      },
       {
        "label": "1a",
        "name": "Schulterdrücken Band stehend",
@@ -1724,6 +1744,20 @@
      "name": "Band C – Oberkörper & Beine",
      "exercises": [
       {
+       "name": "Serratus Punch Band einarmig",
+       "unit": "band",
+       "bandMax": 5,
+       "label": "W",
+       "sets": 2,
+       "reps": "10–15",
+       "repMin": 10,
+       "repMax": 15,
+       "rir": "3",
+       "rest": 60,
+       "ss": null,
+       "note": "Aufwärmen, leichtes Band – kein Ausbelastungssatz. Rechts beginnen, links nur so viele Wdh. wie rechts; rechts zusätzlich 1 Satz. Arm gestreckt nach vorne-oben, am Ende Schulterblatt nach vorne schieben, 1 s halten."
+      },
+      {
        "label": "1a",
        "name": "Schrägdrücken Band",
        "sets": 3,
@@ -1861,20 +1895,6 @@
        "ss": "5",
        "note": "Vorfuss auf einer Stufe, ganz runter in die Dehnung, oben 1 s halten; Hand an der Wand",
        "unit": "bw"
-      },
-      {
-       "label": "S",
-       "name": "Serratus Punch Band einarmig",
-       "sets": 3,
-       "reps": "10–15",
-       "repMin": 10,
-       "repMax": 15,
-       "rir": "1–2",
-       "rest": 60,
-       "ss": null,
-       "note": "Ziel: rechter Serratus auf das Niveau von links. Rechts beginnen, links nur so viele Wdh. wie rechts; rechts zusätzlich 1 Satz. Band hinter dir auf Brusthöhe verankert, Arm gestreckt nach vorne-oben, am Ende Schulterblatt nach vorne schieben, 1 s halten.",
-       "unit": "band",
-       "bandMax": 5
       }
      ]
     }
