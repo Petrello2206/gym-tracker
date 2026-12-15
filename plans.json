@@ -1,5 +1,5 @@
 {
- "version": 14,
+ "version": 15,
  "updated": "2026-12-15",
  "note": "Trainingspläne und Technik-Hinweise. Bei jeder Änderung version um 1 erhöhen – die App übernimmt die neue Version beim nächsten Start.",
  "plans": {
@@ -353,14 +353,14 @@
       },
       {
        "label": "4",
-       "name": "Seitheben Maschine",
+       "name": "Seitheben Kurzhantel",
        "sets": 4,
        "reps": "12–20",
        "repMin": 12,
        "repMax": 20,
        "rir": "0–1",
-       "rest": 120,
-       "note": "",
+       "rest": 90,
+       "note": "Ersatz für die Seitheben-Maschine (gibt es im Studio nicht): sitzend auf der Bank, leicht vorgebeugt, Ellbogen führen, kein Schwung",
        "ss": null
       },
       {
@@ -1178,12 +1178,12 @@
         "rest": 90
        },
        "label": "2",
-       "name": "Seitheben Maschine",
-       "note": "",
+       "name": "Seitheben Kurzhantel",
+       "note": "Ersatz für die Seitheben-Maschine (gibt es im Studio nicht): sitzend auf der Bank, leicht vorgebeugt, Ellbogen führen, kein Schwung",
        "repMax": 20,
        "repMin": 12,
        "reps": "12–20",
-       "rest": 120,
+       "rest": 90,
        "rir": "0–1",
        "sets": 4,
        "ss": null,
