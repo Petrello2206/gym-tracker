@@ -10,7 +10,7 @@ Stand: 2026-12-08 (Schulter aktualisiert). Diese Datei ist die verbindliche Quel
 ## Knie
 - Zweiter Kreuzbandriss; erste OP mit Knochentunnel-Auffüllung erfolgt, zweite OP steht bevor.
 - Keine Sprünge mit Wucht (leichtes Hüpfen ist laut Nutzer seit 12.12.2026 ok), nicht auf dem operierten Knie knien, keine Drehung im Knie.
-- Beinblock seit 01.12.2026 (2×/Woche an Brust&Rücken-Tagen): Abduktoren/Adduktoren im Supersatz, Beinpresse bis ca. 90° Kniebeugung + Wadenheben im Supersatz, je 2 Sätze, immer mit Reserve. Mit Physio abzustimmen.
+- Beinblock (2×/Woche an Brust&Rücken- bzw. Pull-Tagen): Abduktoren/Adduktoren im Supersatz (2 Sätze), Beinpresse + Wadenheben im Supersatz (je 3 Sätze), Beinbeuger sitzend (3 Sätze, seit 15.12.2026). Laut Nutzer seit 15.12.2026 uneingeschränkt möglich: Beinpresse, Wadenheben, Beinbeuger, Abduktoren/Adduktoren – volle Bewegung, normale RIR, keine 90°-Grenze mehr.
 - Velo/Ergometer ~3×/Woche zur Reha nach der ersten OP und zum Muskelaufbau vor der zweiten. Die App passt Dauer und Watt nach jeder Einheit an: Puls-Ziel 60–70 % HFmax; Dauer +5 min nach 2 guten Einheiten (Knie ≤ 3/10, am Morgen danach nicht geschwollen), Rücknahme bei Schmerz > 3/10 oder Schwellung.
 
 ## Schulter rechts

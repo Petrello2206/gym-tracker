@@ -1,5 +1,5 @@
 {
- "version": 12,
+ "version": 13,
  "updated": "2026-12-15",
  "note": "Trainingspläne und Technik-Hinweise. Bei jeder Änderung version um 1 erhöhen – die App übernimmt die neue Version beim nächsten Start.",
  "plans": {
@@ -195,7 +195,7 @@
       {
        "label": "8a",
        "name": "Abduktoren Maschine",
-       "note": "Beinblock · Supersatz mit den Adduktoren · leicht beginnen, wärmt Hüfte und Beine auf. Polster aussen am Oberschenkel, oberhalb vom Knie; Füsse auf den Rasten, langsam öffnen und schliessen",
+       "note": "Beinblock · Supersatz mit den Adduktoren · wärmt Hüfte und Beine auf. Polster aussen am Oberschenkel, Füsse auf den Rasten, volle Bewegung, langsam öffnen und schliessen",
        "repMin": 12,
        "repMax": 20,
        "reps": "12–20",
@@ -216,7 +216,7 @@
       {
        "label": "8b",
        "name": "Adduktoren Maschine",
-       "note": "Beinblock · Supersatz mit den Abduktoren · Polster innen am Oberschenkel, oberhalb vom Knie (nicht direkt am Knie); Öffnung nur so weit wie angenehm, langsam zurück",
+       "note": "Beinblock · Supersatz mit den Abduktoren · Polster innen am Oberschenkel, volle Öffnung in die Dehnung, langsam zurück",
        "repMin": 12,
        "repMax": 20,
        "reps": "12–20",
@@ -237,13 +237,13 @@
       {
        "label": "9a",
        "name": "Beinpresse",
-       "note": "Beinblock · Supersatz mit dem Wadenheben · Knie nur bis ca. 90° beugen (oder so weit beschwerdefrei); Füsse schulterbreit mittig-hoch auf der Platte, Knie zeigen Richtung Zehen, nicht nach innen fallen lassen, oben nicht durchdrücken; keine Drehung im Knie. Mit Reserve trainieren – Schmerz über der Schmerzgrenze: abbrechen",
+       "note": "Beinblock · Supersatz mit dem Wadenheben · volle Bewegung: so tief, wie das Gesäss auf dem Polster bleibt; Füsse schulterbreit, Knie zeigen Richtung Zehen, oben nicht durchdrücken",
        "repMin": 10,
        "repMax": 15,
        "reps": "10–15",
        "rest": 120,
-       "rir": "2–3",
-       "sets": 2,
+       "rir": "1–2",
+       "sets": 3,
        "ss": "9",
        "home": {
         "name": "Box-Squat Kurzhantel (Goblet)",
@@ -263,7 +263,7 @@
        "reps": "10–15",
        "rest": 60,
        "rir": "0–1",
-       "sets": 2,
+       "sets": 3,
        "ss": "9",
        "home": {
         "name": "Wadenheben einbeinig auf Stufe",
@@ -278,6 +278,27 @@
       },
       {
        "label": "10",
+       "name": "Beinbeuger sitzend",
+       "note": "Beinblock · sitzend statt liegend: mehr Muskelwachstum durch die gedehnte Position. Oberkörper leicht nach vorne, volle Bewegung, 2 s zurück in die Dehnung. Liegt besetzt: Beinbeuger liegend",
+       "sets": 3,
+       "reps": "10–15",
+       "repMin": 10,
+       "repMax": 15,
+       "rir": "1–2",
+       "rest": 90,
+       "ss": null,
+       "home": {
+        "name": "Beinbeuger mit Band",
+        "reps": "15–25",
+        "repMin": 15,
+        "repMax": 25,
+        "rir": "0–2",
+        "unit": "band",
+        "note": "Band tief verankert, bäuchlings liegen oder stehend einbeinig; Ferse zum Gesäss"
+       }
+      },
+      {
+       "label": "11",
        "name": "Serratus Punch Kabel einarmig",
        "note": "Ziel: rechter Serratus auf das Niveau von links. Immer rechts beginnen, links nur so viele Wdh. wie rechts geschafft hat; rechts zusätzlich 1 Satz. Kabel auf Brusthöhe hinter dir, Arm gestreckt leicht über Schulterhöhe nach vorne-oben, am Ende das Schulterblatt aktiv nach vorne schieben, 1 s halten, Schultern nicht hochziehen",
        "sets": 3,
@@ -459,7 +480,7 @@
       {
        "label": "8a",
        "name": "Abduktoren Maschine",
-       "note": "Beinblock · Supersatz mit den Adduktoren · leicht beginnen, wärmt Hüfte und Beine auf. Polster aussen am Oberschenkel, oberhalb vom Knie; Füsse auf den Rasten, langsam öffnen und schliessen",
+       "note": "Beinblock · Supersatz mit den Adduktoren · wärmt Hüfte und Beine auf. Polster aussen am Oberschenkel, Füsse auf den Rasten, volle Bewegung, langsam öffnen und schliessen",
        "repMin": 12,
        "repMax": 20,
        "reps": "12–20",
@@ -480,7 +501,7 @@
       {
        "label": "8b",
        "name": "Adduktoren Maschine",
-       "note": "Beinblock · Supersatz mit den Abduktoren · Polster innen am Oberschenkel, oberhalb vom Knie (nicht direkt am Knie); Öffnung nur so weit wie angenehm, langsam zurück",
+       "note": "Beinblock · Supersatz mit den Abduktoren · Polster innen am Oberschenkel, volle Öffnung in die Dehnung, langsam zurück",
        "repMin": 12,
        "repMax": 20,
        "reps": "12–20",
@@ -501,13 +522,13 @@
       {
        "label": "9a",
        "name": "Beinpresse",
-       "note": "Beinblock · Supersatz mit dem Wadenheben · Knie nur bis ca. 90° beugen (oder so weit beschwerdefrei); Füsse schulterbreit mittig-hoch auf der Platte, Knie zeigen Richtung Zehen, nicht nach innen fallen lassen, oben nicht durchdrücken; keine Drehung im Knie. Mit Reserve trainieren – Schmerz über der Schmerzgrenze: abbrechen",
+       "note": "Beinblock · Supersatz mit dem Wadenheben · volle Bewegung: so tief, wie das Gesäss auf dem Polster bleibt; Füsse schulterbreit, Knie zeigen Richtung Zehen, oben nicht durchdrücken",
        "repMin": 10,
        "repMax": 15,
        "reps": "10–15",
        "rest": 120,
-       "rir": "2–3",
-       "sets": 2,
+       "rir": "1–2",
+       "sets": 3,
        "ss": "9",
        "home": {
         "name": "Box-Squat Kurzhantel (Goblet)",
@@ -527,7 +548,7 @@
        "reps": "10–15",
        "rest": 60,
        "rir": "0–1",
-       "sets": 2,
+       "sets": 3,
        "ss": "9",
        "home": {
         "name": "Wadenheben einbeinig auf Stufe",
@@ -539,6 +560,27 @@
         "note": "Beinblock · Supersatz · Fussballen auf einer Stufe, mit einer Hand an der Wand halten, freie Hand Kurzhantel; unten tief dehnen, Knie gestreckt aber nicht durchgedrückt"
        },
        "label": "9b"
+      },
+      {
+       "label": "10",
+       "name": "Beinbeuger sitzend",
+       "note": "Beinblock · sitzend statt liegend: mehr Muskelwachstum durch die gedehnte Position. Oberkörper leicht nach vorne, volle Bewegung, 2 s zurück in die Dehnung. Liegt besetzt: Beinbeuger liegend",
+       "sets": 3,
+       "reps": "10–15",
+       "repMin": 10,
+       "repMax": 15,
+       "rir": "1–2",
+       "rest": 90,
+       "ss": null,
+       "home": {
+        "name": "Beinbeuger mit Band",
+        "reps": "15–25",
+        "repMin": 15,
+        "repMax": 25,
+        "rir": "0–2",
+        "unit": "band",
+        "note": "Band tief verankert, bäuchlings liegen oder stehend einbeinig; Ferse zum Gesäss"
+       }
       }
      ]
     }
@@ -700,7 +742,7 @@
       {
        "label": "7a",
        "name": "Abduktoren Maschine",
-       "note": "Beinblock · Supersatz mit den Adduktoren · leicht beginnen, wärmt Hüfte und Beine auf. Polster aussen am Oberschenkel, oberhalb vom Knie; Füsse auf den Rasten, langsam öffnen und schliessen",
+       "note": "Beinblock · Supersatz mit den Adduktoren · wärmt Hüfte und Beine auf. Polster aussen am Oberschenkel, Füsse auf den Rasten, volle Bewegung, langsam öffnen und schliessen",
        "repMin": 12,
        "repMax": 20,
        "reps": "12–20",
@@ -721,7 +763,7 @@
       {
        "label": "7b",
        "name": "Adduktoren Maschine",
-       "note": "Beinblock · Supersatz mit den Abduktoren · Polster innen am Oberschenkel, oberhalb vom Knie (nicht direkt am Knie); Öffnung nur so weit wie angenehm, langsam zurück",
+       "note": "Beinblock · Supersatz mit den Abduktoren · Polster innen am Oberschenkel, volle Öffnung in die Dehnung, langsam zurück",
        "repMin": 12,
        "repMax": 20,
        "reps": "12–20",
@@ -742,13 +784,13 @@
       {
        "label": "8a",
        "name": "Beinpresse",
-       "note": "Beinblock · Supersatz mit dem Wadenheben · Knie nur bis ca. 90° beugen (oder so weit beschwerdefrei); Füsse schulterbreit mittig-hoch auf der Platte, Knie zeigen Richtung Zehen, nicht nach innen fallen lassen, oben nicht durchdrücken; keine Drehung im Knie. Mit Reserve trainieren – Schmerz über der Schmerzgrenze: abbrechen",
+       "note": "Beinblock · Supersatz mit dem Wadenheben · volle Bewegung: so tief, wie das Gesäss auf dem Polster bleibt; Füsse schulterbreit, Knie zeigen Richtung Zehen, oben nicht durchdrücken",
        "repMin": 10,
        "repMax": 15,
        "reps": "10–15",
        "rest": 120,
-       "rir": "2–3",
-       "sets": 2,
+       "rir": "1–2",
+       "sets": 3,
        "ss": "8",
        "home": {
         "name": "Box-Squat Kurzhantel (Goblet)",
@@ -768,7 +810,7 @@
        "reps": "10–15",
        "rest": 60,
        "rir": "0–1",
-       "sets": 2,
+       "sets": 3,
        "ss": "8",
        "home": {
         "name": "Wadenheben einbeinig auf Stufe",
@@ -780,6 +822,27 @@
         "note": "Beinblock · Supersatz · Fussballen auf einer Stufe, mit einer Hand an der Wand halten, freie Hand Kurzhantel; unten tief dehnen, Knie gestreckt aber nicht durchgedrückt"
        },
        "label": "8b"
+      },
+      {
+       "label": "9",
+       "name": "Beinbeuger sitzend",
+       "note": "Beinblock · sitzend statt liegend: mehr Muskelwachstum durch die gedehnte Position. Oberkörper leicht nach vorne, volle Bewegung, 2 s zurück in die Dehnung. Liegt besetzt: Beinbeuger liegend",
+       "sets": 3,
+       "reps": "10–15",
+       "repMin": 10,
+       "repMax": 15,
+       "rir": "1–2",
+       "rest": 90,
+       "ss": null,
+       "home": {
+        "name": "Beinbeuger mit Band",
+        "reps": "15–25",
+        "repMin": 15,
+        "repMax": 25,
+        "rir": "0–2",
+        "unit": "band",
+        "note": "Band tief verankert, bäuchlings liegen oder stehend einbeinig; Ferse zum Gesäss"
+       }
       }
      ],
      "id": "br-a",
@@ -1092,7 +1155,7 @@
       {
        "label": "7a",
        "name": "Abduktoren Maschine",
-       "note": "Beinblock · Supersatz mit den Adduktoren · leicht beginnen, wärmt Hüfte und Beine auf. Polster aussen am Oberschenkel, oberhalb vom Knie; Füsse auf den Rasten, langsam öffnen und schliessen",
+       "note": "Beinblock · Supersatz mit den Adduktoren · wärmt Hüfte und Beine auf. Polster aussen am Oberschenkel, Füsse auf den Rasten, volle Bewegung, langsam öffnen und schliessen",
        "repMin": 12,
        "repMax": 20,
        "reps": "12–20",
@@ -1113,7 +1176,7 @@
       {
        "label": "7b",
        "name": "Adduktoren Maschine",
-       "note": "Beinblock · Supersatz mit den Abduktoren · Polster innen am Oberschenkel, oberhalb vom Knie (nicht direkt am Knie); Öffnung nur so weit wie angenehm, langsam zurück",
+       "note": "Beinblock · Supersatz mit den Abduktoren · Polster innen am Oberschenkel, volle Öffnung in die Dehnung, langsam zurück",
        "repMin": 12,
        "repMax": 20,
        "reps": "12–20",
@@ -1134,13 +1197,13 @@
       {
        "label": "8a",
        "name": "Beinpresse",
-       "note": "Beinblock · Supersatz mit dem Wadenheben · Knie nur bis ca. 90° beugen (oder so weit beschwerdefrei); Füsse schulterbreit mittig-hoch auf der Platte, Knie zeigen Richtung Zehen, nicht nach innen fallen lassen, oben nicht durchdrücken; keine Drehung im Knie. Mit Reserve trainieren – Schmerz über der Schmerzgrenze: abbrechen",
+       "note": "Beinblock · Supersatz mit dem Wadenheben · volle Bewegung: so tief, wie das Gesäss auf dem Polster bleibt; Füsse schulterbreit, Knie zeigen Richtung Zehen, oben nicht durchdrücken",
        "repMin": 10,
        "repMax": 15,
        "reps": "10–15",
        "rest": 120,
-       "rir": "2–3",
-       "sets": 2,
+       "rir": "1–2",
+       "sets": 3,
        "ss": "8",
        "home": {
         "name": "Box-Squat Kurzhantel (Goblet)",
@@ -1160,7 +1223,7 @@
        "reps": "10–15",
        "rest": 60,
        "rir": "0–1",
-       "sets": 2,
+       "sets": 3,
        "ss": "8",
        "home": {
         "name": "Wadenheben einbeinig auf Stufe",
@@ -1172,6 +1235,27 @@
         "note": "Beinblock · Supersatz · Fussballen auf einer Stufe, mit einer Hand an der Wand halten, freie Hand Kurzhantel; unten tief dehnen, Knie gestreckt aber nicht durchgedrückt"
        },
        "label": "8b"
+      },
+      {
+       "label": "9",
+       "name": "Beinbeuger sitzend",
+       "note": "Beinblock · sitzend statt liegend: mehr Muskelwachstum durch die gedehnte Position. Oberkörper leicht nach vorne, volle Bewegung, 2 s zurück in die Dehnung. Liegt besetzt: Beinbeuger liegend",
+       "sets": 3,
+       "reps": "10–15",
+       "repMin": 10,
+       "repMax": 15,
+       "rir": "1–2",
+       "rest": 90,
+       "ss": null,
+       "home": {
+        "name": "Beinbeuger mit Band",
+        "reps": "15–25",
+        "repMin": 15,
+        "repMax": 25,
+        "rir": "0–2",
+        "unit": "band",
+        "note": "Band tief verankert, bäuchlings liegen oder stehend einbeinig; Ferse zum Gesäss"
+       }
       }
      ],
      "id": "br-b",
@@ -2914,6 +2998,32 @@
    ],
    "q": "band AMRAP workout",
    "img": "Pushups"
+  },
+  "Beinbeuger sitzend": {
+   "f": [
+    "Knieachse auf Höhe der Maschinenachse, Polster knapp über der Ferse",
+    "Oberschenkelpolster fest, Oberkörper leicht nach vorne",
+    "Ferse kraftvoll unter den Sitz ziehen, 2 s zurück in die volle Dehnung"
+   ],
+   "x": [
+    "Gesäss hebt ab",
+    "Halbe Wiederholungen",
+    "Schwung"
+   ],
+   "q": "seated leg curl richtige Ausführung",
+   "img": "Seated_Leg_Curl"
+  },
+  "Beinbeuger mit Band": {
+   "f": [
+    "Band tief verankert",
+    "Ferse zum Gesäss ziehen",
+    "Langsam zurück"
+   ],
+   "x": [
+    "Hüfte hebt ab"
+   ],
+   "q": "resistance band hamstring curl",
+   "img": "Seated_Band_Hamstring_Curl"
   }
  }
 }
