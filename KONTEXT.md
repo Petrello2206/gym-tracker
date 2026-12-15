@@ -10,7 +10,7 @@ Stand: 2026-12-08 (Schulter aktualisiert). Diese Datei ist die verbindliche Quel
 ## Knie
 - Zweiter Kreuzbandriss; erste OP mit Knochentunnel-Auffüllung erfolgt, zweite OP steht bevor.
 - Keine Sprünge mit Wucht (leichtes Hüpfen ist laut Nutzer seit 12.12.2026 ok), nicht auf dem operierten Knie knien, keine Drehung im Knie.
-- Beinblock (2×/Woche an Brust&Rücken- bzw. Pull-Tagen): Abduktoren/Adduktoren im Supersatz (2 Sätze), Beinpresse + Wadenheben im Supersatz (je 3 Sätze), Beinbeuger sitzend (3 Sätze, seit 15.12.2026). Laut Nutzer seit 15.12.2026 uneingeschränkt möglich: Beinpresse, Wadenheben, Beinbeuger, Abduktoren/Adduktoren – volle Bewegung, normale RIR, keine 90°-Grenze mehr.
+- Beinblock (seit 15.12.2026 an den Arme-&-Schulter-Tagen as-a/as-b; im Push/Pull-Plan weiter an den Pull-Tagen): Abduktoren/Adduktoren im Supersatz (2 Sätze), Beinpresse + Wadenheben im Supersatz (je 3 Sätze), Beinbeuger sitzend (3 Sätze, seit 15.12.2026). Laut Nutzer seit 15.12.2026 uneingeschränkt möglich: Beinpresse, Wadenheben, Beinbeuger, Abduktoren/Adduktoren – volle Bewegung, normale RIR, keine 90°-Grenze mehr.
 - Velo/Ergometer ~3×/Woche zur Reha nach der ersten OP und zum Muskelaufbau vor der zweiten. Die App passt Dauer und Watt nach jeder Einheit an: Puls-Ziel 60–70 % HFmax; Dauer +5 min nach 2 guten Einheiten (Knie ≤ 3/10, am Morgen danach nicht geschwollen), Rücknahme bei Schmerz > 3/10 oder Schwellung.
 
 ## Schulter rechts
@@ -27,3 +27,5 @@ Stand: 2026-12-08 (Schulter aktualisiert). Diese Datei ist die verbindliche Quel
 
 ## Urlaub 1.–18.1.2027
 - Nur Loop-Bänder mit Türanker und Minibands. Plan «urlaub» in plans.json (period 2027-01-01 bis 2027-01-18, automatisch aktiv, kein Velo in dieser Zeit): Band A (Brust & Rücken + Serratus Punch Band), Band B (Schultern, Arme, Beine), AMRAP 20 (Zirkel, Runden zählen), Band C (Oberkörper & Beine + Serratus Punch Band). Sätze 12–25/15–30 Wdh. bei RIR 0–2, Bänder 1 (leicht) bis 5 (schwer). Bandübungen zählen nicht in den kg-Fortschritt.
+
+- Wochenstruktur seit 15.12.2026: 4× Kraft (Brust&Rücken A/B ohne Beine, Arme&Schulter A/B mit Beinblock), 3× Velo, Sonntag fester Ruhetag (App plant dort weder Kraft noch Velo; ein Velo-Tag fällt dafür auf einen Krafttag, dann nach dem Krafttraining oder ≥6 h Abstand).

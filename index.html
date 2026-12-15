@@ -346,7 +346,7 @@ async function init(){
 }
 
 /* Neue App-Version erkennen: beim Zurückkehren in die App prüfen und neu laden, wenn gerade nichts eingegeben wird */
-const APP_VERSION='58';
+const APP_VERSION='59';
 async function checkUpdate(){
   try{ const r=await fetch('version.json?'+Date.now(),{cache:'no-store'}); if(!r.ok) return; const v=(await r.json()).version;
     if(v && v!==APP_VERSION && !S.dirty && !S.saving && !$('#timer').classList.contains('show') && !S.nutAdd && !(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))) location.reload(); }catch(e){}
@@ -492,11 +492,13 @@ function shortDay(d){ return d.name.replace('Brust & Rücken','B&R').replace('Ar
    damit die Reaktion am Morgen danach beurteilt werden kann.
    Reihenfolge der Ziele: 1) Tage ohne Krafttraining, 2) keine zwei Velo-Tage hintereinander, 3) gleichmässig verteilt. */
 const veloOn=iso=>(S.cardio||[]).some(c=>c.date===iso&&isBike(c));
+/* Sonntag = fester Ruhetag (Einstellung restSunday, Standard an) */
+const restSunday=()=>S.settings.restSunday!==false;
 function planVelo(days){
   const P=cardioPlan();
   days.forEach(c=>{ if(veloOn(c.iso)) c.velo='done'; });
   const need=Math.max(0, P.sessions-days.filter(c=>c.velo==='done').length);
-  const cand=days.map((c,i)=>({c,i})).filter(x=>!x.c.past && x.c.velo!=='done' && !noVeloOn(x.c.iso));
+  const cand=days.map((c,i)=>({c,i})).filter(x=>!x.c.past && x.c.velo!=='done' && !noVeloOn(x.c.iso) && !(x.i===6&&restSunday()));
   const k=Math.min(need, cand.length); if(!k){ planVelo._last=days[6].velo?days[6].iso:null; return; }
   const doneIdx=days.map((c,i)=>c.velo==='done'?i:-1).filter(i=>i>=0);
   const prevVelo=veloOn(addDays(days[0].iso,-1))||planVelo._last===addDays(days[0].iso,-1);
@@ -545,7 +547,7 @@ function planWeek(pid, offset){
   function buildWeek(mon){
     const doneIds=doneIn(mon);
     const remaining=order(plan.days.filter(d=>!doneIds.has(d.id)));
-    const fut=[]; for(let i=0;i<7;i++){ const iso=addDays(mon,i); if(iso>=t && !(byDate[iso]&&byDate[iso].length)) fut.push(iso); }
+    const fut=[]; for(let i=0;i<7;i++){ const iso=addDays(mon,i); if(i===6&&restSunday()) continue; if(iso>=t && !(byDate[iso]&&byDate[iso].length)) fut.push(iso); }
     let best=null; const pick=[];
     (function rec(j, rem, triples, pen, sumIdx){
       if(j===fut.length || !rem.length){
@@ -582,7 +584,8 @@ function planWeek(pid, offset){
         left--;
       } else {
         cell.status='rest'; cell.label='Ruhe';
-        if(!remaining.length) cell.reason='Alle Trainings dieser Woche sind erledigt.';
+        if(i===6&&restSunday()) cell.reason='Fester Ruhetag – kein Krafttraining und kein Velo.';
+        else if(!remaining.length) cell.reason='Alle Trainings dieser Woche sind erledigt.';
         else if(!left) cell.reason='Die übrigen Trainings dieser Woche sind schon eingeplant.';
         else if(st>=3) cell.reason='Schon 3 Tage am Stück trainiert – heute Pause, ein 4. Tag bringt mehr Ermüdung als Nutzen.';
         else if(st===2) cell.reason='2 Tage am Stück trainiert – heute Pause, die restlichen Trainings passen trotzdem in die Woche.';

@@ -1,5 +1,5 @@
 {
- "version": 13,
+ "version": 14,
  "updated": "2026-12-15",
  "note": "Trainingspläne und Technik-Hinweise. Bei jeder Änderung version um 1 erhöhen – die App übernimmt die neue Version beim nächsten Start.",
  "plans": {
@@ -597,7 +597,8 @@
     "RIR = Wiederholungen in Reserve (2 = du hättest noch 2 geschafft).",
     "Knie: Beine dürfen abstützen; nicht springen, nicht knien, keine Drehung im Knie.",
     "Supersätze (a/b) an derselben Einzelrolle: gleiche Höhe, gleicher Griff, im Wechsel.",
-    "16-Wochen-Zyklus: Woche 7 und 14 sind Deload-Wochen (halbe Sätze, die App passt das automatisch an). Ab Woche 8 sind 5 Isolationsübungen getauscht, die Hauptübungen bleiben."
+    "16-Wochen-Zyklus: Woche 7 und 14 sind Deload-Wochen (halbe Sätze, die App passt das automatisch an). Ab Woche 8 sind 5 Isolationsübungen getauscht, die Hauptübungen bleiben.",
+    "Beinblock an den Arme-&-Schulter-Tagen; Sonntag ist fester Ruhetag (kein Kraft, kein Velo)."
    ],
    "days": [
     {
@@ -737,111 +738,6 @@
         "note": "Hand auf der Bank, beide Füsse am Boden (nicht auf der Bank knien); Ellbogen Richtung Hüfte",
         "maxKg": 22.5,
         "rest": 90
-       }
-      },
-      {
-       "label": "7a",
-       "name": "Abduktoren Maschine",
-       "note": "Beinblock · Supersatz mit den Adduktoren · wärmt Hüfte und Beine auf. Polster aussen am Oberschenkel, Füsse auf den Rasten, volle Bewegung, langsam öffnen und schliessen",
-       "repMin": 12,
-       "repMax": 20,
-       "reps": "12–20",
-       "rest": 60,
-       "rir": "1–2",
-       "sets": 2,
-       "ss": "7",
-       "home": {
-        "name": "Seitliches Beinheben liegend",
-        "reps": "15–25",
-        "repMin": 15,
-        "repMax": 25,
-        "rir": "1–2",
-        "note": "Beinblock · Supersatz · seitlich liegen, oberes Bein gestreckt leicht nach hinten anheben, Fuss nicht nach oben drehen",
-        "unit": "bw"
-       }
-      },
-      {
-       "label": "7b",
-       "name": "Adduktoren Maschine",
-       "note": "Beinblock · Supersatz mit den Abduktoren · Polster innen am Oberschenkel, volle Öffnung in die Dehnung, langsam zurück",
-       "repMin": 12,
-       "repMax": 20,
-       "reps": "12–20",
-       "rest": 60,
-       "rir": "1–2",
-       "sets": 2,
-       "ss": "7",
-       "home": {
-        "name": "Adduktion seitlich liegend",
-        "reps": "15–25",
-        "repMin": 15,
-        "repMax": 25,
-        "rir": "1–2",
-        "note": "Beinblock · Supersatz · seitlich liegen, oberes Bein vorne abstellen, unteres gestrecktes Bein anheben",
-        "unit": "bw"
-       }
-      },
-      {
-       "label": "8a",
-       "name": "Beinpresse",
-       "note": "Beinblock · Supersatz mit dem Wadenheben · volle Bewegung: so tief, wie das Gesäss auf dem Polster bleibt; Füsse schulterbreit, Knie zeigen Richtung Zehen, oben nicht durchdrücken",
-       "repMin": 10,
-       "repMax": 15,
-       "reps": "10–15",
-       "rest": 120,
-       "rir": "1–2",
-       "sets": 3,
-       "ss": "8",
-       "home": {
-        "name": "Box-Squat Kurzhantel (Goblet)",
-        "reps": "10–15",
-        "repMin": 10,
-        "repMax": 15,
-        "rir": "2–3",
-        "note": "Beinblock · Supersatz · auf die Bank absitzen (Knie ca. 90°), Kurzhantel vor der Brust, Knie über den Zehen, keine Drehung. Nur wenn das Knie stabil ist – sonst weglassen",
-        "maxKg": 22.5
-       }
-      },
-      {
-       "name": "Wadenheben Beinpresse",
-       "note": "Beinblock · Supersatz mit der Beinpresse, gleiche Maschine: Fussballen an den unteren Plattenrand, Knie gestreckt aber nicht durchgedrückt; unten 1–2 s tief dehnen, oben kurz halten. Alternative: Wadenheben stehend an der Multipresse (Fussballen auf einer Stufe)",
-       "repMin": 10,
-       "repMax": 15,
-       "reps": "10–15",
-       "rest": 60,
-       "rir": "0–1",
-       "sets": 3,
-       "ss": "8",
-       "home": {
-        "name": "Wadenheben einbeinig auf Stufe",
-        "reps": "10–20",
-        "repMin": 10,
-        "repMax": 20,
-        "rir": "0–1",
-        "maxKg": 22.5,
-        "note": "Beinblock · Supersatz · Fussballen auf einer Stufe, mit einer Hand an der Wand halten, freie Hand Kurzhantel; unten tief dehnen, Knie gestreckt aber nicht durchgedrückt"
-       },
-       "label": "8b"
-      },
-      {
-       "label": "9",
-       "name": "Beinbeuger sitzend",
-       "note": "Beinblock · sitzend statt liegend: mehr Muskelwachstum durch die gedehnte Position. Oberkörper leicht nach vorne, volle Bewegung, 2 s zurück in die Dehnung. Liegt besetzt: Beinbeuger liegend",
-       "sets": 3,
-       "reps": "10–15",
-       "repMin": 10,
-       "repMax": 15,
-       "rir": "1–2",
-       "rest": 90,
-       "ss": null,
-       "home": {
-        "name": "Beinbeuger mit Band",
-        "reps": "15–25",
-        "repMin": 15,
-        "repMax": 25,
-        "rir": "0–2",
-        "unit": "band",
-        "note": "Band tief verankert, bäuchlings liegen oder stehend einbeinig; Ferse zum Gesäss"
        }
       }
      ],
@@ -1019,6 +915,111 @@
         "maxKg": 47.5,
         "rest": 120
        }
+      },
+      {
+       "label": "7a",
+       "name": "Abduktoren Maschine",
+       "note": "Beinblock · Supersatz mit den Adduktoren · wärmt Hüfte und Beine auf. Polster aussen am Oberschenkel, Füsse auf den Rasten, volle Bewegung, langsam öffnen und schliessen",
+       "repMin": 12,
+       "repMax": 20,
+       "reps": "12–20",
+       "rest": 60,
+       "rir": "1–2",
+       "sets": 2,
+       "ss": "7",
+       "home": {
+        "name": "Seitliches Beinheben liegend",
+        "reps": "15–25",
+        "repMin": 15,
+        "repMax": 25,
+        "rir": "1–2",
+        "note": "Beinblock · Supersatz · seitlich liegen, oberes Bein gestreckt leicht nach hinten anheben, Fuss nicht nach oben drehen",
+        "unit": "bw"
+       }
+      },
+      {
+       "label": "7b",
+       "name": "Adduktoren Maschine",
+       "note": "Beinblock · Supersatz mit den Abduktoren · Polster innen am Oberschenkel, volle Öffnung in die Dehnung, langsam zurück",
+       "repMin": 12,
+       "repMax": 20,
+       "reps": "12–20",
+       "rest": 60,
+       "rir": "1–2",
+       "sets": 2,
+       "ss": "7",
+       "home": {
+        "name": "Adduktion seitlich liegend",
+        "reps": "15–25",
+        "repMin": 15,
+        "repMax": 25,
+        "rir": "1–2",
+        "note": "Beinblock · Supersatz · seitlich liegen, oberes Bein vorne abstellen, unteres gestrecktes Bein anheben",
+        "unit": "bw"
+       }
+      },
+      {
+       "label": "8a",
+       "name": "Beinpresse",
+       "note": "Beinblock · Supersatz mit dem Wadenheben · volle Bewegung: so tief, wie das Gesäss auf dem Polster bleibt; Füsse schulterbreit, Knie zeigen Richtung Zehen, oben nicht durchdrücken",
+       "repMin": 10,
+       "repMax": 15,
+       "reps": "10–15",
+       "rest": 120,
+       "rir": "1–2",
+       "sets": 3,
+       "ss": "8",
+       "home": {
+        "name": "Box-Squat Kurzhantel (Goblet)",
+        "reps": "10–15",
+        "repMin": 10,
+        "repMax": 15,
+        "rir": "2–3",
+        "note": "Beinblock · Supersatz · auf die Bank absitzen (Knie ca. 90°), Kurzhantel vor der Brust, Knie über den Zehen, keine Drehung. Nur wenn das Knie stabil ist – sonst weglassen",
+        "maxKg": 22.5
+       }
+      },
+      {
+       "name": "Wadenheben Beinpresse",
+       "note": "Beinblock · Supersatz mit der Beinpresse, gleiche Maschine: Fussballen an den unteren Plattenrand, Knie gestreckt aber nicht durchgedrückt; unten 1–2 s tief dehnen, oben kurz halten. Alternative: Wadenheben stehend an der Multipresse (Fussballen auf einer Stufe)",
+       "repMin": 10,
+       "repMax": 15,
+       "reps": "10–15",
+       "rest": 60,
+       "rir": "0–1",
+       "sets": 3,
+       "ss": "8",
+       "home": {
+        "name": "Wadenheben einbeinig auf Stufe",
+        "reps": "10–20",
+        "repMin": 10,
+        "repMax": 20,
+        "rir": "0–1",
+        "maxKg": 22.5,
+        "note": "Beinblock · Supersatz · Fussballen auf einer Stufe, mit einer Hand an der Wand halten, freie Hand Kurzhantel; unten tief dehnen, Knie gestreckt aber nicht durchgedrückt"
+       },
+       "label": "8b"
+      },
+      {
+       "label": "9",
+       "name": "Beinbeuger sitzend",
+       "note": "Beinblock · sitzend statt liegend: mehr Muskelwachstum durch die gedehnte Position. Oberkörper leicht nach vorne, volle Bewegung, 2 s zurück in die Dehnung. Liegt besetzt: Beinbeuger liegend",
+       "sets": 3,
+       "reps": "10–15",
+       "repMin": 10,
+       "repMax": 15,
+       "rir": "1–2",
+       "rest": 90,
+       "ss": null,
+       "home": {
+        "name": "Beinbeuger mit Band",
+        "reps": "15–25",
+        "repMin": 15,
+        "repMax": 25,
+        "rir": "0–2",
+        "unit": "band",
+        "note": "Band tief verankert, bäuchlings liegen oder stehend einbeinig; Ferse zum Gesäss"
+       }
       }
      ],
      "id": "as-a",
@@ -1151,111 +1152,6 @@
        },
        "label": "6",
        "ss": null
-      },
-      {
-       "label": "7a",
-       "name": "Abduktoren Maschine",
-       "note": "Beinblock · Supersatz mit den Adduktoren · wärmt Hüfte und Beine auf. Polster aussen am Oberschenkel, Füsse auf den Rasten, volle Bewegung, langsam öffnen und schliessen",
-       "repMin": 12,
-       "repMax": 20,
-       "reps": "12–20",
-       "rest": 60,
-       "rir": "1–2",
-       "sets": 2,
-       "ss": "7",
-       "home": {
-        "name": "Seitliches Beinheben liegend",
-        "reps": "15–25",
-        "repMin": 15,
-        "repMax": 25,
-        "rir": "1–2",
-        "note": "Beinblock · Supersatz · seitlich liegen, oberes Bein gestreckt leicht nach hinten anheben, Fuss nicht nach oben drehen",
-        "unit": "bw"
-       }
-      },
-      {
-       "label": "7b",
-       "name": "Adduktoren Maschine",
-       "note": "Beinblock · Supersatz mit den Abduktoren · Polster innen am Oberschenkel, volle Öffnung in die Dehnung, langsam zurück",
-       "repMin": 12,
-       "repMax": 20,
-       "reps": "12–20",
-       "rest": 60,
-       "rir": "1–2",
-       "sets": 2,
-       "ss": "7",
-       "home": {
-        "name": "Adduktion seitlich liegend",
-        "reps": "15–25",
-        "repMin": 15,
-        "repMax": 25,
-        "rir": "1–2",
-        "note": "Beinblock · Supersatz · seitlich liegen, oberes Bein vorne abstellen, unteres gestrecktes Bein anheben",
-        "unit": "bw"
-       }
-      },
-      {
-       "label": "8a",
-       "name": "Beinpresse",
-       "note": "Beinblock · Supersatz mit dem Wadenheben · volle Bewegung: so tief, wie das Gesäss auf dem Polster bleibt; Füsse schulterbreit, Knie zeigen Richtung Zehen, oben nicht durchdrücken",
-       "repMin": 10,
-       "repMax": 15,
-       "reps": "10–15",
-       "rest": 120,
-       "rir": "1–2",
-       "sets": 3,
-       "ss": "8",
-       "home": {
-        "name": "Box-Squat Kurzhantel (Goblet)",
-        "reps": "10–15",
-        "repMin": 10,
-        "repMax": 15,
-        "rir": "2–3",
-        "note": "Beinblock · Supersatz · auf die Bank absitzen (Knie ca. 90°), Kurzhantel vor der Brust, Knie über den Zehen, keine Drehung. Nur wenn das Knie stabil ist – sonst weglassen",
-        "maxKg": 22.5
-       }
-      },
-      {
-       "name": "Wadenheben Beinpresse",
-       "note": "Beinblock · Supersatz mit der Beinpresse, gleiche Maschine: Fussballen an den unteren Plattenrand, Knie gestreckt aber nicht durchgedrückt; unten 1–2 s tief dehnen, oben kurz halten. Alternative: Wadenheben stehend an der Multipresse (Fussballen auf einer Stufe)",
-       "repMin": 10,
-       "repMax": 15,
-       "reps": "10–15",
-       "rest": 60,
-       "rir": "0–1",
-       "sets": 3,
-       "ss": "8",
-       "home": {
-        "name": "Wadenheben einbeinig auf Stufe",
-        "reps": "10–20",
-        "repMin": 10,
-        "repMax": 20,
-        "rir": "0–1",
-        "maxKg": 22.5,
-        "note": "Beinblock · Supersatz · Fussballen auf einer Stufe, mit einer Hand an der Wand halten, freie Hand Kurzhantel; unten tief dehnen, Knie gestreckt aber nicht durchgedrückt"
-       },
-       "label": "8b"
-      },
-      {
-       "label": "9",
-       "name": "Beinbeuger sitzend",
-       "note": "Beinblock · sitzend statt liegend: mehr Muskelwachstum durch die gedehnte Position. Oberkörper leicht nach vorne, volle Bewegung, 2 s zurück in die Dehnung. Liegt besetzt: Beinbeuger liegend",
-       "sets": 3,
-       "reps": "10–15",
-       "repMin": 10,
-       "repMax": 15,
-       "rir": "1–2",
-       "rest": 90,
-       "ss": null,
-       "home": {
-        "name": "Beinbeuger mit Band",
-        "reps": "15–25",
-        "repMin": 15,
-        "repMax": 25,
-        "rir": "0–2",
-        "unit": "band",
-        "note": "Band tief verankert, bäuchlings liegen oder stehend einbeinig; Ferse zum Gesäss"
-       }
       }
      ],
      "id": "br-b",
@@ -1425,6 +1321,111 @@
         "rir": "1–2",
         "unit": "bw",
         "note": "Hände auf der Bank, Füsse am Boden (nicht knien), oben die Schulterblätter zusätzlich auseinanderschieben"
+       }
+      },
+      {
+       "label": "7a",
+       "name": "Abduktoren Maschine",
+       "note": "Beinblock · Supersatz mit den Adduktoren · wärmt Hüfte und Beine auf. Polster aussen am Oberschenkel, Füsse auf den Rasten, volle Bewegung, langsam öffnen und schliessen",
+       "repMin": 12,
+       "repMax": 20,
+       "reps": "12–20",
+       "rest": 60,
+       "rir": "1–2",
+       "sets": 2,
+       "ss": "7",
+       "home": {
+        "name": "Seitliches Beinheben liegend",
+        "reps": "15–25",
+        "repMin": 15,
+        "repMax": 25,
+        "rir": "1–2",
+        "note": "Beinblock · Supersatz · seitlich liegen, oberes Bein gestreckt leicht nach hinten anheben, Fuss nicht nach oben drehen",
+        "unit": "bw"
+       }
+      },
+      {
+       "label": "7b",
+       "name": "Adduktoren Maschine",
+       "note": "Beinblock · Supersatz mit den Abduktoren · Polster innen am Oberschenkel, volle Öffnung in die Dehnung, langsam zurück",
+       "repMin": 12,
+       "repMax": 20,
+       "reps": "12–20",
+       "rest": 60,
+       "rir": "1–2",
+       "sets": 2,
+       "ss": "7",
+       "home": {
+        "name": "Adduktion seitlich liegend",
+        "reps": "15–25",
+        "repMin": 15,
+        "repMax": 25,
+        "rir": "1–2",
+        "note": "Beinblock · Supersatz · seitlich liegen, oberes Bein vorne abstellen, unteres gestrecktes Bein anheben",
+        "unit": "bw"
+       }
+      },
+      {
+       "label": "8a",
+       "name": "Beinpresse",
+       "note": "Beinblock · Supersatz mit dem Wadenheben · volle Bewegung: so tief, wie das Gesäss auf dem Polster bleibt; Füsse schulterbreit, Knie zeigen Richtung Zehen, oben nicht durchdrücken",
+       "repMin": 10,
+       "repMax": 15,
+       "reps": "10–15",
+       "rest": 120,
+       "rir": "1–2",
+       "sets": 3,
+       "ss": "8",
+       "home": {
+        "name": "Box-Squat Kurzhantel (Goblet)",
+        "reps": "10–15",
+        "repMin": 10,
+        "repMax": 15,
+        "rir": "2–3",
+        "note": "Beinblock · Supersatz · auf die Bank absitzen (Knie ca. 90°), Kurzhantel vor der Brust, Knie über den Zehen, keine Drehung. Nur wenn das Knie stabil ist – sonst weglassen",
+        "maxKg": 22.5
+       }
+      },
+      {
+       "name": "Wadenheben Beinpresse",
+       "note": "Beinblock · Supersatz mit der Beinpresse, gleiche Maschine: Fussballen an den unteren Plattenrand, Knie gestreckt aber nicht durchgedrückt; unten 1–2 s tief dehnen, oben kurz halten. Alternative: Wadenheben stehend an der Multipresse (Fussballen auf einer Stufe)",
+       "repMin": 10,
+       "repMax": 15,
+       "reps": "10–15",
+       "rest": 60,
+       "rir": "0–1",
+       "sets": 3,
+       "ss": "8",
+       "home": {
+        "name": "Wadenheben einbeinig auf Stufe",
+        "reps": "10–20",
+        "repMin": 10,
+        "repMax": 20,
+        "rir": "0–1",
+        "maxKg": 22.5,
+        "note": "Beinblock · Supersatz · Fussballen auf einer Stufe, mit einer Hand an der Wand halten, freie Hand Kurzhantel; unten tief dehnen, Knie gestreckt aber nicht durchgedrückt"
+       },
+       "label": "8b"
+      },
+      {
+       "label": "9",
+       "name": "Beinbeuger sitzend",
+       "note": "Beinblock · sitzend statt liegend: mehr Muskelwachstum durch die gedehnte Position. Oberkörper leicht nach vorne, volle Bewegung, 2 s zurück in die Dehnung. Liegt besetzt: Beinbeuger liegend",
+       "sets": 3,
+       "reps": "10–15",
+       "repMin": 10,
+       "repMax": 15,
+       "rir": "1–2",
+       "rest": 90,
+       "ss": null,
+       "home": {
+        "name": "Beinbeuger mit Band",
+        "reps": "15–25",
+        "repMin": 15,
+        "repMax": 25,
+        "rir": "0–2",
+        "unit": "band",
+        "note": "Band tief verankert, bäuchlings liegen oder stehend einbeinig; Ferse zum Gesäss"
        }
       }
      ],
