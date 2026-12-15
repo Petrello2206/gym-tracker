@@ -346,7 +346,7 @@ async function init(){
 }
 
 /* Neue App-Version erkennen: beim Zurückkehren in die App prüfen und neu laden, wenn gerade nichts eingegeben wird */
-const APP_VERSION='61';
+const APP_VERSION='62';
 async function checkUpdate(){
   try{ const r=await fetch('version.json?'+Date.now(),{cache:'no-store'}); if(!r.ok) return; const v=(await r.json()).version;
     if(v && v!==APP_VERSION && !S.dirty && !S.saving && !$('#timer').classList.contains('show') && !S.nutAdd && !(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))) location.reload(); }catch(e){}
@@ -495,10 +495,33 @@ const veloOn=iso=>(S.cardio||[]).some(c=>c.date===iso&&isBike(c));
 /* Sonntag = fester Ruhetag (Einstellung restSunday, Standard an) */
 const restSunday=()=>S.settings.restSunday!==false;
 function planVelo(days){
-  // Velo ist nur ein Zusatz, falls genug Zeit: keine festen Velo-Tage, beeinflusst die Wochenplanung nicht.
+  // Velo = Vorschlag/Zusatz, falls Zeit. Läuft NACH der Kraftplanung und verändert sie nie.
   const P=cardioPlan();
-  days.forEach((c,i)=>{ if(veloOn(c.iso)) c.velo='done';
-    else if(c.status==='rest' && !c.past && !noVeloOn(c.iso) && !(i===6&&restSunday())){ c.veloOpt=true; c.veloMin=P.min; c.veloW=P.watt; } });
+  days.forEach(c=>{ if(veloOn(c.iso)) c.velo='done'; });
+  const need=Math.max(0, P.sessions-days.filter(c=>c.velo==='done').length);
+  const cand=days.map((c,i)=>({c,i})).filter(x=>!x.c.past && x.c.velo!=='done' && !noVeloOn(x.c.iso) && !(x.i===6&&restSunday()));
+  const k=Math.min(need, cand.length); if(!k){ planVelo._last=days[6].velo?days[6].iso:null; return; }
+  const doneIdx=days.map((c,i)=>c.velo==='done'?i:-1).filter(i=>i>=0);
+  const prevVelo=veloOn(addDays(days[0].iso,-1))||planVelo._last===addDays(days[0].iso,-1);
+  let best=null;
+  (function rec(start, pick){
+    if(pick.length===k){
+      const idx=[...doneIdx, ...pick.map(x=>x.i)].sort((a,b)=>a-b);
+      let adj=0, gapPen=0; for(let j=1;j<idx.length;j++){ const g=idx[j]-idx[j-1]; if(g===1) adj++; gapPen+=Math.abs(g-7/Math.max(1,idx.length)); }
+      if(prevVelo && idx[0]===0) adj++;
+      const shared=pick.filter(x=>x.c.status==='train'||x.c.status==='done').length;
+      const sc=shared*10+adj*4+gapPen*0.5+pick.reduce((a,x)=>a+x.i,0)*0.01;
+      if(!best||sc<best.sc) best={sc, pick:pick.slice()};
+      return;
+    }
+    for(let j=start;j<cand.length;j++){ pick.push(cand[j]); rec(j+1,pick); pick.pop(); }
+  })(0, []);
+  planVelo._last=null;
+  best.pick.forEach(({c})=>{
+    c.velo='plan'; c.veloMin=P.min; c.veloW=P.watt; c.veloShared=(c.status==='train'||c.status==='done');
+    if(c.status==='rest' && !c.past) c.label='Velo';
+  });
+  if(days[6].velo) planVelo._last=days[6].iso;
 }
 /* offset: 0 = diese Woche, 1 = nächste Woche, -1 = letzte Woche … */
 function planWeek(pid, offset){
@@ -623,12 +646,11 @@ function viewWeekStrip(pid){
   return h;
 }
 function veloTodayHint(t){
-  if(t&&t.veloOpt) return '<div class="last" style="margin-top:10px;display:flex;gap:8px;align-items:flex-start"><span style="flex:none">'+I('bike')+'</span><span>Optional, falls Zeit: <b>Velo '+t.veloMin+' min'+(t.veloW?' bei ca. '+t.veloW+' W':'')+'</b> locker. <a href="#" data-action="goto-velo">Zum Velo</a></span></div>';
   if(!t||t.velo!=='plan') return '';
   const strength=t.status==='train'||t.status==='done';
   const txt=strength
-    ? 'Dazu heute <b>Velo '+t.veloMin+' min'+(t.veloW?' bei ca. '+t.veloW+' W':'')+'</b> locker – am besten <b>nach</b> dem Krafttraining oder mit mindestens 6 h Abstand (z. B. Kraft am Morgen, Velo am Abend). Diese Woche passt es nicht anders an einen freien Tag.'
-    : '<b>Velo '+t.veloMin+' min'+(t.veloW?' bei ca. '+t.veloW+' W':'')+'</b> locker – ein freier Tag ohne Krafttraining ist dafür ideal.';
+    ? 'Vorschlag, falls Zeit: <b>Velo '+t.veloMin+' min'+(t.veloW?' bei ca. '+t.veloW+' W':'')+'</b> locker – am besten <b>nach</b> dem Krafttraining oder mit mindestens 6 h Abstand.'
+    : 'Vorschlag, falls Zeit: <b>Velo '+t.veloMin+' min'+(t.veloW?' bei ca. '+t.veloW+' W':'')+'</b> locker – ein freier Tag ohne Krafttraining ist dafür ideal.';
   return '<div class="last" style="margin-top:10px;display:flex;gap:8px;align-items:flex-start"><span style="flex:none">'+I('bike')+'</span><span>'+txt+' <a href="#" data-action="goto-velo">Zum Velo</a></span></div>';
 }
 function viewTodayCard(wp, pid){
@@ -1324,7 +1346,7 @@ function viewCardio(){
     '<div class="small" style="margin-top:6px">'+wk.length+' von '+P.sessions+' Einheiten · '+doneMin+' von '+tgtMin+' min</div>'+
     (()=>{ const pid=currentPlanId(), wp=pid&&S.plans&&S.plans[pid]?planWeek(pid):null; if(!wp) return '';
       const pl=wp.days.filter(d=>d.velo==='plan'); if(!pl.length) return '';
-      return '<div class="small" style="margin-top:6px"><b>Eingeplant:</b> '+pl.map(d=>(d.isToday?'heute':d.wd)+(d.veloShared?' (nach Kraft)':'')).join(', ')+' – im Trainingskalender abgestimmt.</div>'; })()+
+      return '<div class="small" style="margin-top:6px"><b>Vorschlag:</b> '+pl.map(d=>(d.isToday?'heute':d.wd)+(d.veloShared?' (nach Kraft)':'')).join(', ')+' – Zusatz, falls Zeit.</div>'; })()+
     (P.flag?'<div class="last" style="margin-top:8px;color:var(--warn)">'+esc(P.flag)+'</div>':'')+
     '<div class="last" style="margin-top:8px">'+(todayDone?I('checkc')+' Heute erledigt.':wk.length>=P.sessions?P.sessions+' Einheiten diese Woche – weitere nur locker und wenn das Knie ruhig ist.':'Heute passt eine Einheit: <b>'+P.min+' min'+(P.watt?' bei ca. '+P.watt+' W':'')+'</b> locker im Sitzen, Trittfrequenz 80–90'+(P.hrLo?', Puls '+P.hrLo+'–'+P.hrHi:'')+'.')+'</div>'+
     (P.why&&P.why.length?'<div class="small muted" style="margin-top:6px">'+P.why.map(esc).join(' · ')+'</div>':'')+
