@@ -23,3 +23,7 @@ Stand: 2026-12-08 (Schulter aktualisiert). Diese Datei ist die verbindliche Quel
 
 ## Pflege dieser Datei
 Ändert sich etwas am Hintergrund (neue Diagnose, Physio-Vorgabe, OP-Termin, Planänderung aus einer Notiz), diese Datei im selben Commit anpassen und das Datum oben aktualisieren.
+
+
+## Urlaub 1.–18.1.2027
+- Nur Loop-Bänder mit Türanker und Minibands. Plan «urlaub» in plans.json (period 2027-01-01 bis 2027-01-18, automatisch aktiv, kein Velo in dieser Zeit): Band A (Brust & Rücken + Serratus Punch Band), Band B (Schultern, Arme, Beine), AMRAP 20 (Zirkel, Runden zählen), Band C (Oberkörper & Beine + Serratus Punch Band). Sätze 12–25/15–30 Wdh. bei RIR 0–2, Bänder 1 (leicht) bis 5 (schwer). Bandübungen zählen nicht in den kg-Fortschritt.

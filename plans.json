@@ -1,6 +1,6 @@
 {
- "version": 11,
- "updated": "2026-12-08",
+ "version": 12,
+ "updated": "2026-12-15",
  "note": "Trainingspläne und Technik-Hinweise. Bei jeder Änderung version um 1 erhöhen – die App übernimmt die neue Version beim nächsten Start.",
  "plans": {
   "pushpull": {
@@ -1348,6 +1348,452 @@
      "name": "Arme & Schulter B"
     }
    ]
+  },
+  "urlaub": {
+   "name": "Urlaub · Bänder",
+   "short": "Urlaub",
+   "order": 9,
+   "period": {
+    "from": "2027-01-01",
+    "to": "2027-01-18"
+   },
+   "noVelo": true,
+   "notes": [
+    "Urlaub 1.–18.1.: Loop-Bänder mit Türanker und Minibands. Bänder von leicht (1) bis schwer (5) nummerieren.",
+    "Sätze bis nahe ans Muskelversagen (RIR 0–2) – mit Bändern zählt die Anstrengung, nicht die Last.",
+    "Mehr als das obere Wdh.-Ende? Stärkeres Band, weiter vom Anker weg, 3 s ablassen oder 1–2 s Pause in der Endposition.",
+    "Woche: A · B · Pause · AMRAP · C · Pause · Pause. Kein Velo im Urlaub – das AMRAP übernimmt den Kreislauf-Teil.",
+    "Knie: nicht knien, keine Ausfallschritte, keine Drehung im Knie; leichtes Hüpfen ist ok."
+   ],
+   "days": [
+    {
+     "id": "ba-1",
+     "name": "Band A – Brust & Rücken",
+     "exercises": [
+      {
+       "label": "1a",
+       "name": "Brustpresse Band stehend",
+       "sets": 3,
+       "reps": "12–25",
+       "repMin": 12,
+       "repMax": 25,
+       "rir": "0–2",
+       "rest": 60,
+       "ss": "1",
+       "note": "Band hinter dir auf Brusthöhe verankert, Schrittstellung ohne Ausfallschritt, Ellbogen ca. 45°",
+       "unit": "band",
+       "bandMax": 5
+      },
+      {
+       "label": "1b",
+       "name": "Rudern sitzend Band",
+       "sets": 3,
+       "reps": "12–25",
+       "repMin": 12,
+       "repMax": 25,
+       "rir": "0–2",
+       "rest": 60,
+       "ss": "1",
+       "note": "Band um die Füsse oder vorne tief verankert, Beine gestreckt, Schulterblätter zusammen, 1 s halten",
+       "unit": "band",
+       "bandMax": 5
+      },
+      {
+       "label": "2a",
+       "name": "Liegestütze mit Band",
+       "sets": 3,
+       "reps": "8–25",
+       "repMin": 8,
+       "repMax": 25,
+       "rir": "0–2",
+       "rest": 60,
+       "ss": "2",
+       "note": "Band über den oberen Rücken, Enden unter den Händen; auf den Fussballen, nicht knien. 0 = ohne Band",
+       "unit": "band",
+       "bandMax": 5
+      },
+      {
+       "label": "2b",
+       "name": "Latzug Band",
+       "sets": 3,
+       "reps": "12–25",
+       "repMin": 12,
+       "repMax": 25,
+       "rir": "0–2",
+       "rest": 60,
+       "ss": "2",
+       "note": "Band oben an der Tür verankert, auf einem Stuhl sitzen, Ellbogen Richtung Hüfte ziehen",
+       "unit": "band",
+       "bandMax": 5
+      },
+      {
+       "label": "3a",
+       "name": "Face Pulls Band",
+       "sets": 3,
+       "reps": "15–25",
+       "repMin": 15,
+       "repMax": 25,
+       "rir": "0–2",
+       "rest": 60,
+       "ss": "3",
+       "note": "Anker auf Gesichtshöhe, Hände zu den Ohren ziehen, Daumen nach hinten",
+       "unit": "band",
+       "bandMax": 5
+      },
+      {
+       "label": "3b",
+       "name": "Fliegende Band (Cross-Over)",
+       "sets": 2,
+       "reps": "15–25",
+       "repMin": 15,
+       "repMax": 25,
+       "rir": "0–2",
+       "rest": 60,
+       "ss": "3",
+       "note": "Anker hinter dir auf Brusthöhe, Arme leicht gebeugt im Bogen nach vorne zusammen",
+       "unit": "band",
+       "bandMax": 5
+      },
+      {
+       "label": "S",
+       "name": "Serratus Punch Band einarmig",
+       "sets": 3,
+       "reps": "10–15",
+       "repMin": 10,
+       "repMax": 15,
+       "rir": "1–2",
+       "rest": 60,
+       "ss": null,
+       "note": "Ziel: rechter Serratus auf das Niveau von links. Rechts beginnen, links nur so viele Wdh. wie rechts; rechts zusätzlich 1 Satz. Band hinter dir auf Brusthöhe verankert, Arm gestreckt nach vorne-oben, am Ende Schulterblatt nach vorne schieben, 1 s halten.",
+       "unit": "band",
+       "bandMax": 5
+      }
+     ]
+    },
+    {
+     "id": "bb-1",
+     "name": "Band B – Schultern, Arme & Beine",
+     "exercises": [
+      {
+       "label": "1a",
+       "name": "Schulterdrücken Band stehend",
+       "sets": 3,
+       "reps": "12–25",
+       "repMin": 12,
+       "repMax": 25,
+       "rir": "0–2",
+       "rest": 60,
+       "ss": "1",
+       "note": "Auf dem Band stehen, Griffe auf Schulterhöhe, gerade nach oben drücken; Rumpf fest, kein Hohlkreuz",
+       "unit": "band",
+       "bandMax": 5
+      },
+      {
+       "label": "1b",
+       "name": "Einarmiges Rudern Band",
+       "sets": 3,
+       "reps": "12–25",
+       "repMin": 12,
+       "repMax": 25,
+       "rir": "0–2",
+       "rest": 60,
+       "ss": "1",
+       "note": "Anker auf Hüft- bis Brusthöhe, Ellbogen nah am Körper nach hinten ziehen",
+       "unit": "band",
+       "bandMax": 5
+      },
+      {
+       "label": "2a",
+       "name": "Seitheben Band",
+       "sets": 3,
+       "reps": "15–30",
+       "repMin": 15,
+       "repMax": 30,
+       "rir": "0–2",
+       "rest": 60,
+       "ss": "2",
+       "note": "Auf dem Band stehen, bis Schulterhöhe, Schultern unten",
+       "unit": "band",
+       "bandMax": 5
+      },
+      {
+       "label": "2b",
+       "name": "Pull-Aparts Band",
+       "sets": 3,
+       "reps": "15–30",
+       "repMin": 15,
+       "repMax": 30,
+       "rir": "0–2",
+       "rest": 60,
+       "ss": "2",
+       "note": "Arme gestreckt auf Schulterhöhe, Band auseinanderziehen bis zur Brust, Schulterblätter zusammen",
+       "unit": "band",
+       "bandMax": 5
+      },
+      {
+       "label": "3a",
+       "name": "Bizeps-Curls Band",
+       "sets": 3,
+       "reps": "12–25",
+       "repMin": 12,
+       "repMax": 25,
+       "rir": "0–2",
+       "rest": 60,
+       "ss": "3",
+       "note": "Auf dem Band stehen, Ellbogen bleiben am Körper, langsam ablassen",
+       "unit": "band",
+       "bandMax": 5
+      },
+      {
+       "label": "3b",
+       "name": "Trizepsdrücken Band",
+       "sets": 3,
+       "reps": "12–25",
+       "repMin": 12,
+       "repMax": 25,
+       "rir": "0–2",
+       "rest": 60,
+       "ss": "3",
+       "note": "Band oben an der Tür, Ellbogen am Körper, unten ganz strecken",
+       "unit": "band",
+       "bandMax": 5
+      },
+      {
+       "label": "4a",
+       "name": "Abduktion Miniband (Seitwärtsgehen)",
+       "sets": 2,
+       "reps": "15–30",
+       "repMin": 15,
+       "repMax": 30,
+       "rir": "0–2",
+       "rest": 60,
+       "ss": "4",
+       "note": "Miniband über den Knien oder Fussgelenken, leicht in die Hocke, kleine Seitschritte; Knie zeigen nach vorne, nicht nach innen fallen lassen",
+       "unit": "band",
+       "bandMax": 5
+      },
+      {
+       "label": "4b",
+       "name": "Adduktion Band",
+       "sets": 2,
+       "reps": "15–30",
+       "repMin": 15,
+       "repMax": 30,
+       "rir": "0–2",
+       "rest": 60,
+       "ss": "4",
+       "note": "Band seitlich auf Fussgelenkhöhe verankert, Bein gestreckt zur Körpermitte ziehen; Standbein Knie weich, nicht drehen",
+       "unit": "band",
+       "bandMax": 5
+      },
+      {
+       "label": "5a",
+       "name": "Glute Bridge Miniband",
+       "sets": 2,
+       "reps": "15–30",
+       "repMin": 15,
+       "repMax": 30,
+       "rir": "0–2",
+       "rest": 60,
+       "ss": "5",
+       "note": "Miniband über den Knien, Knie leicht nach aussen drücken, oben 2 s halten",
+       "unit": "band",
+       "bandMax": 5
+      },
+      {
+       "label": "5b",
+       "name": "Wadenheben einbeinig (Stufe)",
+       "sets": 2,
+       "reps": "12–25",
+       "repMin": 12,
+       "repMax": 25,
+       "rir": "0–2",
+       "rest": 60,
+       "ss": "5",
+       "note": "Vorfuss auf einer Stufe, ganz runter in die Dehnung, oben 1 s halten; Hand an der Wand",
+       "unit": "bw"
+      }
+     ]
+    },
+    {
+     "id": "am-1",
+     "name": "AMRAP 20 – Zirkel",
+     "exercises": [
+      {
+       "label": "1",
+       "name": "AMRAP 20 min",
+       "sets": 1,
+       "reps": "3–10",
+       "repMin": 3,
+       "repMax": 10,
+       "rir": "—",
+       "rest": 0,
+       "ss": null,
+       "note": "So viele Runden wie möglich, ohne Pause zwischen den Übungen: 10 Liegestütze → 15 Rudern mit Band → 10 Schulterdrücken Band → 15 Pull-Aparts → 15 Glute Bridges Miniband → 20× leichtes Hüpfen. Minuten und geschaffte Runden eintragen (angefangene Runde als halbe zählen, z. B. 5.5). Knie: Hüpfen leicht und weich, sonst Fersenwippen.",
+       "unit": "amrap"
+      }
+     ]
+    },
+    {
+     "id": "bc-1",
+     "name": "Band C – Oberkörper & Beine",
+     "exercises": [
+      {
+       "label": "1a",
+       "name": "Schrägdrücken Band",
+       "sets": 3,
+       "reps": "12–25",
+       "repMin": 12,
+       "repMax": 25,
+       "rir": "0–2",
+       "rest": 60,
+       "ss": "1",
+       "note": "Anker tief hinter dir, schräg nach vorne-oben drücken",
+       "unit": "band",
+       "bandMax": 5
+      },
+      {
+       "label": "1b",
+       "name": "Latzug einarmig Band",
+       "sets": 3,
+       "reps": "12–25",
+       "repMin": 12,
+       "repMax": 25,
+       "rir": "0–2",
+       "rest": 60,
+       "ss": "1",
+       "note": "Anker oben, Ellbogen zur Hüfte, unten 1 s halten",
+       "unit": "band",
+       "bandMax": 5
+      },
+      {
+       "label": "2a",
+       "name": "Überzüge Band (gestreckte Arme)",
+       "sets": 3,
+       "reps": "15–25",
+       "repMin": 15,
+       "repMax": 25,
+       "rir": "0–2",
+       "rest": 60,
+       "ss": "2",
+       "note": "Anker oben, Arme fast gestreckt von oben bis zu den Oberschenkeln ziehen",
+       "unit": "band",
+       "bandMax": 5
+      },
+      {
+       "label": "2b",
+       "name": "Seitheben Band",
+       "sets": 3,
+       "reps": "15–30",
+       "repMin": 15,
+       "repMax": 30,
+       "rir": "0–2",
+       "rest": 60,
+       "ss": "2",
+       "note": "Auf dem Band stehen, bis Schulterhöhe, Schultern unten",
+       "unit": "band",
+       "bandMax": 5
+      },
+      {
+       "label": "3a",
+       "name": "Trizeps über Kopf Band",
+       "sets": 3,
+       "reps": "12–25",
+       "repMin": 12,
+       "repMax": 25,
+       "rir": "0–2",
+       "rest": 60,
+       "ss": "3",
+       "note": "Mit dem Rücken zum Anker (tief), Ellbogen zeigen nach vorne-oben, ganz strecken",
+       "unit": "band",
+       "bandMax": 5
+      },
+      {
+       "label": "3b",
+       "name": "Hammer-Curls Band",
+       "sets": 3,
+       "reps": "12–25",
+       "repMin": 12,
+       "repMax": 25,
+       "rir": "0–2",
+       "rest": 60,
+       "ss": "3",
+       "note": "Daumen zeigen nach oben, Ellbogen am Körper",
+       "unit": "band",
+       "bandMax": 5
+      },
+      {
+       "label": "4a",
+       "name": "Abduktion Miniband (Seitwärtsgehen)",
+       "sets": 2,
+       "reps": "15–30",
+       "repMin": 15,
+       "repMax": 30,
+       "rir": "0–2",
+       "rest": 60,
+       "ss": "4",
+       "note": "Miniband über den Knien oder Fussgelenken, leicht in die Hocke, kleine Seitschritte; Knie zeigen nach vorne, nicht nach innen fallen lassen",
+       "unit": "band",
+       "bandMax": 5
+      },
+      {
+       "label": "4b",
+       "name": "Adduktion Band",
+       "sets": 2,
+       "reps": "15–30",
+       "repMin": 15,
+       "repMax": 30,
+       "rir": "0–2",
+       "rest": 60,
+       "ss": "4",
+       "note": "Band seitlich auf Fussgelenkhöhe verankert, Bein gestreckt zur Körpermitte ziehen; Standbein Knie weich, nicht drehen",
+       "unit": "band",
+       "bandMax": 5
+      },
+      {
+       "label": "5a",
+       "name": "Rumänisches Kreuzheben Band",
+       "sets": 2,
+       "reps": "12–25",
+       "repMin": 12,
+       "repMax": 25,
+       "rir": "0–2",
+       "rest": 60,
+       "ss": "5",
+       "note": "Auf dem Band stehen, Knie weich, Hüfte nach hinten schieben, Rücken gerade, oben Gesäss anspannen",
+       "unit": "band",
+       "bandMax": 5
+      },
+      {
+       "label": "5b",
+       "name": "Wadenheben einbeinig (Stufe)",
+       "sets": 2,
+       "reps": "12–25",
+       "repMin": 12,
+       "repMax": 25,
+       "rir": "0–2",
+       "rest": 60,
+       "ss": "5",
+       "note": "Vorfuss auf einer Stufe, ganz runter in die Dehnung, oben 1 s halten; Hand an der Wand",
+       "unit": "bw"
+      },
+      {
+       "label": "S",
+       "name": "Serratus Punch Band einarmig",
+       "sets": 3,
+       "reps": "10–15",
+       "repMin": 10,
+       "repMax": 15,
+       "rir": "1–2",
+       "rest": 60,
+       "ss": null,
+       "note": "Ziel: rechter Serratus auf das Niveau von links. Rechts beginnen, links nur so viele Wdh. wie rechts; rechts zusätzlich 1 Satz. Band hinter dir auf Brusthöhe verankert, Arm gestreckt nach vorne-oben, am Ende Schulterblatt nach vorne schieben, 1 s halten.",
+       "unit": "band",
+       "bandMax": 5
+      }
+     ]
+    }
+   ]
   }
  },
  "library": {
@@ -2169,6 +2615,305 @@
   },
   "Pallof Press Kabel": {
    "img": "Pallof_Press"
+  },
+  "Brustpresse Band stehend": {
+   "f": [
+    "Band hinter dir auf Brusthöhe verankert",
+    "Schrittstellung, Rumpf fest",
+    "Nach vorne drücken bis die Arme fast gestreckt sind, 2 s zurück"
+   ],
+   "x": [
+    "Hohlkreuz",
+    "Schultern nach vorne rollen"
+   ],
+   "q": "resistance band chest press standing",
+   "img": "Standing_Cable_Chest_Press"
+  },
+  "Rudern sitzend Band": {
+   "f": [
+    "Band um die Füsse oder tief vorne verankert",
+    "Aufrecht sitzen, Ellbogen nah am Körper nach hinten",
+    "Schulterblätter zusammen, 1 s halten"
+   ],
+   "x": [
+    "Mit dem Oberkörper nach hinten schwingen",
+    "Schultern hochziehen"
+   ],
+   "q": "resistance band seated row",
+   "img": "Seated_Cable_Rows"
+  },
+  "Liegestütze mit Band": {
+   "f": [
+    "Band über den oberen Rücken, Enden unter den Händen",
+    "Körper gerade, auf den Fussballen",
+    "Bis kurz über den Boden, kraftvoll hoch"
+   ],
+   "x": [
+    "Durchhängen",
+    "Auf den Knien (Knie!)"
+   ],
+   "q": "banded push up",
+   "img": "Pushups"
+  },
+  "Latzug Band": {
+   "f": [
+    "Band oben an der Tür verankert",
+    "Auf einem Stuhl sitzen, Brust raus",
+    "Ellbogen Richtung Hüfte ziehen, langsam zurück"
+   ],
+   "x": [
+    "Mit dem Oberkörper zurücklehnen",
+    "Schultern zum Ohr"
+   ],
+   "q": "resistance band lat pulldown door anchor",
+   "img": "Wide-Grip_Lat_Pulldown"
+  },
+  "Face Pulls Band": {
+   "f": [
+    "Anker auf Gesichtshöhe",
+    "Zu den Ohren ziehen, Ellbogen hoch",
+    "Daumen zeigen nach hinten, 1 s halten"
+   ],
+   "x": [
+    "Aus dem unteren Rücken ziehen"
+   ],
+   "q": "resistance band face pull",
+   "img": "Face_Pull"
+  },
+  "Fliegende Band (Cross-Over)": {
+   "f": [
+    "Anker hinter dir auf Brusthöhe",
+    "Arme leicht gebeugt im Bogen nach vorne",
+    "Vor der Brust zusammenführen, langsam zurück in die Dehnung"
+   ],
+   "x": [
+    "Arme beugen und drücken statt Bogen"
+   ],
+   "q": "resistance band chest fly",
+   "img": "Cross_Over_-_With_Bands"
+  },
+  "Serratus Punch Band einarmig": {
+   "f": [
+    "Band hinter dir auf Brusthöhe verankert",
+    "Arm gestreckt leicht über Schulterhöhe nach vorne-oben",
+    "Am Ende Schulterblatt nach vorne schieben, 1 s halten"
+   ],
+   "x": [
+    "Schulter hochziehen",
+    "Ellbogen beugen"
+   ],
+   "q": "band serratus punch",
+   "img": "Single-Arm_Cable_Crossover"
+  },
+  "Schulterdrücken Band stehend": {
+   "f": [
+    "Auf dem Band stehen, Griffe auf Schulterhöhe",
+    "Gerade nach oben drücken",
+    "Rumpf fest, langsam ablassen"
+   ],
+   "x": [
+    "Hohlkreuz",
+    "Kopf nach vorne schieben"
+   ],
+   "q": "resistance band overhead press",
+   "img": "Shoulder_Press_-_With_Bands"
+  },
+  "Einarmiges Rudern Band": {
+   "f": [
+    "Anker auf Hüft- bis Brusthöhe",
+    "Ellbogen nah am Körper nach hinten ziehen",
+    "Schulterblatt nach hinten, 1 s halten"
+   ],
+   "x": [
+    "Mit dem Oberkörper mitdrehen"
+   ],
+   "q": "single arm resistance band row",
+   "img": "Seated_One-arm_Cable_Pulley_Rows"
+  },
+  "Seitheben Band": {
+   "f": [
+    "Auf dem Band stehen",
+    "Arme leicht gebeugt bis Schulterhöhe heben",
+    "Langsam ablassen"
+   ],
+   "x": [
+    "Schultern hochziehen",
+    "Schwung holen"
+   ],
+   "q": "resistance band lateral raise",
+   "img": "Lateral_Raise_-_With_Bands"
+  },
+  "Pull-Aparts Band": {
+   "f": [
+    "Arme gestreckt auf Schulterhöhe",
+    "Band bis zur Brust auseinanderziehen",
+    "Schulterblätter zusammen, langsam zurück"
+   ],
+   "x": [
+    "Schultern hochziehen",
+    "Arme beugen"
+   ],
+   "q": "band pull apart",
+   "img": "Band_Pull_Apart"
+  },
+  "Bizeps-Curls Band": {
+   "f": [
+    "Auf dem Band stehen",
+    "Ellbogen bleiben am Körper",
+    "Oben anspannen, 2 s ablassen"
+   ],
+   "x": [
+    "Schwung aus dem Rücken"
+   ],
+   "q": "resistance band bicep curl",
+   "img": "Standing_Biceps_Cable_Curl"
+  },
+  "Trizepsdrücken Band": {
+   "f": [
+    "Band oben an der Tür verankert",
+    "Ellbogen am Körper",
+    "Unten ganz strecken, langsam zurück"
+   ],
+   "x": [
+    "Ellbogen wandern nach vorne"
+   ],
+   "q": "resistance band tricep pushdown",
+   "img": "Triceps_Pushdown"
+  },
+  "Abduktion Miniband (Seitwärtsgehen)": {
+   "f": [
+    "Miniband über den Knien oder Fussgelenken",
+    "Leicht in die Hocke, Füsse nach vorne",
+    "Kleine Seitschritte, Spannung halten"
+   ],
+   "x": [
+    "Knie fallen nach innen",
+    "Oberkörper kippt"
+   ],
+   "q": "mini band lateral walk",
+   "img": "Monster_Walk"
+  },
+  "Adduktion Band": {
+   "f": [
+    "Band seitlich auf Fussgelenkhöhe verankert",
+    "Bein gestreckt zur Körpermitte ziehen",
+    "Langsam zurück; Standbein-Knie weich, nicht drehen"
+   ],
+   "x": [
+    "Mit dem Oberkörper ausweichen"
+   ],
+   "q": "resistance band hip adduction standing",
+   "img": "Band_Hip_Adductions"
+  },
+  "Glute Bridge Miniband": {
+   "f": [
+    "Rückenlage, Füsse hüftbreit, Miniband über den Knien",
+    "Hüfte hochdrücken, Knie leicht nach aussen",
+    "Oben 2 s halten"
+   ],
+   "x": [
+    "Ins Hohlkreuz drücken"
+   ],
+   "q": "mini band glute bridge",
+   "img": "Hip_Lift_with_Band"
+  },
+  "Wadenheben einbeinig (Stufe)": {
+   "f": [
+    "Vorfuss auf einer Stufe, Hand an der Wand",
+    "Ganz runter in die Dehnung",
+    "Hoch auf die Zehen, 1 s halten"
+   ],
+   "x": [
+    "Wippen statt kontrolliert"
+   ],
+   "q": "single leg calf raise step",
+   "img": "Standing_Dumbbell_Calf_Raise"
+  },
+  "Schrägdrücken Band": {
+   "f": [
+    "Anker tief hinter dir",
+    "Schräg nach vorne-oben drücken",
+    "Langsam zurück"
+   ],
+   "x": [
+    "Hohlkreuz"
+   ],
+   "q": "resistance band incline chest press",
+   "img": "Incline_Cable_Chest_Press"
+  },
+  "Latzug einarmig Band": {
+   "f": [
+    "Anker oben",
+    "Ellbogen zur Hüfte ziehen",
+    "Unten 1 s halten, langsam zurück"
+   ],
+   "x": [
+    "Oberkörper seitlich wegkippen"
+   ],
+   "q": "single arm band lat pulldown",
+   "img": "One_Arm_Lat_Pulldown"
+  },
+  "Überzüge Band (gestreckte Arme)": {
+   "f": [
+    "Anker oben",
+    "Arme fast gestreckt",
+    "Von oben bis zu den Oberschenkeln ziehen"
+   ],
+   "x": [
+    "Arme beugen",
+    "Hohlkreuz"
+   ],
+   "q": "resistance band straight arm pulldown",
+   "img": "Straight-Arm_Pulldown"
+  },
+  "Trizeps über Kopf Band": {
+   "f": [
+    "Rücken zum Anker (tief)",
+    "Ellbogen zeigen nach vorne-oben",
+    "Ganz strecken, langsam zurück"
+   ],
+   "x": [
+    "Ellbogen gehen auseinander"
+   ],
+   "q": "resistance band overhead tricep extension",
+   "img": "Cable_Rope_Overhead_Triceps_Extension"
+  },
+  "Hammer-Curls Band": {
+   "f": [
+    "Auf dem Band stehen",
+    "Daumen zeigen nach oben",
+    "Ellbogen am Körper"
+   ],
+   "x": [
+    "Schwung holen"
+   ],
+   "q": "resistance band hammer curl",
+   "img": "Cable_Hammer_Curls_-_Rope_Attachment"
+  },
+  "Rumänisches Kreuzheben Band": {
+   "f": [
+    "Auf dem Band stehen, Band hinter dem Nacken oder in den Händen",
+    "Knie weich, Hüfte nach hinten",
+    "Rücken gerade, oben Gesäss anspannen"
+   ],
+   "x": [
+    "Runder Rücken",
+    "In die Knie gehen statt Hüfte nach hinten"
+   ],
+   "q": "resistance band romanian deadlift",
+   "img": "Band_Good_Morning"
+  },
+  "AMRAP 20 min": {
+   "f": [
+    "Zügig, aber jede Wiederholung sauber",
+    "Runden mitzählen",
+    "Kurz durchatmen erlaubt, Uhr läuft weiter"
+   ],
+   "x": [
+    "Technik opfern für mehr Runden"
+   ],
+   "q": "band AMRAP workout",
+   "img": "Pushups"
   }
  }
 }
