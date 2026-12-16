@@ -10,7 +10,21 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>if(/GymTrackerApp/.test(navigator.userAgent))document.documentElement.classList.add('dark');</script>
+<script>
+/* Farbschema: «system» | «light» | «dark» (pro Gerät gespeichert). Android-App: Standard dunkel. */
+window.gtThemeMode=function(){ try{ return localStorage.getItem('gt-theme')||(window.GTNative?'dark':'system'); }catch(e){ return 'system'; } };
+window.gtApplyTheme=function(){
+  var m=gtThemeMode(), sys=false;
+  try{ sys=window.GTNative&&GTNative.systemDark?GTNative.systemDark():matchMedia('(prefers-color-scheme: dark)').matches; }catch(e){}
+  if(window.GTNative&&!GTNative.systemDark&&m==='system') sys=true;
+  var dark=m==='dark'||(m==='system'&&sys), el=document.documentElement;
+  el.classList.toggle('dark',dark); el.classList.toggle('light',!dark);
+  try{ document.querySelectorAll('meta[name=theme-color]').forEach(function(x){ x.setAttribute('content',dark?'#141413':'#f6f6f4'); x.removeAttribute('media'); }); }catch(e){}
+  try{ window.GTNative&&GTNative.setBars&&GTNative.setBars(dark); }catch(e){}
+};
+gtApplyTheme();
+try{ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(){ gtApplyTheme(); }); }catch(e){}
+</script>
 <style>
 :root{
   --bg:#f6f6f4; --card:#ffffff; --text:#1d1d1b; --muted:#6b6b66; --line:#e3e2dc;
@@ -22,7 +36,10 @@
     --accent:#7aa5ff; --accent-soft:#1f2a40; --ok:#4cc27e; --ok-soft:#173326;
     --warn:#f0a94b; --warn-soft:#3a2a12; --danger:#ff7b6b; }
 }
-/* Android-App: immer dunkel */
+/* Farbschema aus den Einstellungen (überschreibt das System) */
+html.light{ --bg:#f6f6f4; --card:#ffffff; --text:#1d1d1b; --muted:#6b6b66; --line:#e3e2dc;
+  --accent:#2f6fde; --accent-soft:#e6eefc; --ok:#1f8a4c; --ok-soft:#e3f4ea;
+  --warn:#b45309; --warn-soft:#fdf0dc; --danger:#c0392b; color-scheme:light; }
 html.dark{ --bg:#141413; --card:#1f1f1d; --text:#f1f0ea; --muted:#a3a29b; --line:#33322f;
   --accent:#7aa5ff; --accent-soft:#1f2a40; --ok:#4cc27e; --ok-soft:#173326;
   --warn:#f0a94b; --warn-soft:#3a2a12; --danger:#ff7b6b; color-scheme:dark; }
@@ -353,7 +370,7 @@ async function init(){
 }
 
 /* Neue App-Version erkennen: beim Zurückkehren in die App prüfen und neu laden, wenn gerade nichts eingegeben wird */
-const APP_VERSION='68';
+const APP_VERSION='69';
 async function checkUpdate(){
   try{ const r=await fetch('version.json?'+Date.now(),{cache:'no-store'}); if(!r.ok) return; const v=(await r.json()).version;
     if(v && v!==APP_VERSION && !S.dirty && !S.saving && !$('#timer').classList.contains('show') && !S.nutAdd && !(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))) location.reload(); }catch(e){}
@@ -1388,6 +1405,11 @@ function nutGoalsCard(){
 function viewSettings(){
   const plans=planList(), pid=currentPlanId(), st=S.settings.cycleStart;
   let h='<div class="row" style="margin:0 2px 8px"><h2 style="margin:0;flex:1">Einstellungen</h2></div>';
+  // Darstellung
+  const tm=gtThemeMode();
+  h+='<div class="sec">Darstellung</div><div class="card"><div class="small" style="margin-bottom:6px"><b>Farbschema</b></div><div class="seg">'+
+    [['system','Wie System'],['light','Hell'],['dark','Dunkel']].map(([v,l])=>'<button data-action="set-theme" data-v="'+v+'" class="'+(tm===v?'on':'')+'">'+l+'</button>').join('')+'</div>'+
+    '<div class="small muted" style="margin-top:6px">Gilt für dieses Gerät.</div></div>';
   // Training
   h+='<div class="sec">Training</div><div class="card"><div class="small" style="margin-bottom:6px"><b>Trainingsplan</b></div>'+
     '<div class="seg">'+plans.map(([id,p])=>'<button data-action="plan" data-id="'+esc(id)+'" class="'+(id===pid?'on':'')+'">'+esc(p.short||p.name)+'</button>').join('')+'</div>'+
@@ -1649,6 +1671,7 @@ document.addEventListener('click', ev=>{
   const act=b.dataset.action, ei=+b.dataset.e, si=+b.dataset.s;
   if(act.startsWith('nut-')){ if(typeof nutClick==='function') nutClick(b,act); return; }
   switch(act){
+    case 'set-theme': try{ localStorage.setItem('gt-theme', b.dataset.v); }catch(_){} gtApplyTheme(); render(); break;
     case 'settings': S.preview=null; S.view=S.view==='settings'?'training':'settings'; render(); window.scrollTo(0,0); break;
     case 'set-restsunday': if(S.db){ S.settings.restSunday=!!b.checked; render(); dbWrite(()=>S.db.doc('settings/app').set({...S.settings})); } break;
     case 'app-update': (async()=>{ try{ const r=await fetch('version.json?'+Date.now(),{cache:'no-store'}); const v=(await r.json()).version; if(v&&v!==APP_VERSION){ toast('Update auf Version '+v+' …'); setTimeout(()=>location.reload(),600); } else toast('Du hast die neueste Version ('+APP_VERSION+')'); }catch(_){ toast('Keine Verbindung'); } })(); break;
