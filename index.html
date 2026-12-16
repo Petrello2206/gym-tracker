@@ -35,6 +35,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 2px 10px}
 header h1{font-size:20px;margin:0;font-weight:700}
 .status{font-size:12px;color:var(--muted)}
+.iconbtn{background:none;border:0;color:var(--text);padding:6px;margin:-6px -6px -6px 0;border-radius:10px;display:flex;cursor:pointer}
+.iconbtn.on{background:var(--accent-soft);color:var(--accent)}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);
   display:flex;z-index:20;padding-bottom:env(safe-area-inset-bottom)}
 nav.tabs button{flex:1;border:0;background:none;padding:10px 4px 12px;font-size:12px;color:var(--muted);
@@ -248,7 +250,7 @@ label.btn{text-align:center}
 <div class="wrap">
   <header>
     <h1 id="title">Gym Tracker</h1>
-    <span class="status" id="status">lädt …</span>
+    <span style="display:flex;align-items:center;gap:4px"><span class="status" id="status">lädt …</span><button class="iconbtn" id="settingsBtn" data-action="settings" aria-label="Einstellungen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.6" fill="currentColor" stroke="none"/></svg></button></span>
   </header>
   <div id="banner"></div>
   <main id="main"><div class="empty">Lädt …</div></main>
@@ -351,7 +353,7 @@ async function init(){
 }
 
 /* Neue App-Version erkennen: beim Zurückkehren in die App prüfen und neu laden, wenn gerade nichts eingegeben wird */
-const APP_VERSION='66';
+const APP_VERSION='67';
 async function checkUpdate(){
   try{ const r=await fetch('version.json?'+Date.now(),{cache:'no-store'}); if(!r.ok) return; const v=(await r.json()).version;
     if(v && v!==APP_VERSION && !S.dirty && !S.saving && !$('#timer').classList.contains('show') && !S.nutAdd && !(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))) location.reload(); }catch(e){}
@@ -850,9 +852,11 @@ function render(){
   try{ navTrack(); }catch(e){}
   keepAwake();
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on', b.dataset.view===(S.view==='technik'||S.view==='bericht'?'training':S.view)));
+  { const sb=document.getElementById('settingsBtn'); if(sb) sb.classList.toggle('on', S.view==='settings'); }
   const m=$('#main');
   if(S.offline){ m.innerHTML='<div class="card"><h2>Speicher nicht verfügbar</h2><p class="muted">Öffne die App über deinen Claude-Link und melde dich an. Ohne Anmeldung kann nichts gespeichert werden.</p></div>'; return; }
-  if(S.view==='velo') m.innerHTML = viewCardio();
+  if(S.view==='settings') m.innerHTML = viewSettings();
+  else if(S.view==='velo') m.innerHTML = viewCardio();
   else if(S.view==='bericht') m.innerHTML = viewReport();
   else if(S.view==='technik') m.innerHTML = viewTechnik();
   else if(S.view==='training') m.innerHTML = S.active ? viewActive() : (S.preview ? viewPreview() : viewStart());
@@ -944,7 +948,7 @@ function renderRoutine(){
     [['gut','Gut'],['müde','Müde'],['schmerz','Schmerz']].map(([v,l])=>'<button data-action="rt-feel" data-v="'+v+'" class="'+(D.feel===v?'on':'')+'" style="flex:1">'+l+'</button>').join('')+'</div>'+
     '<input id="rtNote" placeholder="Notiz (optional), z. B. «Schulterblatt rechts steht bei Wall Slides ab»" value="'+esc(D.note)+'" style="margin-top:8px;width:100%">'+
     '<button class="btn primary block" style="margin-top:10px" data-action="rt-save">'+(D.done.length>=items.length?'Fertig':'Speichern ('+D.done.length+'/'+items.length+')')+'</button>'+
-    '<div class="row" style="margin-top:6px"><button class="btn sm" data-action="rt-later" style="flex:1">Später</button><button class="btn sm" data-action="rt-skip" style="flex:1">Heute auslassen</button></div>'+nativeRtSettings()+'</div>';
+    '<div class="row" style="margin-top:6px"><button class="btn sm" data-action="rt-later" style="flex:1">Später</button><button class="btn sm" data-action="rt-skip" style="flex:1">Heute auslassen</button></div></div>';
   el.innerHTML=h;
 }
 function exAnimId(id){ const b='img/ex/'+encodeURIComponent(id)+'/'; return '<div class="exanim"><img src="'+b+'0.jpg" alt=""><img class="b" src="'+b+'1.jpg" alt=""></div>'; }
@@ -980,7 +984,6 @@ function viewStart(){
   if(wp) h+=viewTodayCard(wp,pid);
   h+=viewRoutineCard();
   h += '<div class="card"><h2>Alle Trainingstage</h2>';
-  h += '<div class="seg">'+plans.map(([id,p])=>'<button data-action="plan" data-id="'+esc(id)+'" class="'+(id===pid?'on':'')+'">'+esc(p.short||p.name)+'</button>').join('')+'</div>';
   h += '<div class="days">'+plan.days.map(d=>{
     const dx=dayExercises(d,info), n=dx.length, sets=dx.reduce((a,e)=>a+(e.sets||0),0);
     const isRec=rec&&rec.day.id===d.id, dn=doneWeek.has(d.id);
@@ -1145,7 +1148,6 @@ function viewCycle(){
     }
   }
   const started=st && doneWorkouts().some(w=>w.date>=st);
-  if(!started) h+='<details style="margin-top:10px"><summary class="small muted">Zyklus-Start ändern</summary><form id="cycleForm" class="row" style="margin-top:8px"><input type="date" name="start" value="'+esc(st||mondayOf(today()))+'" style="flex:1;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px"><button class="btn sm">Speichern</button></form><p class="small muted">Wird auf den Montag der gewählten Woche gesetzt.</p></details>';
   return h+'</div>';
 }
 function viewProgress(){
@@ -1353,6 +1355,52 @@ function cardioPlan(){
   const info=cycleInfo(); if(info&&info.deload){ min=Math.max(10,Math.round(min*0.75/5)*5); if(watt) watt=Math.round(watt*0.9/5)*5; }
   return {min, sessions:cfg.sessions, flag, deload:!!(info&&info.deload), watt, hrLo:lo, hrHi:hi, why};
 }
+function cardioCfgCard(){
+  const cfg=cardioCfg(); let h='';
+  h+='<div class="card"><details><summary><b>Plan anpassen</b> <span class="small muted">· aktuell '+cfg.sessions+'×/Woche, '+cfg.startMin+'→'+cfg.maxMin+' min</span></summary>'+
+    '<form id="cardioCfgForm" style="margin-top:10px"><div class="grid2">'+
+    '<div class="field"><label>Einheiten pro Woche</label><input name="sessions" inputmode="numeric" value="'+cfg.sessions+'"></div>'+
+    '<div class="field"><label>Start-Dauer (min)</label><input name="startMin" inputmode="numeric" value="'+cfg.startMin+'"></div>'+
+    '<div class="field"><label>Maximal (min)</label><input name="maxMin" inputmode="numeric" value="'+cfg.maxMin+'"></div>'+
+    '<div class="field"><label>Steigerung/Woche (min)</label><input name="step" inputmode="numeric" value="'+cfg.step+'"></div>'+
+    '<div class="field"><label>Schmerzgrenze (0–10)</label><input name="painMax" inputmode="numeric" value="'+cfg.painMax+'"></div></div>'+
+    '<div class="field"><label>Vorgabe der Physio (Notiz)</label><input name="note" value="'+esc(cfg.note||'')+'" placeholder="z. B. Widerstand max. Stufe 4, Sattel hoch"></div>'+
+    '<button class="btn primary block">Speichern</button></form></details>'+
+    '<div class="small muted" style="margin-top:10px">So steigert die App: Hast du letzte Woche alle Einheiten gemacht, lag der Knie-Schmerz höchstens bei der Schmerzgrenze und war das Knie am Morgen danach nicht geschwollen, wird jede Einheit um die Steigerung länger. Bei mehr Schmerz oder Schwellung wird sie kürzer. Die Vorgaben deiner Physio haben Vorrang – trag sie hier ein.</div></div>';
+  return h;
+}
+function nutGoalsCard(){
+  const g=S.nutGoals||{}, hasGoals=MACROS.some(([k])=>g[k]); let h='';
+  const GOALS=[['protein','Protein','g'],['kcal','Kalorien','kcal'],['carbs','Kohlenhydrate','g'],['fat','Fett','g']];
+  h+='<div class="card"><details'+(hasGoals?'':' open')+'><summary><b>Tagesziele</b></summary>'+(g.source==='rechner'||g.source==='verbrauch'?'<div class="small muted" style="margin-top:6px">'+(g.source==='verbrauch'?'Aus deinem tatsächlichen Verbrauch':'Aus dem Rechner')+' unter «Körper»'+(g.updated?' ('+fmtDate(g.updated)+')':'')+'. Du kannst die Werte hier anpassen.</div>':'')+'<form id="goalForm" style="margin-top:10px"><div class="grid2">'+
+    GOALS.map(([k,l,u])=>'<div class="field"><label>'+l+' ('+u+')</label><input name="'+k+'" inputmode="numeric" value="'+(g[k]??'')+'"></div>').join('')+
+    '</div><button class="btn primary block" type="submit">Ziele speichern</button></form></details></div>';
+  return h;
+}
+/* ---------- Einstellungen (⋮ oben rechts) ---------- */
+function viewSettings(){
+  const plans=planList(), pid=currentPlanId(), st=S.settings.cycleStart;
+  let h='<div class="row" style="margin:0 2px 8px"><h2 style="margin:0;flex:1">Einstellungen</h2></div>';
+  // Training
+  h+='<div class="sec">Training</div><div class="card"><div class="small" style="margin-bottom:6px"><b>Trainingsplan</b></div>'+
+    '<div class="seg">'+plans.map(([id,p])=>'<button data-action="plan" data-id="'+esc(id)+'" class="'+(id===pid?'on':'')+'">'+esc(p.short||p.name)+'</button>').join('')+'</div>'+
+    '<div class="small" style="margin:14px 0 6px"><b>Zyklus-Start</b> <span class="muted">· aktuell '+(st?fmtDate(st):'nicht gesetzt')+'</span></div>'+
+    '<form id="cycleForm" class="row"><input type="date" name="start" value="'+esc(st||mondayOf(today()))+'" style="flex:1;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:10px;padding:8px"><button class="btn sm">Speichern</button></form>'+
+    '<p class="small muted" style="margin:4px 0 0">Wird auf den Montag der gewählten Woche gesetzt. Ändern verschiebt alle Zykluswochen (Blöcke, Deload, Berichte).</p>'+
+    '<label class="row" style="margin-top:14px;gap:10px;cursor:pointer"><input type="checkbox" data-action="set-restsunday" '+(restSunday()?'checked':'')+' style="width:20px;height:20px"><span style="flex:1"><b class="small">Sonntag als Ruhetag</b><span class="small muted" style="display:block">Wird nur eingeplant, wenn sonst nicht alle Trainings in die Woche passen.</span></span></label></div>';
+  // Velo
+  h+='<div class="sec">Velo</div>'+cardioCfgCard();
+  // Ernährung
+  h+='<div class="sec">Ernährung</div>'+nutGoalsCard();
+  // Morgen Routine (nur in der Android-App)
+  h+='<div class="sec">Morgen Routine</div><div class="card">'+(NATIVE?nativeRtSettings().replace('margin-top:10px;','margin-top:0;')
+     :'<div class="small muted">Das Popup beim Entsperren gibt es nur in der Android-App. Hier im Browser erscheint die Routine zwischen 5 und 12 Uhr, wenn du die App öffnest.</div>')+'</div>';
+  // Daten
+  h+=viewSync();
+  // App
+  h+='<div class="sec">App</div><div class="card small"><div class="row"><span style="flex:1">Version '+APP_VERSION+(NATIVE?' · Android-App '+(()=>{ try{ return esc(NATIVE.version()); }catch(_){ return ''; } })():'')+'</span><button class="btn sm" data-action="app-update">Nach Update suchen</button></div></div>';
+  return h;
+}
 function viewCardio(){
   const cfg=cardioCfg(), P=cardioPlan(), mon=mondayOf(today()), wk=cardioWeek(mon);
   const doneMin=wk.reduce((a,c)=>a+(c.min||0),0), tgtMin=P.min*P.sessions, todayDone=wk.some(c=>c.date===today());
@@ -1392,16 +1440,6 @@ function viewCardio(){
     '<div class="field"><label>Ø Puls (optional)</label><input name="avgHr" inputmode="numeric"></div><div class="field"><label>Knie-Schmerz 0–10</label><input name="pain" inputmode="numeric"></div>'+
     '</div><button class="btn primary block">Speichern</button></form></details></div>';
   // Einstellungen
-  h+='<div class="sec">Vorgaben</div><div class="card"><details><summary><b>Plan anpassen</b> <span class="small muted">· aktuell '+cfg.sessions+'×/Woche, '+cfg.startMin+'→'+cfg.maxMin+' min</span></summary>'+
-    '<form id="cardioCfgForm" style="margin-top:10px"><div class="grid2">'+
-    '<div class="field"><label>Einheiten pro Woche</label><input name="sessions" inputmode="numeric" value="'+cfg.sessions+'"></div>'+
-    '<div class="field"><label>Start-Dauer (min)</label><input name="startMin" inputmode="numeric" value="'+cfg.startMin+'"></div>'+
-    '<div class="field"><label>Maximal (min)</label><input name="maxMin" inputmode="numeric" value="'+cfg.maxMin+'"></div>'+
-    '<div class="field"><label>Steigerung/Woche (min)</label><input name="step" inputmode="numeric" value="'+cfg.step+'"></div>'+
-    '<div class="field"><label>Schmerzgrenze (0–10)</label><input name="painMax" inputmode="numeric" value="'+cfg.painMax+'"></div></div>'+
-    '<div class="field"><label>Vorgabe der Physio (Notiz)</label><input name="note" value="'+esc(cfg.note||'')+'" placeholder="z. B. Widerstand max. Stufe 4, Sattel hoch"></div>'+
-    '<button class="btn primary block">Speichern</button></form></details>'+
-    '<div class="small muted" style="margin-top:10px">So steigert die App: Hast du letzte Woche alle Einheiten gemacht, lag der Knie-Schmerz höchstens bei der Schmerzgrenze und war das Knie am Morgen danach nicht geschwollen, wird jede Einheit um die Steigerung länger. Bei mehr Schmerz oder Schwellung wird sie kürzer. Die Vorgaben deiner Physio haben Vorrang – trag sie hier ein.</div></div>';
   h+='<div class="card"><details><summary><b>Knie-Hinweise fürs Velo</b></summary><ul class="rep-ul small">'+
     '<li>Sattel so hoch, dass das Knie unten nur leicht gebeugt ist – zu tief belastet das Knie stärker.</li><li>Im Sitzen fahren, kein Wiegetritt, gleichmässig rund treten.</li><li>Leichter Widerstand, Trittfrequenz 80–90 U/min; Dauer vor Widerstand steigern.</li><li>Ergometer oder flache Strecke bevorzugen; keine abrupten Antritte.</li><li>Schmerz bis zur Schmerzgrenze ist ok, wenn er bis zum nächsten Morgen abklingt und das Knie nicht anschwillt.</li><li>Kräftigungsübungen fürs Bein (z. B. für den Quadrizeps) gibt die Physio vor – das Velo ersetzt sie nicht.</li></ul></details></div>';
   return h;
@@ -1444,7 +1482,6 @@ function viewBody(){
   } else h+='<div class="small muted" style="margin-top:8px">Fülle alle Felder aus und tippe auf «Berechnen».</div>';
   h+='</div>';
   h+=viewAdaptive(c);
-  h+=viewSync();
   setTimeout(drawCharts,0);
   return h;
 }
@@ -1605,6 +1642,9 @@ document.addEventListener('click', ev=>{
   const act=b.dataset.action, ei=+b.dataset.e, si=+b.dataset.s;
   if(act.startsWith('nut-')){ if(typeof nutClick==='function') nutClick(b,act); return; }
   switch(act){
+    case 'settings': S.preview=null; S.view=S.view==='settings'?'training':'settings'; render(); window.scrollTo(0,0); break;
+    case 'set-restsunday': if(S.db){ S.settings.restSunday=!!b.checked; render(); dbWrite(()=>S.db.doc('settings/app').set({...S.settings})); } break;
+    case 'app-update': (async()=>{ try{ const r=await fetch('version.json?'+Date.now(),{cache:'no-store'}); const v=(await r.json()).version; if(v&&v!==APP_VERSION){ toast('Update auf Version '+v+' …'); setTimeout(()=>location.reload(),600); } else toast('Du hast die neueste Version ('+APP_VERSION+')'); }catch(_){ toast('Keine Verbindung'); } })(); break;
     case 'plan': if(S.db){ S.preview=null; S.settings.plan=b.dataset.id; S.settings.planAt=today(); render(); dbWrite(()=>S.db.doc('settings/app').set({...S.settings})); } break;
     case 'preview': S.preview=b.dataset.day; render(); window.scrollTo(0,0); break;
     case 'goto-velo': ev.preventDefault(); S.view='velo'; S.preview=null; render(); window.scrollTo(0,0); break;
@@ -1909,7 +1949,7 @@ function viewNutrition(){
     if(r){ const P=g.protein||r.protein, fat=r.fat, carbs=Math.max(0,Math.round((r.kcal-P*4-fat*9)/4));
       h+='<div class="last" style="margin-top:8px">Für Kalorien, Kohlenhydrate und Fett ist noch kein Tagesziel gesetzt – darum fehlen dort die Balken.'+
         '<button class="btn sm primary block" style="margin-top:8px" data-action="nut-goals-calc" data-k="'+r.kcal+'" data-c="'+carbs+'" data-f="'+fat+'">Aus dem Rechner übernehmen: '+r.kcal+' kcal · KH '+carbs+' g · Fett '+fat+' g</button>'+
-        '<div class="small muted" style="margin-top:4px">Dein Proteinziel ('+r0(P)+' g) bleibt. Anpassen kannst du alles unten bei «Tagesziele».</div></div>'; }
+        '<div class="small muted" style="margin-top:4px">Dein Proteinziel ('+r0(P)+' g) bleibt. Anpassen kannst du alles in den Einstellungen (⋮ oben rechts) unter «Tagesziele».</div></div>'; }
     else h+='<div class="last" style="margin-top:8px">Für Kalorien, Kohlenhydrate und Fett ist noch kein Tagesziel gesetzt – darum fehlen dort die Balken. Setze sie unten bei «Tagesziele» oder mit dem Rechner unter «Körper».</div>';
   }
   if(open) h+='<div class="last" style="margin-top:8px">'+I('clock')+' '+open+(open===1?' Eintrag wartet':' Einträge warten')+' noch auf Nährwerte und '+(open===1?'ist':'sind')+' noch nicht mitgezählt. Unter «Meine Produkte» bzw. beim Barcode die Nährwerttabelle in Claude lesen lassen.</div>';
@@ -1967,10 +2007,7 @@ function viewNutrition(){
     h+='<div class="card"><div class="row"><h3 style="margin:0;flex:1">Offene Barcodes ('+pend.length+')</h3><button class="btn sm" data-action="nut-recheck">Abgleichen</button></div><div class="small muted" style="margin:4px 0 6px">Sucht alle offenen Barcodes erneut bei Open Food Facts – die Datenbank wächst laufend.</div><div class="list">'+
       pend.map(p=>'<div class="item small"><span style="flex:1">'+esc(p.label||'Ohne Namen')+'<br><span class="muted">'+esc(p.barcode)+'</span></span><button class="btn sm" data-action="nut-openpend" data-code="'+esc(p.barcode)+'">Nährwerte</button></div>').join('')+'</div></div>';
   }
-  const GOALS=[['protein','Protein','g'],['kcal','Kalorien','kcal'],['carbs','Kohlenhydrate','g'],['fat','Fett','g']];
-  h+='<div class="card"><details'+(hasGoals?'':' open')+'><summary><b>Tagesziele</b></summary>'+(g.source==='rechner'||g.source==='verbrauch'?'<div class="small muted" style="margin-top:6px">'+(g.source==='verbrauch'?'Aus deinem tatsächlichen Verbrauch':'Aus dem Rechner')+' unter «Körper»'+(g.updated?' ('+fmtDate(g.updated)+')':'')+'. Du kannst die Werte hier anpassen.</div>':'')+'<form id="goalForm" style="margin-top:10px"><div class="grid2">'+
-    GOALS.map(([k,l,u])=>'<div class="field"><label>'+l+' ('+u+')</label><input name="'+k+'" inputmode="numeric" value="'+(g[k]??'')+'"></div>').join('')+
-    '</div><button class="btn primary block" type="submit">Ziele speichern</button></form></details></div>';
+  h+='<div class="small muted" style="text-align:center;margin:6px 0">Tagesziele änderst du in den Einstellungen (⋮ oben rechts).</div>';
   h+='<p class="small muted" style="text-align:center">Produktdaten: Open Food Facts (ODbL)</p>';
   return h;
 }
