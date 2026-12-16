@@ -907,8 +907,14 @@ function routineLight(){ // Tag mit Serratus Punch im Gym → ohne Kraftteil
 }
 function routineItems(){ const light=routineLight(); return ROUTINE.filter(r=>!(light&&r.strength)); }
 function routineToday(){ return (S.routine||{})[today()]||null; }
+/* Android-App (GTNative): meldet den Routine-Status, damit das Popup beim Entsperren weiss, ob es noch kommen soll */
+const NATIVE=(()=>{ try{ return window.GTNative||null; }catch(_){ return null; } })();
+function nativeRt(st){ try{ NATIVE&&NATIVE.routineState(st); }catch(_){} }
+window.gtOpenRoutine=()=>{ if(S.active||!S.routine) return; if(!S.rtOpen) openRoutine(); };
 function routineAuto(){ // Popup am Morgen (5–12 Uhr), wenn heute noch offen
   const h=new Date().getHours(), r=routineToday();
+  if(r&&r.status!=='open'&&r.status!=='partial') nativeRt(r.status);
+  if(/[?&]rt=1/.test(location.search)&&S.routine){ history.replaceState(history.state,'',location.pathname); if(!S.active&&!S.rtOpen){ openRoutine(); return; } }
   if(h<5||h>=12||S.active||S.rtOpen||!S.routine) return;
   if(r&&r.status!=='open') return; // nur einmal pro Morgen automatisch
   let later=0; try{ later=+localStorage.getItem('gt-rt-later')||0; }catch(_){}
@@ -933,15 +939,21 @@ function renderRoutine(){
     [['gut','Gut'],['müde','Müde'],['schmerz','Schmerz']].map(([v,l])=>'<button data-action="rt-feel" data-v="'+v+'" class="'+(D.feel===v?'on':'')+'" style="flex:1">'+l+'</button>').join('')+'</div>'+
     '<input id="rtNote" placeholder="Notiz (optional), z. B. «Schulterblatt rechts steht bei Wall Slides ab»" value="'+esc(D.note)+'" style="margin-top:8px;width:100%">'+
     '<button class="btn primary block" style="margin-top:10px" data-action="rt-save">'+(D.done.length>=items.length?'Fertig':'Speichern ('+D.done.length+'/'+items.length+')')+'</button>'+
-    '<div class="row" style="margin-top:6px"><button class="btn sm" data-action="rt-later" style="flex:1">Später</button><button class="btn sm" data-action="rt-skip" style="flex:1">Heute auslassen</button></div></div>';
+    '<div class="row" style="margin-top:6px"><button class="btn sm" data-action="rt-later" style="flex:1">Später</button><button class="btn sm" data-action="rt-skip" style="flex:1">Heute auslassen</button></div>'+nativeRtSettings()+'</div>';
   el.innerHTML=h;
 }
 function exAnimId(id){ const b='img/ex/'+encodeURIComponent(id)+'/'; return '<div class="exanim"><img src="'+b+'0.jpg" alt=""><img class="b" src="'+b+'1.jpg" alt=""></div>'; }
+function nativeRtSettings(){
+  if(!NATIVE) return '';
+  let st='05:00', en='12:00', pop=true; try{ st=NATIVE.getStart(); en=NATIVE.getEnd(); pop=NATIVE.canPopup(); }catch(_){}
+  return '<div class="small muted" style="margin-top:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap">Popup beim Entsperren ab <input type="time" value="'+st+'" onchange="try{GTNative.setStart(this.value)}catch(e){}" style="width:auto;padding:4px 6px"> bis '+esc(en)+'</div>'+
+    (pop?'':'<div class="small" style="margin-top:6px;color:var(--warn)">Für das Popup fehlt «Über anderen Apps einblenden». <a href="#" onclick="try{GTNative.openPopupSettings()}catch(e){};return false">Erlauben</a></div>');
+}
 function saveRoutine(status){
   const D=S.rtDraft||{done:[]}, items=routineItems(), n=document.getElementById('rtNote'); if(n) D.note=n.value.trim();
   const st=status||(D.done.length>=items.length?'done':D.done.length?'partial':'open');
   const doc={date:today(), status:st, done:D.done, total:items.length, light:routineLight(), feel:D.feel||null, note:D.note||'', at:new Date().toISOString()};
-  S.routine={...(S.routine||{}), [today()]:doc}; S.rtOpen=false; S.rtDraft=null; renderRoutine(); softRender();
+  S.routine={...(S.routine||{}), [today()]:doc}; S.rtOpen=false; S.rtDraft=null; renderRoutine(); softRender(); nativeRt(st);
   if(S.db) dbWrite(()=>S.db.doc('routine/'+today()).set(doc)).then(ok=>ok&&toast(st==='skip'?'Heute ausgelassen':st==='done'?'Routine erledigt':'Gespeichert'));
 }
 function viewRoutineCard(){
@@ -1610,7 +1622,7 @@ document.addEventListener('click', ev=>{
     case 'rt-feel': { const D=S.rtDraft, n=document.getElementById('rtNote'); if(n) D.note=n.value; D.feel=D.feel===b.dataset.v?'':b.dataset.v; renderRoutine(); break; }
     case 'rt-save': saveRoutine(); break;
     case 'rt-skip': saveRoutine('skip'); break;
-    case 'rt-later': { try{ localStorage.setItem('gt-rt-later', String(Date.now())); }catch(_){} const D=S.rtDraft; if(D&&(D.done.length||D.feel)) saveRoutine(); else { S.rtOpen=false; S.rtDraft=null; renderRoutine(); } break; }
+    case 'rt-later': { try{ localStorage.setItem('gt-rt-later', String(Date.now())); }catch(_){} nativeRt('later'); const D=S.rtDraft; if(D&&(D.done.length||D.feel)) saveRoutine(); else { S.rtOpen=false; S.rtDraft=null; renderRoutine(); } break; }
     case 'ex-img': S.exImg = S.exImg===b.dataset.name ? null : b.dataset.name; render(); break;
     case 'technik': S.techDay=b.dataset.day; S.view='technik'; render(); window.scrollTo(0,0); break;
     case 'tech-back': S.view='training'; render(); window.scrollTo(0,0); break;
