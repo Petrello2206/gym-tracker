@@ -10,6 +10,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<script>if(/GymTrackerApp/.test(navigator.userAgent))document.documentElement.classList.add('dark');</script>
 <style>
 :root{
   --bg:#f6f6f4; --card:#ffffff; --text:#1d1d1b; --muted:#6b6b66; --line:#e3e2dc;
@@ -21,6 +22,10 @@
     --accent:#7aa5ff; --accent-soft:#1f2a40; --ok:#4cc27e; --ok-soft:#173326;
     --warn:#f0a94b; --warn-soft:#3a2a12; --danger:#ff7b6b; }
 }
+/* Android-App: immer dunkel */
+html.dark{ --bg:#141413; --card:#1f1f1d; --text:#f1f0ea; --muted:#a3a29b; --line:#33322f;
+  --accent:#7aa5ff; --accent-soft:#1f2a40; --ok:#4cc27e; --ok-soft:#173326;
+  --warn:#f0a94b; --warn-soft:#3a2a12; --danger:#ff7b6b; color-scheme:dark; }
 *{box-sizing:border-box}
 html,body{overflow-x:hidden}
 body{margin:0;background:var(--bg);color:var(--text);
@@ -346,7 +351,7 @@ async function init(){
 }
 
 /* Neue App-Version erkennen: beim Zurückkehren in die App prüfen und neu laden, wenn gerade nichts eingegeben wird */
-const APP_VERSION='65';
+const APP_VERSION='66';
 async function checkUpdate(){
   try{ const r=await fetch('version.json?'+Date.now(),{cache:'no-store'}); if(!r.ok) return; const v=(await r.json()).version;
     if(v && v!==APP_VERSION && !S.dirty && !S.saving && !$('#timer').classList.contains('show') && !S.nutAdd && !(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))) location.reload(); }catch(e){}
