@@ -353,7 +353,7 @@ async function init(){
 }
 
 /* Neue App-Version erkennen: beim Zurückkehren in die App prüfen und neu laden, wenn gerade nichts eingegeben wird */
-const APP_VERSION='67';
+const APP_VERSION='68';
 async function checkUpdate(){
   try{ const r=await fetch('version.json?'+Date.now(),{cache:'no-store'}); if(!r.ok) return; const v=(await r.json()).version;
     if(v && v!==APP_VERSION && !S.dirty && !S.saving && !$('#timer').classList.contains('show') && !S.nutAdd && !(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))) location.reload(); }catch(e){}
@@ -1294,6 +1294,13 @@ function viewAdaptive(c){
   return h;
 }
 function confirmTwice(b,txt){ if(b.dataset.armed){ return true; } b.dataset.armed='1'; const old=b.textContent; b.textContent=txt; setTimeout(()=>{ delete b.dataset.armed; b.textContent=old; },3000); return false; }
+/* Einrichtungslink (…/gym-tracker/#setup=…&t=…) direkt ins URL-Feld einfügen können – auch mit «\#» / «\&» aus Google Drive */
+function parseSetup(url,token){
+  let u=url.trim().replace(/\\([#&_])/g,'$1');
+  const i=u.indexOf('setup=');
+  if(i>=0){ const q=new URLSearchParams(u.slice(u.lastIndexOf('#',i)+1)); return [q.get('setup')||'', (q.get('t')||token||'').trim()]; }
+  return [u, token.trim()];
+}
 function viewSync(){
   const cfg=GT.config(), st=GT.status;
   let h='<div class="sec">Daten & Synchronisation</div><div class="card">';
@@ -1303,8 +1310,8 @@ function viewSync(){
       (st.error?'<div class="small" style="color:var(--warn);margin-top:4px">'+esc(st.error)+'</div>':'')+
       '<div class="grid2" style="margin-top:10px"><button class="btn" data-action="sync-now">Jetzt abgleichen</button><button class="btn" data-action="sync-off">Trennen</button></div>';
   } else {
-    h+='<b>Nur auf diesem Gerät gespeichert</b><div class="small muted" style="margin-top:4px">Verbinde die App mit deinem Google-Skript, damit alles in Google Drive gesichert wird. Am einfachsten über den Einrichtungslink (Datei EINRICHTUNGSLINK.txt in deinem Drive-Ordner).</div>'+
-      '<form id="syncForm" style="margin-top:10px"><div class="field"><label>Web-App-URL des Skripts</label><input name="url" placeholder="https://script.google.com/macros/s/…/exec"></div><div class="field"><label>Schlüssel</label><input name="token" autocomplete="off"></div><button class="btn primary block">Verbinden</button></form>';
+    h+='<b>Nur auf diesem Gerät gespeichert</b><div class="small muted" style="margin-top:4px">Verbinde die App mit deinem Google-Skript, damit alles in Google Drive gesichert wird. Am einfachsten: den ganzen Link aus der Datei «EINRICHTUNGSLINK (richtig).txt» in deinem Drive-Ordner «Gym Tracker Backup» kopieren und unten ins erste Feld einfügen.</div>'+
+      '<form id="syncForm" style="margin-top:10px"><div class="field"><label>Einrichtungslink oder Web-App-URL</label><input name="url" autocomplete="off" placeholder="Ganzen Einrichtungslink hier einfügen"></div><div class="field"><label>Schlüssel (nur ohne Einrichtungslink nötig)</label><input name="token" autocomplete="off"></div><button class="btn primary block">Verbinden</button></form>';
   }
   h+='<div class="grid2" style="margin-top:10px"><button class="btn" data-action="export">Daten exportieren</button><label class="btn" style="cursor:pointer">Backup importieren<input type="file" accept="application/json,.json" data-action="import" style="display:none"></label></div></div>';
   return h;
@@ -1717,7 +1724,7 @@ document.addEventListener('submit', ev=>{
     dbWrite(()=>S.db.doc('cardio/'+id).set(d)).then(()=>{ toast('Gespeichert'); ev.target.reset(); }); }
   if(ev.target.id==='cardioCfgForm'){ ev.preventDefault(); const f=new FormData(ev.target), c={}; ['sessions','startMin','maxMin','step','painMax'].forEach(k=>{ const v=num(f.get(k)); if(v!=null) c[k]=v; }); c.note=String(f.get('note')||'').trim();
     dbWrite(()=>S.db.doc('settings/cardio').set(c)).then(()=>toast('Vorgaben gespeichert')); }
-  if(ev.target.id==='syncForm'){ ev.preventDefault(); const f=new FormData(ev.target); GT.connect(String(f.get('url')||''),String(f.get('token')||'')).then(()=>{ toast('Verbunden'); render(); }).catch(e=>toast('Verbindung fehlgeschlagen: '+(e.message||e))); }
+  if(ev.target.id==='syncForm'){ ev.preventDefault(); const f=new FormData(ev.target); const [su,st]=parseSetup(String(f.get('url')||''),String(f.get('token')||'')); GT.connect(su,st).then(()=>{ toast('Verbunden'); render(); }).catch(e=>toast('Verbindung fehlgeschlagen: '+(e.message||e))); }
   if(ev.target.id==='cycleForm'){ ev.preventDefault(); const v=new FormData(ev.target).get('start'); if(v&&S.db){ const st=mondayOf(String(v)); S.settings.cycleStart=st; render(); dbWrite(()=>S.db.doc('settings/app').set({...S.settings, cycleStart:st})).then(ok=>ok&&toast('Zyklus startet am '+fmtDate(st))); } }
 });
 let swX=null;
