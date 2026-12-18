@@ -1,5 +1,5 @@
 {
- "version": 18,
+ "version": 19,
  "updated": "2026-12-15",
  "note": "Trainingspläne und Technik-Hinweise. Bei jeder Änderung version um 1 erhöhen – die App übernimmt die neue Version beim nächsten Start.",
  "plans": {
@@ -763,7 +763,7 @@
        "reps": "10–12",
        "rest": 90,
        "rir": "0–1",
-       "sets": 3,
+       "sets": 2,
        "ss": null,
        "home": {
         "name": "Kurzhantel-Rudern einarmig",
@@ -774,6 +774,26 @@
         "note": "Hand auf der Bank, beide Füsse am Boden (nicht auf der Bank knien); Ellbogen Richtung Hüfte",
         "maxKg": 22.5,
         "rest": 90
+       }
+      },
+      {
+       "label": "7",
+       "name": "Kabel-Crunch stehend",
+       "note": "Stehend statt kniend (Knie!): Rücken zum Turm, Seil oben, Hände neben dem Kopf; Rumpf einrollen – Rippen zum Becken, nicht aus der Hüfte beugen. 2 s zurück in die Streckung",
+       "sets": 2,
+       "reps": "10–15",
+       "repMin": 10,
+       "repMax": 15,
+       "rir": "1–2",
+       "rest": 120,
+       "ss": null,
+       "home": {
+        "name": "Crunch mit Band",
+        "note": "Band oben verankert, stehend Rumpf einrollen",
+        "unit": "band",
+        "reps": "15–25",
+        "repMin": 15,
+        "repMax": 25
        }
       }
      ],
@@ -1178,6 +1198,26 @@
         "rir": "0–1",
         "note": "Flachbank, volle Dehnung",
         "maxKg": 22.5
+       }
+      },
+      {
+       "label": "6",
+       "name": "Kabel-Crunch stehend",
+       "note": "Stehend statt kniend (Knie!): Rücken zum Turm, Seil oben, Hände neben dem Kopf; Rumpf einrollen – Rippen zum Becken, nicht aus der Hüfte beugen. 2 s zurück in die Streckung",
+       "sets": 2,
+       "reps": "10–15",
+       "repMin": 10,
+       "repMax": 15,
+       "rir": "1–2",
+       "rest": 120,
+       "ss": null,
+       "home": {
+        "name": "Crunch mit Band",
+        "note": "Band oben verankert, stehend Rumpf einrollen",
+        "unit": "band",
+        "reps": "15–25",
+        "repMin": 15,
+        "repMax": 25
        }
       }
      ],
@@ -3060,6 +3100,31 @@
    "q": "single leg seated leg curl",
    "img": "Seated_Leg_Curl",
    "k": "Gleiches Gewicht für beide Seiten, nach dem schwächeren rechten Bein; keine Drehung im Knie, Fuss gerade halten."
+  },
+  "Kabel-Crunch stehend": {
+   "f": [
+    "Seil an der oberen Rolle, Rücken zum Turm",
+    "Hände neben dem Kopf, Hüfte bleibt fest",
+    "Rumpf einrollen: Rippen Richtung Becken, oben 1 s anspannen",
+    "2 s zurück, Bauch bleibt unter Spannung"
+   ],
+   "x": [
+    "Aus der Hüfte beugen statt Rumpf einrollen",
+    "Mit den Armen ziehen"
+   ],
+   "q": "standing cable crunch richtige Ausführung",
+   "img": "Standing_Rope_Crunch"
+  },
+  "Crunch mit Band": {
+   "f": [
+    "Band oben verankert",
+    "Stehend Rumpf einrollen"
+   ],
+   "x": [
+    "Aus der Hüfte beugen"
+   ],
+   "q": "standing band crunch",
+   "img": "Standing_Rope_Crunch"
   }
  }
 }
