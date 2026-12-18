@@ -32,3 +32,5 @@ Stand: 2026-12-15 (Beinbeuger einbeinig, Arme-&-Schulter-Tage gekürzt). Diese D
 - Im r-nold Studio gibt es keine Seitheben-Maschine (15.12.2026) → Arme & Schulter B: Seitheben Kurzhantel (sitzend) 4×12–20, in Block 2 Kabel einarmig.
 
 - Trainingsdauer: Arme & Schulter B dauerte mit Beinblock am 15.12.2026 ~115 min; Nutzer will ~40 min kürzer. Umgesetzt an as-a/as-b: Jefferson Curl 2 Sätze, Seitheben Kurzhantel 3 Sätze, Shrugs 2 Sätze, Pausen bei Isolation/Beinblock/Supersätzen 60 s. Ziel ~70–75 min.
+
+- 18.12.2026 (Wunsch des Nutzers): Training NICHT weiter kürzen. Pausen wieder 2:00 (einarmig/einbeinig 1:30, Supersätze 1:30 nach dem Paar), Jefferson Curl wieder 3 Sätze. «Training um 40 min kürzen» war gemeint als Ziel ~60 min, nicht als Kürzung um 40 min – Zeitwünsche bei Unklarheit nicht durch Satz-/Pausenkürzungen umsetzen, sondern nachfragen.
