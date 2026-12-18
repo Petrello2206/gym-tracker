@@ -1,6 +1,6 @@
 {
- "version": 20,
- "updated": "2026-12-15",
+ "version": 21,
+ "updated": "2026-12-18",
  "note": "Trainingspläne und Technik-Hinweise. Bei jeder Änderung version um 1 erhöhen – die App übernimmt die neue Version beim nächsten Start.",
  "plans": {
   "pushpull": {
@@ -735,7 +735,7 @@
        "reps": "10–15",
        "rest": 120,
        "rir": "0–1",
-       "sets": 3,
+       "sets": 2,
        "ss": null,
        "home": {
         "name": "Kurzhantel-Fliegende",
