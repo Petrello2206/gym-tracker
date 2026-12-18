@@ -1,5 +1,5 @@
 {
- "version": 19,
+ "version": 20,
  "updated": "2026-12-15",
  "note": "Trainingspläne und Technik-Hinweise. Bei jeder Änderung version um 1 erhöhen – die App übernimmt die neue Version beim nächsten Start.",
  "plans": {
@@ -10,8 +10,7 @@
    "notes": [
     "Aufwärmen 5–8 min Armergometer + 2 leichte Aufwärmsätze der ersten Übung.",
     "Doppelte Progression: alle Sätze am oberen Wdh.-Ende mit Ziel-RIR → nächstes Mal +1 Gewichtsstufe.",
-    "RIR = Wiederholungen in Reserve. Alle 6–8 Wochen eine leichtere Woche (Deload).",
-    "Knie: Beine dürfen abstützen; nicht springen, nicht knien, keine Drehung im Knie."
+    "RIR = Wiederholungen in Reserve. Alle 6–8 Wochen eine leichtere Woche (Deload)."
    ],
    "days": [
     {
@@ -104,14 +103,14 @@
       },
       {
        "label": "7",
-       "name": "Kabel-Crunch stehend",
+       "name": "Kabel-Crunch",
        "sets": 3,
        "reps": "10–15",
        "repMin": 10,
        "repMax": 15,
        "rir": "0–1",
        "rest": 120,
-       "note": "Rolle oben, Seil; stehend (nicht knien)",
+       "note": "Kniend auf einer Matte vor dem Turm, Seil an der oberen Rolle, Hände neben dem Kopf; Hüfte bleibt fest, Rumpf einrollen – Ellbogen Richtung Oberschenkel, Rippen zum Becken. 2 s zurück in die Streckung",
        "ss": null
       }
      ]
@@ -213,7 +212,7 @@
        "repMax": 12,
        "rir": "1",
        "rest": 120,
-       "note": "Füsse ruhig, keine Drehung im Knie",
+       "note": "Füsse ruhig",
        "ss": null
       },
       {
@@ -275,7 +274,7 @@
         "repMin": 10,
         "repMax": 15,
         "rir": "2–3",
-        "note": "Beinblock · Supersatz · auf die Bank absitzen (Knie ca. 90°), Kurzhantel vor der Brust, Knie über den Zehen, keine Drehung. Nur wenn das Knie stabil ist – sonst weglassen",
+        "note": "Beinblock · Supersatz · auf die Bank absitzen (so tief wie sauber möglich), Kurzhantel vor der Brust, Knie über den Zehen, keine Drehung.",
         "maxKg": 22.5
        }
       },
@@ -491,14 +490,14 @@
       },
       {
        "label": "6",
-       "name": "Kabel-Crunch stehend",
+       "name": "Kabel-Crunch",
        "sets": 3,
        "reps": "10–15",
        "repMin": 10,
        "repMax": 15,
        "rir": "0–1",
        "rest": 120,
-       "note": "Rolle oben, Seil; stehend (nicht knien)",
+       "note": "Kniend auf einer Matte vor dem Turm, Seil an der oberen Rolle, Hände neben dem Kopf; Hüfte bleibt fest, Rumpf einrollen – Ellbogen Richtung Oberschenkel, Rippen zum Becken. 2 s zurück in die Streckung",
        "ss": null
       },
       {
@@ -560,7 +559,7 @@
         "repMin": 10,
         "repMax": 15,
         "rir": "2–3",
-        "note": "Beinblock · Supersatz · auf die Bank absitzen (Knie ca. 90°), Kurzhantel vor der Brust, Knie über den Zehen, keine Drehung. Nur wenn das Knie stabil ist – sonst weglassen",
+        "note": "Beinblock · Supersatz · auf die Bank absitzen (so tief wie sauber möglich), Kurzhantel vor der Brust, Knie über den Zehen, keine Drehung.",
         "maxKg": 22.5
        }
       },
@@ -619,7 +618,6 @@
     "Aufwärmen 5–8 min Armergometer + 2 leichte Aufwärmsätze der ersten Übung.",
     "Doppelte Progression: alle Sätze am oberen Wdh.-Ende mit Ziel-RIR → nächstes Mal +1 Gewichtsstufe.",
     "RIR = Wiederholungen in Reserve (2 = du hättest noch 2 geschafft).",
-    "Knie: Beine dürfen abstützen; nicht springen, nicht knien, keine Drehung im Knie.",
     "Supersätze (a/b) an derselben Einzelrolle: gleiche Höhe, gleicher Griff, im Wechsel.",
     "16-Wochen-Zyklus: Woche 7 und 14 sind Deload-Wochen (halbe Sätze, die App passt das automatisch an). Ab Woche 8 sind 5 Isolationsübungen getauscht, die Hauptübungen bleiben.",
     "Beinblock an den Arme-&-Schulter-Tagen; Sonntag ist fester Ruhetag (kein Kraft, kein Velo)."
@@ -771,15 +769,15 @@
         "repMin": 10,
         "repMax": 12,
         "rir": "0–1",
-        "note": "Hand auf der Bank, beide Füsse am Boden (nicht auf der Bank knien); Ellbogen Richtung Hüfte",
+        "note": "Knie und Hand auf der Bank abstützen; Ellbogen Richtung Hüfte",
         "maxKg": 22.5,
         "rest": 90
        }
       },
       {
        "label": "7",
-       "name": "Kabel-Crunch stehend",
-       "note": "Stehend statt kniend (Knie!): Rücken zum Turm, Seil oben, Hände neben dem Kopf; Rumpf einrollen – Rippen zum Becken, nicht aus der Hüfte beugen. 2 s zurück in die Streckung",
+       "name": "Kabel-Crunch",
+       "note": "Kniend auf einer Matte vor dem Turm, Seil an der oberen Rolle, Hände neben dem Kopf; Hüfte bleibt fest, Rumpf einrollen – Ellbogen Richtung Oberschenkel, Rippen zum Becken. 2 s zurück in die Streckung",
        "sets": 2,
        "reps": "10–15",
        "repMin": 10,
@@ -1031,7 +1029,7 @@
         "repMin": 10,
         "repMax": 15,
         "rir": "2–3",
-        "note": "Beinblock · Supersatz · auf die Bank absitzen (Knie ca. 90°), Kurzhantel vor der Brust, Knie über den Zehen, keine Drehung. Nur wenn das Knie stabil ist – sonst weglassen",
+        "note": "Beinblock · Supersatz · auf die Bank absitzen (so tief wie sauber möglich), Kurzhantel vor der Brust, Knie über den Zehen, keine Drehung.",
         "maxKg": 22.5
        }
       },
@@ -1202,8 +1200,8 @@
       },
       {
        "label": "6",
-       "name": "Kabel-Crunch stehend",
-       "note": "Stehend statt kniend (Knie!): Rücken zum Turm, Seil oben, Hände neben dem Kopf; Rumpf einrollen – Rippen zum Becken, nicht aus der Hüfte beugen. 2 s zurück in die Streckung",
+       "name": "Kabel-Crunch",
+       "note": "Kniend auf einer Matte vor dem Turm, Seil an der oberen Rolle, Hände neben dem Kopf; Hüfte bleibt fest, Rumpf einrollen – Ellbogen Richtung Oberschenkel, Rippen zum Becken. 2 s zurück in die Streckung",
        "sets": 2,
        "reps": "10–15",
        "repMin": 10,
@@ -1428,7 +1426,7 @@
         "repMin": 10,
         "repMax": 15,
         "rir": "2–3",
-        "note": "Beinblock · Supersatz · auf die Bank absitzen (Knie ca. 90°), Kurzhantel vor der Brust, Knie über den Zehen, keine Drehung. Nur wenn das Knie stabil ist – sonst weglassen",
+        "note": "Beinblock · Supersatz · auf die Bank absitzen (so tief wie sauber möglich), Kurzhantel vor der Brust, Knie über den Zehen, keine Drehung.",
         "maxKg": 22.5
        }
       },
@@ -1493,8 +1491,7 @@
     "Urlaub 1.–18.1.: Loop-Bänder mit Türanker und Minibands. Bänder von leicht (1) bis schwer (5) nummerieren.",
     "Sätze bis nahe ans Muskelversagen (RIR 0–2) – mit Bändern zählt die Anstrengung, nicht die Last.",
     "Mehr als das obere Wdh.-Ende? Stärkeres Band, weiter vom Anker weg, 3 s ablassen oder 1–2 s Pause in der Endposition.",
-    "Woche: A · B · Pause · AMRAP · C · Pause · Pause. Kein Velo im Urlaub – das AMRAP übernimmt den Kreislauf-Teil.",
-    "Knie: nicht knien, keine Ausfallschritte, keine Drehung im Knie; leichtes Hüpfen ist ok."
+    "Woche: A · B · Pause · AMRAP · C · Pause · Pause. Kein Velo im Urlaub – das AMRAP übernimmt den Kreislauf-Teil."
    ],
    "days": [
     {
@@ -1525,7 +1522,7 @@
        "rir": "0–2",
        "rest": 60,
        "ss": "1",
-       "note": "Band hinter dir auf Brusthöhe verankert, Schrittstellung ohne Ausfallschritt, Ellbogen ca. 45°",
+       "note": "Band hinter dir auf Brusthöhe verankert, Schrittstellung, Ellbogen ca. 45°",
        "unit": "band",
        "bandMax": 5
       },
@@ -1553,7 +1550,7 @@
        "rir": "0–2",
        "rest": 60,
        "ss": "2",
-       "note": "Band über den oberen Rücken, Enden unter den Händen; auf den Fussballen, nicht knien. 0 = ohne Band",
+       "note": "Band über den oberen Rücken, Enden unter den Händen; auf den Fussballen (kniend leichter). 0 = ohne Band",
        "unit": "band",
        "bandMax": 5
       },
@@ -2011,7 +2008,7 @@
    "x": [
     "Oberkörper mitdrehen"
    ],
-   "k": "Stabil auf beiden Beinen stehen, Knie locker (nicht durchgedrückt), keine Drehung im Knie.",
+   "k": "Stabil auf beiden Beinen stehen, Knie locker (nicht durchgedrückt).",
    "q": "single arm cable fly form",
    "img": "Single-Arm_Cable_Crossover"
   },
@@ -2073,7 +2070,7 @@
    "x": [
     "Rumpf mitdrehen"
    ],
-   "k": "Stabil auf beiden Beinen stehen, Knie locker (nicht durchgedrückt), keine Drehung im Knie.",
+   "k": "Stabil auf beiden Beinen stehen, Knie locker (nicht durchgedrückt).",
    "q": "single arm cable row form",
    "img": "Seated_One-arm_Cable_Pulley_Rows"
   },
@@ -2124,7 +2121,7 @@
     "Schwung aus dem Oberkörper",
     "Schultern hochziehen"
    ],
-   "k": "Stabil auf beiden Beinen stehen, Knie locker (nicht durchgedrückt), keine Drehung im Knie.",
+   "k": "Stabil auf beiden Beinen stehen, Knie locker (nicht durchgedrückt).",
    "q": "behind the back cable lateral raise",
    "img": "Cable_Seated_Lateral_Raise",
    "imgSim": true
@@ -2148,7 +2145,7 @@
    "x": [
     "Zu schwer – Rumpf lehnt zurück"
    ],
-   "k": "Stabil auf beiden Beinen stehen, Knie locker (nicht durchgedrückt), keine Drehung im Knie.",
+   "k": "Stabil auf beiden Beinen stehen, Knie locker (nicht durchgedrückt).",
    "q": "face pull rope form",
    "img": "Face_Pull"
   },
@@ -2172,7 +2169,7 @@
    "x": [
     "Oberkörper dreht mit"
    ],
-   "k": "Stabil auf beiden Beinen stehen, Knie locker (nicht durchgedrückt), keine Drehung im Knie.",
+   "k": "Stabil auf beiden Beinen stehen, Knie locker (nicht durchgedrückt).",
    "q": "single arm cable reverse fly",
    "img": "Cable_Rear_Delt_Fly",
    "imgSim": true
@@ -2186,7 +2183,7 @@
     "Schultern kreisen",
     "Kopf nach vorne schieben"
    ],
-   "k": "Stabil auf beiden Beinen stehen, Knie locker (nicht durchgedrückt), keine Drehung im Knie.",
+   "k": "Stabil auf beiden Beinen stehen, Knie locker (nicht durchgedrückt).",
    "q": "smith machine shrug form",
    "img": "Barbell_Shrug",
    "imgSim": true
@@ -2200,7 +2197,7 @@
    "x": [
     "Ellbogen wandert nach vorne"
    ],
-   "k": "Stabil auf beiden Beinen stehen, Knie locker (nicht durchgedrückt), keine Drehung im Knie.",
+   "k": "Stabil auf beiden Beinen stehen, Knie locker (nicht durchgedrückt).",
    "q": "bayesian cable curl form"
   },
   "Bizepscurls Kabel (Stange)": {
@@ -2211,7 +2208,7 @@
    "x": [
     "Schwung aus dem Rücken"
    ],
-   "k": "Stabil auf beiden Beinen stehen, Knie locker (nicht durchgedrückt), keine Drehung im Knie.",
+   "k": "Stabil auf beiden Beinen stehen, Knie locker (nicht durchgedrückt).",
    "q": "cable bar curl form",
    "img": "Standing_Biceps_Cable_Curl"
   },
@@ -2223,7 +2220,7 @@
    "x": [
     "Ellbogen nach vorne"
    ],
-   "k": "Stabil auf beiden Beinen stehen, Knie locker (nicht durchgedrückt), keine Drehung im Knie.",
+   "k": "Stabil auf beiden Beinen stehen, Knie locker (nicht durchgedrückt).",
    "q": "cable rope hammer curl",
    "img": "Cable_Hammer_Curls_-_Rope_Attachment"
   },
@@ -2236,7 +2233,7 @@
    "x": [
     "Ellbogen gehen weit auseinander"
    ],
-   "k": "Stabil auf beiden Beinen stehen, Knie locker (nicht durchgedrückt), keine Drehung im Knie.",
+   "k": "Stabil auf beiden Beinen stehen, Knie locker (nicht durchgedrückt).",
    "q": "overhead cable triceps extension rope",
    "img": "Cable_Rope_Overhead_Triceps_Extension"
   },
@@ -2248,7 +2245,7 @@
    "x": [
     "Oberkörper drückt mit"
    ],
-   "k": "Stabil auf beiden Beinen stehen, Knie locker (nicht durchgedrückt), keine Drehung im Knie.",
+   "k": "Stabil auf beiden Beinen stehen, Knie locker (nicht durchgedrückt).",
    "q": "triceps rope pushdown form",
    "img": "Triceps_Pushdown"
   },
@@ -2381,7 +2378,7 @@
     "Rundrücken",
     "Hochreissen mit Schwung"
    ],
-   "k": "Stange mit geradem Rücken und leicht gebeugten Knien aufnehmen; keine Drehung im Knie, moderates Gewicht.",
+   "k": "Stange mit geradem Rücken und leicht gebeugten Knien aufnehmen; moderates Gewicht.",
    "q": "barbell row form",
    "img": "Bent_Over_Barbell_Row"
   },
@@ -2405,7 +2402,7 @@
     "Schwung",
     "Schultern hochziehen"
    ],
-   "k": "Stehend: Stabil auf beiden Beinen stehen, Knie locker (nicht durchgedrückt), keine Drehung im Knie.",
+   "k": "Stehend: Stabil auf beiden Beinen stehen, Knie locker (nicht durchgedrückt).",
    "q": "dumbbell lateral raise form",
    "img": "Side_Lateral_Raise"
   },
@@ -2417,7 +2414,7 @@
    "x": [
     "Ellbogen wandert nach vorne"
    ],
-   "k": "Stabil auf beiden Beinen stehen, Knie locker (nicht durchgedrückt), keine Drehung im Knie.",
+   "k": "Stabil auf beiden Beinen stehen, Knie locker (nicht durchgedrückt).",
    "q": "band bayesian curl"
   },
   "Band-Face-Pulls": {
@@ -2428,7 +2425,7 @@
    "x": [
     "Rumpf lehnt zurück"
    ],
-   "k": "Stabil auf beiden Beinen stehen, Knie locker (nicht durchgedrückt), keine Drehung im Knie.",
+   "k": "Stabil auf beiden Beinen stehen, Knie locker (nicht durchgedrückt).",
    "q": "resistance band face pull"
   },
   "Kurzhantel-Überkopf-Trizepsstrecken": {
@@ -2462,7 +2459,7 @@
    "x": [
     "Schwung aus dem Rücken"
    ],
-   "k": "Stange mit geradem Rücken aufnehmen. Stabil auf beiden Beinen stehen, Knie locker (nicht durchgedrückt), keine Drehung im Knie.",
+   "k": "Stange mit geradem Rücken aufnehmen. Stabil auf beiden Beinen stehen, Knie locker (nicht durchgedrückt).",
    "q": "barbell curl form",
    "img": "Barbell_Curl"
   },
@@ -2473,7 +2470,7 @@
    "x": [
     "Schultern kreisen"
    ],
-   "k": "Stabil auf beiden Beinen stehen, Knie locker (nicht durchgedrückt), keine Drehung im Knie.",
+   "k": "Stabil auf beiden Beinen stehen, Knie locker (nicht durchgedrückt).",
    "q": "dumbbell shrug form",
    "img": "Dumbbell_Shrug"
   },
@@ -2485,7 +2482,7 @@
    "x": [
     "Schwung"
    ],
-   "k": "Stabil auf beiden Beinen stehen, Knie locker (nicht durchgedrückt), keine Drehung im Knie.",
+   "k": "Stabil auf beiden Beinen stehen, Knie locker (nicht durchgedrückt).",
    "q": "dumbbell hammer curl form",
    "img": "Hammer_Curls"
   },
@@ -2497,7 +2494,7 @@
    "x": [
     "Ellbogen gehen auseinander"
    ],
-   "k": "Stabil auf beiden Beinen stehen, Knie locker (nicht durchgedrückt), keine Drehung im Knie.",
+   "k": "Stabil auf beiden Beinen stehen, Knie locker (nicht durchgedrückt).",
    "q": "band overhead triceps extension"
   },
   "Band-Trizepsdrücken": {
@@ -2508,7 +2505,7 @@
    "x": [
     "Oberkörper drückt mit"
    ],
-   "k": "Stabil auf beiden Beinen stehen, Knie locker (nicht durchgedrückt), keine Drehung im Knie.",
+   "k": "Stabil auf beiden Beinen stehen, Knie locker (nicht durchgedrückt).",
    "q": "band triceps pushdown"
   },
   "Klimmzüge breit": {
@@ -2549,7 +2546,7 @@
     "Rundrücken",
     "Schwung aus der Hüfte"
    ],
-   "k": "Stange mit geradem Rücken und leicht gebeugten Knien aufnehmen; keine Drehung im Knie.",
+   "k": "Stange mit geradem Rücken und leicht gebeugten Knien aufnehmen.",
    "q": "underhand barbell row form",
    "img": "Reverse_Grip_Bent-Over_Rows"
   },
@@ -2562,7 +2559,7 @@
     "Schwung aus dem Rücken",
     "Ellbogen wandern nach vorne"
    ],
-   "k": "Stabil auf beiden Beinen stehen, Knie locker (nicht durchgedrückt), keine Drehung im Knie.",
+   "k": "Stabil auf beiden Beinen stehen, Knie locker (nicht durchgedrückt).",
    "q": "dumbbell biceps curl form",
    "img": "Dumbbell_Bicep_Curl"
   },
@@ -2622,7 +2619,7 @@
    "f": [
     "Rücken und Becken fest am Polster",
     "Füsse schulterbreit, eher mittig-hoch auf der Platte",
-    "Knie zeigen Richtung Zehen, nur bis ca. 90° beugen",
+    "Knie zeigen Richtung Zehen, volle Bewegung",
     "Oben nicht ganz durchdrücken"
    ],
    "x": [
@@ -2710,7 +2707,7 @@
    "x": [
     "Wippen mit Schwung"
    ],
-   "k": "Stabil stehen, keine Drehung im Knie.",
+   "k": "Stabil stehen.",
    "q": "smith machine calf raise form",
    "img": "Smith_Machine_Calf_Raise"
   },
@@ -2795,7 +2792,7 @@
    ],
    "x": [
     "Durchhängen",
-    "Auf den Knien (Knie!)"
+    "Auf den Knien, obwohl es zu leicht ist"
    ],
    "q": "banded push up",
    "img": "Pushups"
@@ -3099,21 +3096,7 @@
    ],
    "q": "single leg seated leg curl",
    "img": "Seated_Leg_Curl",
-   "k": "Gleiches Gewicht für beide Seiten, nach dem schwächeren rechten Bein; keine Drehung im Knie, Fuss gerade halten."
-  },
-  "Kabel-Crunch stehend": {
-   "f": [
-    "Seil an der oberen Rolle, Rücken zum Turm",
-    "Hände neben dem Kopf, Hüfte bleibt fest",
-    "Rumpf einrollen: Rippen Richtung Becken, oben 1 s anspannen",
-    "2 s zurück, Bauch bleibt unter Spannung"
-   ],
-   "x": [
-    "Aus der Hüfte beugen statt Rumpf einrollen",
-    "Mit den Armen ziehen"
-   ],
-   "q": "standing cable crunch richtige Ausführung",
-   "img": "Standing_Rope_Crunch"
+   "k": "Gleiches Gewicht für beide Seiten, nach dem schwächeren rechten Bein; Fuss gerade halten."
   },
   "Crunch mit Band": {
    "f": [
@@ -3125,6 +3108,20 @@
    ],
    "q": "standing band crunch",
    "img": "Standing_Rope_Crunch"
+  },
+  "Kabel-Crunch": {
+   "f": [
+    "Kniend vor dem Turm, Seil an der oberen Rolle",
+    "Hände neben dem Kopf, Hüfte bleibt fest",
+    "Rumpf einrollen: Ellbogen Richtung Oberschenkel, Rippen zum Becken, unten 1 s anspannen",
+    "2 s zurück, Bauch bleibt unter Spannung"
+   ],
+   "x": [
+    "Aus der Hüfte nach vorne kippen statt Rumpf einrollen",
+    "Mit den Armen ziehen"
+   ],
+   "q": "cable crunch richtige Ausführung",
+   "img": "Cable_Crunch"
   }
  }
 }
