@@ -100,10 +100,11 @@ table.sets td.n{width:28px;color:var(--muted);font-size:14px}
 .chk{width:46px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:20px}
 tr.done .chk{background:var(--ok);border-color:var(--ok);color:#fff}
 tr.done .in{background:var(--ok-soft);border-color:transparent}
-.timer{position:fixed;left:12px;right:12px;bottom:74px;z-index:30;max-width:616px;margin:0 auto;
+.timer{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:30;max-width:616px;margin:0 auto;
   background:var(--text);color:var(--bg);border-radius:16px;padding:10px 14px;display:none;align-items:center;gap:10px;
   box-shadow:0 6px 20px rgba(0,0,0,.25)}
 .timer.show{display:flex}
+body:has(#timer.show){padding-top:72px} /* Platz für den Pausen-Timer oben */
 .timer .t{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;min-width:74px}
 .timer .lbl{font-size:13px;opacity:.8;flex:1}
 .timer button{border:0;border-radius:10px;padding:8px 10px;background:rgba(127,127,127,.3);color:inherit;cursor:pointer;font-weight:600}
@@ -370,7 +371,7 @@ async function init(){
 }
 
 /* Neue App-Version erkennen: beim Zurückkehren in die App prüfen und neu laden, wenn gerade nichts eingegeben wird */
-const APP_VERSION='72';
+const APP_VERSION='73';
 async function checkUpdate(){
   try{ const r=await fetch('version.json?'+Date.now(),{cache:'no-store'}); if(!r.ok) return; const v=(await r.json()).version;
     if(v && v!==APP_VERSION && !S.dirty && !S.saving && !$('#timer').classList.contains('show') && !S.nutAdd && !(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))) location.reload(); }catch(e){}
