@@ -1,6 +1,6 @@
 {
- "version": 21,
- "updated": "2026-12-18",
+ "version": 22,
+ "updated": "2026-12-20",
  "note": "Trainingspläne und Technik-Hinweise. Bei jeder Änderung version um 1 erhöhen – die App übernimmt die neue Version beim nächsten Start.",
  "plans": {
   "pushpull": {
@@ -667,7 +667,7 @@
        "reps": "6–10",
        "rest": 120,
        "rir": "1–2",
-       "sets": 4,
+       "sets": 3,
        "ss": null,
        "home": {
         "name": "Klimmzüge breit",
@@ -1123,7 +1123,7 @@
        "reps": "8–12",
        "rest": 120,
        "rir": "1–2",
-       "sets": 4,
+       "sets": 3,
        "ss": null,
        "home": {
         "name": "Klimmzüge eng (Untergriff/Neutral)",

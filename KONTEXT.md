@@ -1,6 +1,6 @@
 # Gym Tracker – Hintergrund für automatische Auswertungen
 
-Stand: 2026-12-18 (Butterfly B&R A 2 Sätze, Umfang B&R A bestätigt). Diese Datei ist die verbindliche Quelle für Hintergrund und Einschränkungen. Bei Widerspruch zu älteren Angaben (auch in Aufgaben-Texten) gilt diese Datei.
+Stand: 2026-12-20 (Regel 3. Übung nach Serratus/Jefferson Curl: 3 Sätze). Diese Datei ist die verbindliche Quelle für Hintergrund und Einschränkungen. Bei Widerspruch zu älteren Angaben (auch in Aufgaben-Texten) gilt diese Datei.
 
 ## Ziel und Training
 - Muskelaufbau mit Schwerpunkt Oberkörper, 4×/Woche ~60–70 min: Brust&Rücken A/B (mit Beinblock), Arme&Schulter A/B. Maschinen/Kabel im r-nold fitness Embrach.
@@ -36,3 +36,4 @@ Stand: 2026-12-18 (Butterfly B&R A 2 Sätze, Umfang B&R A bestätigt). Diese Dat
 - 18.12.2026 (Wunsch des Nutzers): Training NICHT weiter kürzen. Pausen wieder 2:00 (einarmig/einbeinig 1:30, Supersätze 1:30 nach dem Paar), Jefferson Curl wieder 3 Sätze. «Training um 40 min kürzen» war gemeint als Ziel ~60 min, nicht als Kürzung um 40 min – Zeitwünsche bei Unklarheit nicht durch Satz-/Pausenkürzungen umsetzen, sondern nachfragen.
 - 18.12.2026: Latzug einarmig (B&R A) 2 Sätze; neu Kabel-Crunch (kniend) 2×10–15 am Ende beider Brust-&-Rücken-Tage.
 - 18.12.2026: Brust & Rücken A mit Butterfly Maschine 2 Sätze (statt 3) so übernommen, wie trainiert. Laut Nutzer sind Satzanzahl und Dauer (~60 min) dieses Trainings «top» → so beibehalten.
+- 20.12.2026 (Regel des Nutzers): Ist die erste Übung eines Tages Serratus Punch (Aufwärmen) oder Jefferson Curl, hat die dritte Übung nur 3 Sätze statt 4. Umgesetzt: Latzug breit (B&R A) und Latzug eng/Neutralgriff (B&R B) je 3 Sätze. Bei künftigen Planänderungen beachten.
