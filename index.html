@@ -359,7 +359,7 @@ async function init(){
 }
 
 /* Neue App-Version erkennen: beim Zurückkehren in die App prüfen und neu laden, wenn gerade nichts eingegeben wird */
-const APP_VERSION='77';
+const APP_VERSION='78';
 async function checkUpdate(){
   try{ const r=await fetch('version.json?'+Date.now(),{cache:'no-store'}); if(!r.ok) return; const v=(await r.json()).version;
     if(v && v!==APP_VERSION && !S.dirty && !S.saving && !$('#timer').classList.contains('show') && !S.nutAdd && !(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))) location.reload(); }catch(e){}
@@ -443,11 +443,11 @@ async function saveActive(){
 /* Pläne mit Zeitraum (z. B. Urlaub): nur in diesem Zeitraum sichtbar und dann automatisch aktiv,
    ausser man wählt im Zeitraum bewusst einen anderen Plan */
 const inPeriod=(p,iso)=>!!(p&&p.period&&(iso||today())>=p.period.from&&(iso||today())<=p.period.to);
-function periodPlanId(iso){ const e=Object.entries(S.plans||{}).find(([,p])=>!p.hidden&&inPeriod(p,iso)); return e?e[0]:null; }
+function periodPlanId(iso){ const e=Object.entries(S.plans||{}).find(([,p])=>!p.hidden&&!p.extra&&inPeriod(p,iso)); return e?e[0]:null; }
 const noVeloOn=iso=>Object.values(S.plans||{}).some(p=>p.noVelo&&inPeriod(p,iso));
 function planList(){ return Object.entries(S.plans).filter(([,p])=>!p.hidden&&!p.extra&&(!p.period||inPeriod(p))).sort((a,b)=>(a[1].order||0)-(b[1].order||0)); }
 /* Extra-Workouts: jederzeit startbar, gehören nicht zum Wochenplan */
-function extraDays(){ return Object.values(S.plans||{}).filter(p=>p.extra&&!p.hidden).flatMap(p=>p.days||[]); }
+function extraDays(){ return Object.values(S.plans||{}).filter(p=>p.extra&&!p.hidden&&(!p.period||inPeriod(p))).flatMap(p=>p.days||[]); }
 function planIdForDay(dayId){ const cur=currentPlanId(), has=id=>S.plans[id]&&(S.plans[id].days||[]).some(d=>d.id===dayId);
   return has(cur)?cur:(Object.keys(S.plans).find(id=>S.plans[id].extra&&has(id))||cur); }
 function currentPlanId(){

@@ -1,5 +1,5 @@
 {
- "version": 23,
+ "version": 24,
  "updated": "2026-12-20",
  "note": "Trainingspläne und Technik-Hinweise. Bei jeder Änderung version um 1 erhöhen – die App übernimmt die neue Version beim nächsten Start.",
  "plans": {
@@ -2019,8 +2019,88 @@
        "note": "Ohne Pause: 12 Kettlebell-Swings → 10 Goblet Squats → 12 Pull-Aparts mit Band → 10 Bizeps-Curls mit Band → 10 Trizepsstrecken über Kopf mit der Kettlebell. Geschaffte Runden eintragen"
       }
      ]
+    },
+    {
+     "id": "kbl-1",
+     "name": "Beine kurz · Kettlebell & Band",
+     "exercises": [
+      {
+       "label": "1a",
+       "name": "Bulgarische Kniebeugen Kettlebell",
+       "sets": 3,
+       "reps": "8–15",
+       "repMin": 8,
+       "repMax": 15,
+       "rir": "1–2",
+       "rest": 60,
+       "ss": "1",
+       "note": "Vorher 4 min aufwärmen: 15 Kniebeugen, 10 Hüftbeugen (Good Mornings), 10 Ausfallschritte pro Seite. Wdh. pro Seite, hinterer Fuss auf Sofa oder Stuhl, 3 s ablassen",
+       "ssRest": 60,
+       "maxKg": 14
+      },
+      {
+       "label": "1b",
+       "name": "Einbeiniges Kreuzheben Kettlebell",
+       "sets": 3,
+       "reps": "8–15",
+       "repMin": 8,
+       "repMax": 15,
+       "rir": "1–2",
+       "rest": 60,
+       "ss": "1",
+       "note": "Wdh. pro Seite. Hüfte nach hinten schieben, Rücken gerade, 3 s ablassen. Bei Bedarf an der Wand festhalten",
+       "ssRest": 60,
+       "maxKg": 14
+      },
+      {
+       "label": "2a",
+       "name": "Goblet Squat Kettlebell & Band",
+       "sets": 3,
+       "reps": "12–20",
+       "repMin": 12,
+       "repMax": 20,
+       "rir": "1–2",
+       "rest": 60,
+       "ss": "2",
+       "note": "Auf dem Band stehen, das andere Ende über die Schultern. 3 s ablassen, unten 1 s halten",
+       "ssRest": 60,
+       "maxKg": 14
+      },
+      {
+       "label": "2b",
+       "name": "Wadenheben einbeinig (Stufe)",
+       "sets": 3,
+       "reps": "12–25",
+       "repMin": 12,
+       "repMax": 25,
+       "rir": "1–2",
+       "rest": 60,
+       "ss": "2",
+       "note": "Wdh. pro Seite. Ganz runter in die Dehnung, oben 1 s halten",
+       "ssRest": 60,
+       "unit": "bw"
+      },
+      {
+       "label": "3",
+       "name": "AMRAP 5 min Beine",
+       "sets": 1,
+       "reps": "Runden",
+       "repMin": 1,
+       "repMax": 10,
+       "rir": "—",
+       "rest": 0,
+       "ss": null,
+       "unit": "amrap",
+       "mins": 5,
+       "note": "Ohne Pause: 15 Kettlebell-Swings → 8 Ausfallschritte rückwärts pro Seite → 15 Glute Bridges mit der Kettlebell auf der Hüfte. Geschaffte Runden eintragen"
+      }
+     ]
     }
-   ]
+   ],
+   "period": {
+    "from": "2026-12-24",
+    "to": "2026-12-25"
+   }
   }
  },
  "library": {
@@ -3253,6 +3333,58 @@
    "f": [
     "Zügig, aber jede Wiederholung sauber",
     "Swings aus der Hüfte, nicht aus den Armen",
+    "Runden mitzählen"
+   ],
+   "x": [
+    "Runder Rücken bei den Swings"
+   ],
+   "q": "kettlebell swing richtige Ausführung"
+  },
+  "Bulgarische Kniebeugen Kettlebell": {
+   "f": [
+    "Hinterer Fuss erhöht, vorderer Fuss weit genug vorne",
+    "3 s ablassen, Knie zeigt Richtung Zehen",
+    "Über den ganzen vorderen Fuss hochdrücken"
+   ],
+   "x": [
+    "Knie fällt nach innen",
+    "Mit dem hinteren Bein abdrücken"
+   ],
+   "q": "bulgarian split squat kettlebell",
+   "img": "Split_Squat_with_Dumbbells",
+   "imgSim": true
+  },
+  "Einbeiniges Kreuzheben Kettlebell": {
+   "f": [
+    "Standbein leicht gebeugt",
+    "Hüfte nach hinten, Rücken gerade",
+    "Becken bleibt parallel zum Boden"
+   ],
+   "x": [
+    "Runder Rücken",
+    "Hüfte dreht auf"
+   ],
+   "q": "single leg kettlebell deadlift",
+   "img": "Kettlebell_One-Legged_Deadlift"
+  },
+  "Goblet Squat Kettlebell & Band": {
+   "f": [
+    "Kettlebell vor der Brust, Band unter den Füssen und über den Schultern",
+    "So tief wie sauber möglich, unten 1 s halten",
+    "Knie Richtung Zehen"
+   ],
+   "x": [
+    "Fersen heben ab",
+    "Runder Rücken"
+   ],
+   "q": "goblet squat",
+   "img": "Goblet_Squat",
+   "imgSim": true
+  },
+  "AMRAP 5 min Beine": {
+   "f": [
+    "Zügig, aber sauber",
+    "Swings aus der Hüfte",
     "Runden mitzählen"
    ],
    "x": [
