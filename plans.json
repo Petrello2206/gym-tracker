@@ -1,5 +1,5 @@
 {
- "version": 22,
+ "version": 23,
  "updated": "2026-12-20",
  "note": "Trainingspläne und Technik-Hinweise. Bei jeder Änderung version um 1 erhöhen – die App übernimmt die neue Version beim nächsten Start.",
  "plans": {
@@ -1936,6 +1936,91 @@
      ]
     }
    ]
+  },
+  "extra": {
+   "name": "Extra-Workouts",
+   "short": "Extra",
+   "order": 20,
+   "extra": true,
+   "notes": [],
+   "days": [
+    {
+     "id": "kb-1",
+     "name": "Kettlebell & Band kurz",
+     "exercises": [
+      {
+       "label": "1a",
+       "name": "Liegestütze",
+       "sets": 3,
+       "reps": "8–25",
+       "repMin": 8,
+       "repMax": 25,
+       "rir": "1–2",
+       "rest": 60,
+       "ss": "1",
+       "note": "Vorher 4 min aufwärmen: 10 Halos je Richtung, 15 Pull-Aparts, 10 lockere Goblet Squats. 3 s ablassen. Zu leicht? Band über den Rücken",
+       "unit": "bw",
+       "ssRest": 60
+      },
+      {
+       "label": "1b",
+       "name": "Kettlebell-Rudern einarmig",
+       "sets": 3,
+       "reps": "12–20",
+       "repMin": 12,
+       "repMax": 20,
+       "rir": "1–2",
+       "rest": 60,
+       "ss": "1",
+       "note": "Wdh. pro Seite. Oben 1 s halten, 3 s ablassen",
+       "maxKg": 14,
+       "ssRest": 60
+      },
+      {
+       "label": "2a",
+       "name": "Kettlebell-Schulterdrücken einarmig",
+       "sets": 3,
+       "reps": "8–12",
+       "repMin": 8,
+       "repMax": 12,
+       "rir": "1–2",
+       "rest": 60,
+       "ss": "2",
+       "note": "Wdh. pro Seite, rechts beginnen. 3 s ablassen",
+       "maxKg": 14,
+       "ssRest": 60
+      },
+      {
+       "label": "2b",
+       "name": "Kettlebell-Pullover",
+       "sets": 3,
+       "reps": "12–15",
+       "repMin": 12,
+       "repMax": 15,
+       "rir": "1–2",
+       "rest": 60,
+       "ss": "2",
+       "note": "Oberer Rücken quer auf dem Sofa oder flach auf dem Boden. 3 s hinter den Kopf ablassen, Rippen unten halten",
+       "maxKg": 14,
+       "ssRest": 60
+      },
+      {
+       "label": "3",
+       "name": "AMRAP 6 min Kettlebell & Band",
+       "sets": 1,
+       "reps": "Runden",
+       "repMin": 1,
+       "repMax": 10,
+       "rir": "—",
+       "rest": 0,
+       "ss": null,
+       "unit": "amrap",
+       "mins": 6,
+       "note": "Ohne Pause: 12 Kettlebell-Swings → 10 Goblet Squats → 12 Pull-Aparts mit Band → 10 Bizeps-Curls mit Band → 10 Trizepsstrecken über Kopf mit der Kettlebell. Geschaffte Runden eintragen"
+      }
+     ]
+    }
+   ]
   }
  },
  "library": {
@@ -3122,6 +3207,58 @@
    ],
    "q": "cable crunch richtige Ausführung",
    "img": "Cable_Crunch"
+  },
+  "Kettlebell-Rudern einarmig": {
+   "f": [
+    "Oberkörper vorgebeugt, Rücken gerade, freie Hand abstützen",
+    "Ellbogen Richtung Hüfte ziehen, oben 1 s halten",
+    "3 s ablassen"
+   ],
+   "x": [
+    "Oberkörper mitdrehen",
+    "Schulter hochziehen"
+   ],
+   "q": "one arm kettlebell row",
+   "img": "One-Arm_Kettlebell_Row"
+  },
+  "Kettlebell-Schulterdrücken einarmig": {
+   "f": [
+    "Kettlebell auf Schulterhöhe, Handgelenk gerade",
+    "Gesäss und Bauch anspannen",
+    "Senkrecht nach oben drücken, 3 s ablassen"
+   ],
+   "x": [
+    "Ins Hohlkreuz fallen",
+    "Zur Seite ausweichen"
+   ],
+   "q": "one arm kettlebell press",
+   "img": "One-Arm_Kettlebell_Military_Press_To_The_Side",
+   "imgSim": true
+  },
+  "Kettlebell-Pullover": {
+   "f": [
+    "Kettlebell an den Hörnern halten, Arme leicht gebeugt über der Brust",
+    "3 s hinter den Kopf ablassen bis zum Zug in den Achseln",
+    "Im Bogen zurück über die Brust"
+   ],
+   "x": [
+    "Hohlkreuz",
+    "Ellbogen beugen und strecken"
+   ],
+   "q": "kettlebell pullover floor",
+   "img": "Straight-Arm_Dumbbell_Pullover",
+   "imgSim": true
+  },
+  "AMRAP 6 min Kettlebell & Band": {
+   "f": [
+    "Zügig, aber jede Wiederholung sauber",
+    "Swings aus der Hüfte, nicht aus den Armen",
+    "Runden mitzählen"
+   ],
+   "x": [
+    "Runder Rücken bei den Swings"
+   ],
+   "q": "kettlebell swing richtige Ausführung"
   }
  }
 }
