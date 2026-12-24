@@ -1,6 +1,6 @@
 {
- "version": 24,
- "updated": "2026-12-20",
+ "version": 25,
+ "updated": "2026-12-24",
  "note": "Trainingspläne und Technik-Hinweise. Bei jeder Änderung version um 1 erhöhen – die App übernimmt die neue Version beim nächsten Start.",
  "plans": {
   "pushpull": {
@@ -2016,7 +2016,7 @@
        "ss": null,
        "unit": "amrap",
        "mins": 6,
-       "note": "Ohne Pause: 12 Kettlebell-Swings → 10 Goblet Squats → 12 Pull-Aparts mit Band → 10 Bizeps-Curls mit Band → 10 Trizepsstrecken über Kopf mit der Kettlebell. Geschaffte Runden eintragen"
+       "note": "Ohne Pause: 12 Kettlebell-Swings → 10 Goblet Squats → 12 Pull-Aparts mit Band → 10 Bizeps-Curls mit der Kettlebell (am Griff, Ellbogen fix) → 10 Trizepsstrecken über Kopf mit der Kettlebell. Geschaffte Runden eintragen"
       }
      ]
     },

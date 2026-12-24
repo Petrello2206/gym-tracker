@@ -1,6 +1,6 @@
 # Gym Tracker – Hintergrund für automatische Auswertungen
 
-Stand: 2026-12-20 (Regel 3. Übung nach Serratus/Jefferson Curl: 3 Sätze). Diese Datei ist die verbindliche Quelle für Hintergrund und Einschränkungen. Bei Widerspruch zu älteren Angaben (auch in Aufgaben-Texten) gilt diese Datei.
+Stand: 2026-12-24 (AMRAP-Timer, Bizeps-Curls im Extra-AMRAP mit Kettlebell). Diese Datei ist die verbindliche Quelle für Hintergrund und Einschränkungen. Bei Widerspruch zu älteren Angaben (auch in Aufgaben-Texten) gilt diese Datei.
 
 ## Ziel und Training
 - Muskelaufbau mit Schwerpunkt Oberkörper, 4×/Woche ~60–70 min: Brust&Rücken A/B (mit Beinblock), Arme&Schulter A/B. Maschinen/Kabel im r-nold fitness Embrach.
@@ -38,3 +38,4 @@ Stand: 2026-12-20 (Regel 3. Übung nach Serratus/Jefferson Curl: 3 Sätze). Dies
 - 18.12.2026: Brust & Rücken A mit Butterfly Maschine 2 Sätze (statt 3) so übernommen, wie trainiert. Laut Nutzer sind Satzanzahl und Dauer (~60 min) dieses Trainings «top» → so beibehalten.
 - 20.12.2026 (Regel des Nutzers): Ist die erste Übung eines Tages Serratus Punch (Aufwärmen) oder Jefferson Curl, hat die dritte Übung nur 3 Sätze statt 4. Umgesetzt: Latzug breit (B&R A) und Latzug eng/Neutralgriff (B&R B) je 3 Sätze. Bei künftigen Planänderungen beachten.
 - 24.12.2026: Plan «extra» (extra:true) = Extra-Workouts, nur 24.–25.12.2026 sichtbar (period), nicht Teil des Wochenplans. «Kettlebell & Band kurz»: 14-kg-Kettlebell + lange Bänder, KEIN Anker zuhause.
+- 24.12.2026 (Notiz des Nutzers): Im Extra-AMRAP «Kettlebell & Band kurz» Bizeps-Curls mit der Kettlebell statt Band. App hat einen AMRAP-Timer (Countdown über die Minuten), der nach der Pause der vorherigen Übung automatisch startet oder per Knopf.
