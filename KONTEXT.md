@@ -37,5 +37,6 @@ Stand: 2026-12-24 (AMRAP-Timer, Bizeps-Curls im Extra-AMRAP mit Kettlebell). Die
 - 18.12.2026: Latzug einarmig (B&R A) 2 Sätze; neu Kabel-Crunch (kniend) 2×10–15 am Ende beider Brust-&-Rücken-Tage.
 - 18.12.2026: Brust & Rücken A mit Butterfly Maschine 2 Sätze (statt 3) so übernommen, wie trainiert. Laut Nutzer sind Satzanzahl und Dauer (~60 min) dieses Trainings «top» → so beibehalten.
 - 20.12.2026 (Regel des Nutzers): Ist die erste Übung eines Tages Serratus Punch (Aufwärmen) oder Jefferson Curl, hat die dritte Übung nur 3 Sätze statt 4. Umgesetzt: Latzug breit (B&R A) und Latzug eng/Neutralgriff (B&R B) je 3 Sätze. Bei künftigen Planänderungen beachten.
-- 24.12.2026: Plan «extra» (extra:true) = Extra-Workouts, nur 24.–25.12.2026 sichtbar (period), nicht Teil des Wochenplans. «Kettlebell & Band kurz»: 14-kg-Kettlebell + lange Bänder, KEIN Anker zuhause.
+- 24.12.2026: Plan «extra» (extra:true) = Extra-Workouts, seit 28.12.2026 dauerhaft sichtbar, nicht Teil des Wochenplans. «Kettlebell & Band kurz»: 14-kg-Kettlebell + lange Bänder, KEIN Anker zuhause.
 - 24.12.2026 (Notiz des Nutzers): Im Extra-AMRAP «Kettlebell & Band kurz» Bizeps-Curls mit der Kettlebell statt Band. App hat einen AMRAP-Timer (Countdown über die Minuten), der nach der Pause der vorherigen Übung automatisch startet oder per Knopf.
+- 28.12.2026: Kettlebells 8/10/12/14/18 kg vorhanden (Feld kgs: Gewichtsvorschlag wird auf vorhandene gerundet). Neu «Ganzkörper 30 min».

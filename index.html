@@ -359,7 +359,7 @@ async function init(){
 }
 
 /* Neue App-Version erkennen: beim Zurückkehren in die App prüfen und neu laden, wenn gerade nichts eingegeben wird */
-const APP_VERSION='79';
+const APP_VERSION='80';
 async function checkUpdate(){
   try{ const r=await fetch('version.json?'+Date.now(),{cache:'no-store'}); if(!r.ok) return; const v=(await r.json()).version;
     if(v && v!==APP_VERSION && !S.dirty && !S.saving && !$('#timer').classList.contains('show') && !S.nutAdd && !(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))) location.reload(); }catch(e){}
@@ -384,7 +384,7 @@ function applyPlanToActive(){
       for(let i=0;i<diff;i++) en.log.push({kg:null,reps:null,rir:null,done:false});
       for(let i=0;i<-diff && en.log.length>1 && !en.log[en.log.length-1].done;i++) en.log.pop();
       en.sets=e.sets; ch=true; } }
-    else { a.entries.push({ name:e.name, label:e.label, ss:e.ss||null, sets:e.sets, reps:e.reps, repMin:e.repMin, repMax:e.repMax, unit:e.unit||null, bandMax:e.bandMax||null, mins:e.mins||null, ssRest:e.ssRest||null, maxKg:e.maxKg||null,
+    else { a.entries.push({ name:e.name, label:e.label, ss:e.ss||null, sets:e.sets, reps:e.reps, repMin:e.repMin, repMax:e.repMax, unit:e.unit||null, bandMax:e.bandMax||null, mins:e.mins||null, ssRest:e.ssRest||null, kgs:e.kgs||null, startKg:e.startKg||null, maxKg:e.maxKg||null,
       rir:e.rir, rest:e.rest, note:e.note||'', log:Array.from({length:e.sets},()=>({kg:null,reps:null,rir:null,done:false})) }); ch=true; }
   });
   const names=ex.map(e=>e.name), before=a.entries.length;
@@ -747,6 +747,12 @@ function recommendFor(e, a){
   const r=recommendForRaw(e,a);
   if(r && !r.none && e.maxKg && r.kg>e.maxKg){
     return {kg:e.maxKg, reps:e.repMax+'+', repsNum:e.repMax, up:true, why:'Maximalgewicht zuhause ('+fmtKg(e.maxKg)+' kg) erreicht → mehr Wdh., 3 s ablassen oder 1 s Pause in der Dehnung'};
+  }
+  // Nur bestimmte Gewichte vorhanden (z. B. Kettlebells): auf ein vorhandenes runden
+  if(r && r.none && e.startKg) return {kg:e.startKg, reps:e.repMin+'–'+e.repMax, repsNum:e.repMin, why:'Erstes Mal: Startvorschlag, nach dem 1. Satz anpassen'};
+  if(r && !r.none && r.kg && e.kgs && !e.kgs.includes(r.kg)){
+    const up=e.kgs.filter(k=>k>=r.kg);
+    r.kg = r.up&&up.length ? Math.min(...up) : [...e.kgs].sort((a,b)=>Math.abs(a-r.kg)-Math.abs(b-r.kg)||b-a)[0];
   }
   return r;
 }
@@ -1447,7 +1453,7 @@ async function startWorkout(dayId){
   const info=cycleInfo();
   S.active = { id, date:today(), plan:pid, planName:plan.name, day:day.id, dayName:day.name, status:'active',
     startedAt:new Date().toISOString(), note:'', cycleWeek:info&&!info.pre?info.week:null, phase:info&&!info.pre?info.key:null, location:curLoc(),
-    entries: dayExercises(day,info).map(e=>({ name:e.name, label:e.label, ss:e.ss||null, sets:e.sets, reps:e.reps, repMin:e.repMin, repMax:e.repMax, unit:e.unit||null, bandMax:e.bandMax||null, mins:e.mins||null, ssRest:e.ssRest||null, maxKg:e.maxKg||null,
+    entries: dayExercises(day,info).map(e=>({ name:e.name, label:e.label, ss:e.ss||null, sets:e.sets, reps:e.reps, repMin:e.repMin, repMax:e.repMax, unit:e.unit||null, bandMax:e.bandMax||null, mins:e.mins||null, ssRest:e.ssRest||null, kgs:e.kgs||null, startKg:e.startKg||null, maxKg:e.maxKg||null,
       rir:e.rir, rest:e.rest, note:e.note||'', log:Array.from({length:e.sets},()=>({kg:null,reps:null,rir:null,done:false})) })) };
   S.unlocked=new Set();
   render(); window.scrollTo(0,0);

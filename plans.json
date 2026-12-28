@@ -1,5 +1,5 @@
 {
- "version": 25,
+ "version": 26,
  "updated": "2026-12-24",
  "note": "Trainingspläne und Technik-Hinweise. Bei jeder Änderung version um 1 erhöhen – die App übernimmt die neue Version beim nächsten Start.",
  "plans": {
@@ -1945,6 +1945,112 @@
    "notes": [],
    "days": [
     {
+     "id": "kbg-1",
+     "name": "Ganzkörper 30 min · Kettlebells & Band",
+     "exercises": [
+      {
+       "label": "1a",
+       "name": "Goblet Squat Kettlebell & Band",
+       "sets": 3,
+       "reps": "12–20",
+       "repMin": 12,
+       "repMax": 20,
+       "rir": "1–2",
+       "rest": 60,
+       "ss": "1",
+       "note": "Vorher 3 min aufwärmen: 10 Halos je Richtung (8 kg), 15 Pull-Aparts, 10 lockere Kniebeugen. 3 s ablassen, unten 1 s halten. Zu leicht mit 18 kg: Band unter die Füsse und über die Schultern",
+       "ssRest": 60,
+       "maxKg": 18,
+       "kgs": [
+        8,
+        10,
+        12,
+        14,
+        18
+       ],
+       "startKg": 18
+      },
+      {
+       "label": "1b",
+       "name": "Kettlebell-Schulterdrücken einarmig",
+       "sets": 3,
+       "reps": "8–12",
+       "repMin": 8,
+       "repMax": 12,
+       "rir": "1–2",
+       "rest": 60,
+       "ss": "1",
+       "note": "Wdh. pro Seite, rechts beginnen. 3 s ablassen",
+       "maxKg": 18,
+       "ssRest": 60,
+       "kgs": [
+        8,
+        10,
+        12,
+        14,
+        18
+       ]
+      },
+      {
+       "label": "2a",
+       "name": "Kettlebell-Rudern einarmig",
+       "sets": 3,
+       "reps": "8–15",
+       "repMin": 8,
+       "repMax": 15,
+       "rir": "1–2",
+       "rest": 60,
+       "ss": "2",
+       "note": "Wdh. pro Seite. Oben 1 s halten, 3 s ablassen",
+       "maxKg": 18,
+       "ssRest": 60,
+       "kgs": [
+        8,
+        10,
+        12,
+        14,
+        18
+       ]
+      },
+      {
+       "label": "2b",
+       "name": "Einbeiniges Kreuzheben Kettlebell",
+       "sets": 3,
+       "reps": "8–15",
+       "repMin": 8,
+       "repMax": 15,
+       "rir": "1–2",
+       "rest": 60,
+       "ss": "2",
+       "note": "Wdh. pro Seite. Hüfte nach hinten schieben, Rücken gerade, 3 s ablassen. Bei Bedarf an der Wand festhalten",
+       "ssRest": 60,
+       "maxKg": 18,
+       "kgs": [
+        8,
+        10,
+        12,
+        14,
+        18
+       ],
+       "startKg": 14
+      },
+      {
+       "label": "3",
+       "name": "AMRAP 6 min Ganzkörper",
+       "sets": 1,
+       "reps": "Runden",
+       "repMin": 1,
+       "repMax": 10,
+       "rir": "—",
+       "rest": 0,
+       "ss": null,
+       "unit": "amrap",
+       "mins": 6,
+       "note": "Ohne Pause: 12 Swings (18 kg) → 10 Liegestütze → 10 Bizeps-Curls (14 kg, beide Hände) → 10 Trizepsstrecken über Kopf (12 kg) → 12 Pull-Aparts mit Band. Vorher alle Kettlebells bereitstellen. Geschaffte Runden eintragen"
+      }
+     ]
+    },
+    {
      "id": "kb-1",
      "name": "Kettlebell & Band kurz",
      "exercises": [
@@ -1973,8 +2079,15 @@
        "rest": 60,
        "ss": "1",
        "note": "Wdh. pro Seite. Oben 1 s halten, 3 s ablassen",
-       "maxKg": 14,
-       "ssRest": 60
+       "maxKg": 18,
+       "ssRest": 60,
+       "kgs": [
+        8,
+        10,
+        12,
+        14,
+        18
+       ]
       },
       {
        "label": "2a",
@@ -1987,8 +2100,15 @@
        "rest": 60,
        "ss": "2",
        "note": "Wdh. pro Seite, rechts beginnen. 3 s ablassen",
-       "maxKg": 14,
-       "ssRest": 60
+       "maxKg": 18,
+       "ssRest": 60,
+       "kgs": [
+        8,
+        10,
+        12,
+        14,
+        18
+       ]
       },
       {
        "label": "2b",
@@ -2001,8 +2121,15 @@
        "rest": 60,
        "ss": "2",
        "note": "Oberer Rücken quer auf dem Sofa oder flach auf dem Boden. 3 s hinter den Kopf ablassen, Rippen unten halten",
-       "maxKg": 14,
-       "ssRest": 60
+       "maxKg": 18,
+       "ssRest": 60,
+       "kgs": [
+        8,
+        10,
+        12,
+        14,
+        18
+       ]
       },
       {
        "label": "3",
@@ -2036,7 +2163,15 @@
        "ss": "1",
        "note": "Vorher 4 min aufwärmen: 15 Kniebeugen, 10 Hüftbeugen (Good Mornings), 10 Ausfallschritte pro Seite. Wdh. pro Seite, hinterer Fuss auf Sofa oder Stuhl, 3 s ablassen",
        "ssRest": 60,
-       "maxKg": 14
+       "maxKg": 18,
+       "kgs": [
+        8,
+        10,
+        12,
+        14,
+        18
+       ],
+       "startKg": 10
       },
       {
        "label": "1b",
@@ -2050,7 +2185,15 @@
        "ss": "1",
        "note": "Wdh. pro Seite. Hüfte nach hinten schieben, Rücken gerade, 3 s ablassen. Bei Bedarf an der Wand festhalten",
        "ssRest": 60,
-       "maxKg": 14
+       "maxKg": 18,
+       "kgs": [
+        8,
+        10,
+        12,
+        14,
+        18
+       ],
+       "startKg": 14
       },
       {
        "label": "2a",
@@ -2064,7 +2207,15 @@
        "ss": "2",
        "note": "Auf dem Band stehen, das andere Ende über die Schultern. 3 s ablassen, unten 1 s halten",
        "ssRest": 60,
-       "maxKg": 14
+       "maxKg": 18,
+       "kgs": [
+        8,
+        10,
+        12,
+        14,
+        18
+       ],
+       "startKg": 18
       },
       {
        "label": "2b",
@@ -2096,11 +2247,7 @@
       }
      ]
     }
-   ],
-   "period": {
-    "from": "2026-12-24",
-    "to": "2026-12-25"
-   }
+   ]
   }
  },
  "library": {
@@ -3385,6 +3532,17 @@
    "f": [
     "Zügig, aber sauber",
     "Swings aus der Hüfte",
+    "Runden mitzählen"
+   ],
+   "x": [
+    "Runder Rücken bei den Swings"
+   ],
+   "q": "kettlebell swing richtige Ausführung"
+  },
+  "AMRAP 6 min Ganzkörper": {
+   "f": [
+    "Zügig, aber jede Wiederholung sauber",
+    "Swings aus der Hüfte, nicht aus den Armen",
     "Runden mitzählen"
    ],
    "x": [
