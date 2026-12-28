@@ -42,3 +42,4 @@ Stand: 2026-12-24 (AMRAP-Timer, Bizeps-Curls im Extra-AMRAP mit Kettlebell). Die
 - 28.12.2026: Kettlebells 8/10/12/14/18 kg nur an diesem Tag; dauerhaft zuhause sind 14 und 18 kg (Feld kgs: Gewichtsvorschlag wird auf vorhandene gerundet). Neu «Ganzkörper 30 min».
 
 - 28.12.2026: Extra-Workout kbg-1 auf Wunsch mit Jefferson Curl (Kettlebell, 3 Sätze) am Anfang; Pull-Aparts dort durch «Aussenrotation + Drücken mit Band» ersetzt (Band zwischen beiden Händen, kein Anker).
+- 28.12.2026: Vom Nutzer bestätigtes Video zur Übung Aussenrotation + Drücken: youtube p_ZQdiB5zUg («Shoulder External Rotation with Flexion (Band)»). Library-Feld `yt:[{t,id}]` = direkte Videolinks in der Technik-Ansicht.

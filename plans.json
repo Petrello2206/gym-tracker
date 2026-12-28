@@ -1,5 +1,5 @@
 {
- "version": 28,
+ "version": 29,
  "updated": "2026-12-24",
  "note": "Trainingspläne und Technik-Hinweise. Bei jeder Änderung version um 1 erhöhen – die App übernimmt die neue Version beim nächsten Start.",
  "plans": {
@@ -3634,7 +3634,13 @@
     "Hände vom Band zusammenziehen lassen",
     "Hohlkreuz beim Strecken"
    ],
-   "q": "band external rotation overhead press"
+   "q": "kettlebell swing richtige Ausführung",
+   "yt": [
+    {
+     "t": "Aussenrotation + Drücken",
+     "id": "p_ZQdiB5zUg"
+    }
+   ]
   },
   "Crunch mit Kettlebell": {
    "f": [
