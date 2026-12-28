@@ -40,3 +40,5 @@ Stand: 2026-12-24 (AMRAP-Timer, Bizeps-Curls im Extra-AMRAP mit Kettlebell). Die
 - 24.12.2026: Plan «extra» (extra:true) = Extra-Workouts, nur über period sichtbar (zuletzt 28.12.2026), nicht Teil des Wochenplans. «Kettlebell & Band kurz»: 14-kg-Kettlebell + lange Bänder, KEIN Anker zuhause.
 - 24.12.2026 (Notiz des Nutzers): Im Extra-AMRAP «Kettlebell & Band kurz» Bizeps-Curls mit der Kettlebell statt Band. App hat einen AMRAP-Timer (Countdown über die Minuten), der nach der Pause der vorherigen Übung automatisch startet oder per Knopf.
 - 28.12.2026: Kettlebells 8/10/12/14/18 kg nur an diesem Tag; dauerhaft zuhause sind 14 und 18 kg (Feld kgs: Gewichtsvorschlag wird auf vorhandene gerundet). Neu «Ganzkörper 30 min».
+
+- 28.12.2026: Extra-Workout kbg-1 auf Wunsch mit Jefferson Curl (Kettlebell, 3 Sätze) am Anfang; Pull-Aparts dort durch «Aussenrotation + Drücken mit Band» ersetzt (Band zwischen beiden Händen, kein Anker).

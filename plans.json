@@ -1,5 +1,5 @@
 {
- "version": 27,
+ "version": 28,
  "updated": "2026-12-24",
  "note": "Trainingspläne und Technik-Hinweise. Bei jeder Änderung version um 1 erhöhen – die App übernimmt die neue Version beim nächsten Start.",
  "plans": {
@@ -2004,7 +2004,28 @@
      "name": "Ganzkörper 30 min · Kettlebells & Band",
      "exercises": [
       {
-       "label": "1a",
+       "label": "1",
+       "name": "Jefferson Curl",
+       "sets": 3,
+       "reps": "10–15",
+       "repMin": 10,
+       "repMax": 15,
+       "rir": "3+",
+       "rest": 60,
+       "ss": null,
+       "maxKg": 18,
+       "kgs": [
+        8,
+        10,
+        12,
+        14,
+        18
+       ],
+       "startKg": 18,
+       "note": "1. Satz 14 kg, danach 18 kg. Vorher 3 min aufwärmen: 10 Halos je Richtung (8 kg), 8 Aussenrotation + Drücken mit leichtem Band, 10 lockere Kniebeugen. Auf stabiler Box, langsam Wirbel für Wirbel, nie bis zum Versagen"
+      },
+      {
+       "label": "2a",
        "name": "Goblet Squat Kettlebell & Band",
        "sets": 3,
        "reps": "12–20",
@@ -2012,8 +2033,8 @@
        "repMax": 20,
        "rir": "1–2",
        "rest": 60,
-       "ss": "1",
-       "note": "Vorher 3 min aufwärmen: 10 Halos je Richtung (8 kg), 15 Pull-Aparts, 10 lockere Kniebeugen. 3 s ablassen, unten 1 s halten. Zu leicht mit 18 kg: Band unter die Füsse und über die Schultern",
+       "ss": "2",
+       "note": "3 s ablassen, unten 1 s halten. Zu leicht mit 18 kg: Band unter die Füsse und über die Schultern",
        "ssRest": 60,
        "maxKg": 18,
        "kgs": [
@@ -2026,7 +2047,7 @@
        "startKg": 18
       },
       {
-       "label": "1b",
+       "label": "2b",
        "name": "Kettlebell-Schulterdrücken einarmig",
        "sets": 3,
        "reps": "8–12",
@@ -2034,7 +2055,7 @@
        "repMax": 12,
        "rir": "1–2",
        "rest": 60,
-       "ss": "1",
+       "ss": "2",
        "note": "Wdh. pro Seite, rechts beginnen. 3 s ablassen",
        "maxKg": 18,
        "ssRest": 60,
@@ -2047,7 +2068,7 @@
        ]
       },
       {
-       "label": "2a",
+       "label": "3a",
        "name": "Kettlebell-Rudern einarmig",
        "sets": 3,
        "reps": "8–15",
@@ -2055,7 +2076,7 @@
        "repMax": 15,
        "rir": "1–2",
        "rest": 60,
-       "ss": "2",
+       "ss": "3",
        "note": "Wdh. pro Seite. Oben 1 s halten, 3 s ablassen",
        "maxKg": 18,
        "ssRest": 60,
@@ -2068,7 +2089,7 @@
        ]
       },
       {
-       "label": "2b",
+       "label": "3b",
        "name": "Einbeiniges Kreuzheben Kettlebell",
        "sets": 3,
        "reps": "8–15",
@@ -2076,7 +2097,7 @@
        "repMax": 15,
        "rir": "1–2",
        "rest": 60,
-       "ss": "2",
+       "ss": "3",
        "note": "Wdh. pro Seite. Hüfte nach hinten schieben, Rücken gerade, 3 s ablassen. Bei Bedarf an der Wand festhalten",
        "ssRest": 60,
        "maxKg": 18,
@@ -2090,7 +2111,7 @@
        "startKg": 14
       },
       {
-       "label": "3",
+       "label": "4",
        "name": "AMRAP 6 min Ganzkörper",
        "sets": 1,
        "reps": "Runden",
@@ -2101,7 +2122,7 @@
        "ss": null,
        "unit": "amrap",
        "mins": 6,
-       "note": "Ohne Pause: 12 Swings (18 kg) → 10 Liegestütze → 10 Bizeps-Curls (14 kg, beide Hände) → 10 Trizepsstrecken über Kopf (12 kg) → 12 Pull-Aparts mit Band. Vorher alle Kettlebells bereitstellen. Geschaffte Runden eintragen"
+       "note": "Ohne Pause: 12 Swings (18 kg) → 10 Liegestütze → 10 Bizeps-Curls (14 kg, beide Hände) → 10 Trizepsstrecken über Kopf (12 kg) → 8 Aussenrotation + Drücken mit leichtem Band (langsam, Ablauf siehe Anleitung). Vorher alle Kettlebells bereitstellen. Geschaffte Runden eintragen"
       }
      ]
     },
@@ -3602,12 +3623,18 @@
    "f": [
     "Zügig, aber jede Wiederholung sauber",
     "Swings aus der Hüfte, nicht aus den Armen",
-    "Runden mitzählen"
+    "Runden mitzählen",
+    "Aussenrotation + Drücken, Start: Ellbogen am Körper, 90° gebeugt, leichtes Band zwischen beiden Händen",
+    "Unterarme nach aussen drehen, bis sie gerade nach vorne zeigen, Spannung halten",
+    "Ellbogen 90° lassen und die Arme anheben, bis die Hände auf Kopfhöhe sind",
+    "Arme nach oben strecken, oben die Schulterblätter mitschieben, langsam zurück"
    ],
    "x": [
-    "Runder Rücken bei den Swings"
+    "Runder Rücken bei den Swings",
+    "Hände vom Band zusammenziehen lassen",
+    "Hohlkreuz beim Strecken"
    ],
-   "q": "kettlebell swing richtige Ausführung"
+   "q": "band external rotation overhead press"
   },
   "Crunch mit Kettlebell": {
    "f": [
