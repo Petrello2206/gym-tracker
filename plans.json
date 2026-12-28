@@ -1,5 +1,5 @@
 {
- "version": 26,
+ "version": 27,
  "updated": "2026-12-24",
  "note": "Trainingspläne und Technik-Hinweise. Bei jeder Änderung version um 1 erhöhen – die App übernimmt die neue Version beim nächsten Start.",
  "plans": {
@@ -635,7 +635,21 @@
        "rir": "3",
        "rest": 60,
        "label": "W",
-       "ss": null
+       "ss": null,
+       "home": {
+        "name": "Serratus Punch liegend mit Kettlebell",
+        "reps": "10–15",
+        "repMin": 10,
+        "repMax": 15,
+        "rir": "3",
+        "note": "Aufwärmen. Auf dem Rücken, Arm gestreckt senkrecht über der Schulter, nur das Schulterblatt schiebt die Kettlebell zur Decke, oben 1 s halten. Rechts beginnen, rechts 1 Satz mehr",
+        "startKg": 14,
+        "maxKg": 18,
+        "kgs": [
+         14,
+         18
+        ]
+       }
       },
       {
        "label": "1",
@@ -786,12 +800,18 @@
        "rest": 120,
        "ss": null,
        "home": {
-        "name": "Crunch mit Band",
-        "note": "Band oben verankert, stehend Rumpf einrollen",
-        "unit": "band",
-        "reps": "15–25",
-        "repMin": 15,
-        "repMax": 25
+        "name": "Crunch mit Kettlebell",
+        "reps": "10–20",
+        "repMin": 10,
+        "repMax": 20,
+        "rir": "1–2",
+        "note": "Auf dem Rücken, Kettlebell auf der Brust halten, Rumpf einrollen, oben 1 s halten, 2 s ablassen",
+        "startKg": 14,
+        "maxKg": 18,
+        "kgs": [
+         14,
+         18
+        ]
        }
       }
      ],
@@ -1066,13 +1086,18 @@
        "rest": 90,
        "ss": null,
        "home": {
-        "name": "Beinbeuger mit Band",
-        "reps": "15–25",
-        "repMin": 15,
-        "repMax": 25,
-        "rir": "0–2",
-        "unit": "band",
-        "note": "Einbeinig, rechts beginnen, links gleich viele Wdh.; Band tief verankert, bäuchlings liegen oder stehend; Ferse zum Gesäss"
+        "name": "Einbeiniges Kreuzheben Kettlebell",
+        "reps": "8–15",
+        "repMin": 8,
+        "repMax": 15,
+        "rir": "1–2",
+        "note": "Rechts beginnen, links gleich viele Wdh. Hüfte nach hinten schieben, Rücken gerade, 3 s ablassen. Bei Bedarf an der Wand festhalten",
+        "startKg": 14,
+        "maxKg": 18,
+        "kgs": [
+         14,
+         18
+        ]
        }
       }
      ],
@@ -1091,7 +1116,21 @@
        "rir": "3",
        "rest": 60,
        "label": "W",
-       "ss": null
+       "ss": null,
+       "home": {
+        "name": "Serratus Punch liegend mit Kettlebell",
+        "reps": "10–15",
+        "repMin": 10,
+        "repMax": 15,
+        "rir": "3",
+        "note": "Aufwärmen. Auf dem Rücken, Arm gestreckt senkrecht über der Schulter, nur das Schulterblatt schiebt die Kettlebell zur Decke, oben 1 s halten. Rechts beginnen, rechts 1 Satz mehr",
+        "startKg": 14,
+        "maxKg": 18,
+        "kgs": [
+         14,
+         18
+        ]
+       }
       },
       {
        "label": "1",
@@ -1210,12 +1249,18 @@
        "rest": 120,
        "ss": null,
        "home": {
-        "name": "Crunch mit Band",
-        "note": "Band oben verankert, stehend Rumpf einrollen",
-        "unit": "band",
-        "reps": "15–25",
-        "repMin": 15,
-        "repMax": 25
+        "name": "Crunch mit Kettlebell",
+        "reps": "10–20",
+        "repMin": 10,
+        "repMax": 20,
+        "rir": "1–2",
+        "note": "Auf dem Rücken, Kettlebell auf der Brust halten, Rumpf einrollen, oben 1 s halten, 2 s ablassen",
+        "startKg": 14,
+        "maxKg": 18,
+        "kgs": [
+         14,
+         18
+        ]
        }
       }
      ],
@@ -1421,13 +1466,18 @@
        "sets": 3,
        "ss": "7",
        "home": {
-        "name": "Box-Squat Kurzhantel (Goblet)",
-        "reps": "10–15",
-        "repMin": 10,
+        "name": "Bulgarische Kniebeugen Kettlebell",
+        "reps": "8–15",
+        "repMin": 8,
         "repMax": 15,
-        "rir": "2–3",
-        "note": "Beinblock · Supersatz · auf die Bank absitzen (so tief wie sauber möglich), Kurzhantel vor der Brust, Knie über den Zehen, keine Drehung.",
-        "maxKg": 22.5
+        "rir": "1–2",
+        "note": "Beinblock · Supersatz · Wdh. pro Seite, hinterer Fuss auf der Bank, 3 s ablassen, Knie Richtung Zehen",
+        "startKg": 14,
+        "maxKg": 18,
+        "kgs": [
+         14,
+         18
+        ]
        }
       },
       {
@@ -1463,13 +1513,18 @@
        "rest": 90,
        "ss": null,
        "home": {
-        "name": "Beinbeuger mit Band",
-        "reps": "15–25",
-        "repMin": 15,
-        "repMax": 25,
-        "rir": "0–2",
-        "unit": "band",
-        "note": "Einbeinig, rechts beginnen, links gleich viele Wdh.; Band tief verankert, bäuchlings liegen oder stehend; Ferse zum Gesäss"
+        "name": "Einbeiniges Kreuzheben Kettlebell",
+        "reps": "8–15",
+        "repMin": 8,
+        "repMax": 15,
+        "rir": "1–2",
+        "note": "Rechts beginnen, links gleich viele Wdh. Hüfte nach hinten schieben, Rücken gerade, 3 s ablassen. Bei Bedarf an der Wand festhalten",
+        "startKg": 14,
+        "maxKg": 18,
+        "kgs": [
+         14,
+         18
+        ]
        }
       }
      ],
@@ -2247,7 +2302,11 @@
       }
      ]
     }
-   ]
+   ],
+   "period": {
+    "from": "2026-12-28",
+    "to": "2026-12-28"
+   }
   }
  },
  "library": {
@@ -3549,6 +3608,32 @@
     "Runder Rücken bei den Swings"
    ],
    "q": "kettlebell swing richtige Ausführung"
+  },
+  "Crunch mit Kettlebell": {
+   "f": [
+    "Rückenlage, Knie angewinkelt, Kettlebell auf der Brust",
+    "Rippen Richtung Becken einrollen, oben 1 s",
+    "2 s ablassen"
+   ],
+   "x": [
+    "Am Kopf ziehen",
+    "Schwung holen"
+   ],
+   "q": "weighted crunch",
+   "img": "Weighted_Crunches",
+   "imgSim": true
+  },
+  "Serratus Punch liegend mit Kettlebell": {
+   "f": [
+    "Arm gestreckt senkrecht über der Schulter",
+    "Nur das Schulterblatt schiebt 3–5 cm zur Decke",
+    "Oben 1 s halten, langsam zurück"
+   ],
+   "x": [
+    "Ellbogen beugen",
+    "Schulter zum Ohr ziehen"
+   ],
+   "q": "supine serratus punch kettlebell"
   }
  }
 }

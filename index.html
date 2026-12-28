@@ -359,7 +359,7 @@ async function init(){
 }
 
 /* Neue App-Version erkennen: beim Zurückkehren in die App prüfen und neu laden, wenn gerade nichts eingegeben wird */
-const APP_VERSION='80';
+const APP_VERSION='81';
 async function checkUpdate(){
   try{ const r=await fetch('version.json?'+Date.now(),{cache:'no-store'}); if(!r.ok) return; const v=(await r.json()).version;
     if(v && v!==APP_VERSION && !S.dirty && !S.saving && !$('#timer').classList.contains('show') && !S.nutAdd && !(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))) location.reload(); }catch(e){}
@@ -956,7 +956,7 @@ function viewPreview(){
   let h='<div class="card"><div class="row"><button class="btn sm" data-action="preview-back">'+I('left')+'</button><div style="flex:1"><h2 style="margin:0">'+esc(day.name)+'</h2><div class="small muted">'+exs.length+' Übungen · '+sets+' Sätze · ca. '+estMinutes(dd)+' min'+(info&&!info.pre?' · Woche '+info.week:'')+'</div></div></div>'+
     '<div class="seg" style="margin:12px 0 0"><button data-action="loc" data-loc="gym" class="'+(curLoc()==='gym'?'on':'')+'">'+I('dumbbell')+' Gym</button><button data-action="loc" data-loc="gym2" class="'+(curLoc()==='gym2'?'on':'')+'">'+I('dumbbell')+' Anderes</button><button data-action="loc" data-loc="home" class="'+(curLoc()==='home'?'on':'')+'">'+I('home')+' Zuhause</button></div>'+
     (curLoc()==='gym2'?'<div class="small muted" style="margin-top:6px">Anderes Studio: gleiche Übungen, aber eigener Verlauf – zählt nicht in deinen Fortschritt im Hauptstudio. Nach dem Training springt die App wieder auf «Gym».</div>':'')+
-    (curLoc()==='home'?'<div class="small muted" style="margin-top:6px">Zuhause: Flachbank, Klimmzugstange, Langhantel bis 47,5 kg, Kurzhanteln bis 22,5 kg.</div>':'')+
+    (curLoc()==='home'?'<div class="small muted" style="margin-top:6px">Zuhause: Flachbank, Klimmzugstange, Langhantel bis 47,5 kg, Kurzhanteln bis 22,5 kg, Kettlebells 14 und 18 kg.</div>':'')+
     (info&&info.deload?'<div class="last" style="margin-top:8px">Deload-Woche: halbe Satzzahl, 3 Wiederholungen Reserve. Gewichte wie zuletzt oder leicht weniger.</div>':'')+
     '<button class="btn block" style="margin-top:10px" data-action="technik" data-day="'+esc(day.id)+'">'+I('book')+' Technik & Ausführung ansehen</button>'+
     '<button class="btn primary block" style="margin-top:8px" data-action="start" data-day="'+esc(day.id)+'">'+I('play')+' Training starten</button></div>';
