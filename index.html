@@ -359,7 +359,7 @@ async function init(){
 }
 
 /* Neue App-Version erkennen: beim Zurückkehren in die App prüfen und neu laden, wenn gerade nichts eingegeben wird */
-const APP_VERSION='84';
+const APP_VERSION='85';
 async function checkUpdate(){
   try{ const r=await fetch('version.json?'+Date.now(),{cache:'no-store'}); if(!r.ok) return; const v=(await r.json()).version;
     if(v && v!==APP_VERSION && !S.dirty && !S.saving && !$('#timer').classList.contains('show') && !S.nutAdd && !(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))) location.reload(); }catch(e){}
@@ -758,6 +758,7 @@ function recommendFor(e, a){
 }
 function recommendForRaw(e, a){
   if(!e.repMax) return null;                         // z. B. Jefferson Curl: keine Gewichtsvorgabe
+  if(e.label==='W' && /^Aussenrotation/.test(e.name)) return {none:true, why:e.unit==='band'?'Aufwärmen: immer das leichteste Band (1), sauber und langsam.':'Aufwärmen: immer das kleinste Gewicht, sauber und langsam.'};
   const ss=sessionsFor(e.name, a&&a.id);
   if(!ss.length) return {none:true, why:e.unit==='amrap'?'Erstes Mal: zügig, aber sauber – Runden zählen. Nächstes Mal 1 Runde mehr.':e.unit==='band'?'Noch kein Verlauf – starte mit dem mittleren Band ('+Math.ceil((e.bandMax||3)/2)+') und taste dich an RIR '+e.rir+' heran.':e.unit==='bw'?'Noch kein Verlauf – so viele saubere Wdh. wie möglich mit RIR '+e.rir+'.':'Noch kein Verlauf – starte bewusst leicht und taste dich an RIR '+e.rir+' heran.'};
   if(e.unit==='band'||e.unit==='bw'||e.unit==='amrap') return recommendSimple(e,ss,a);

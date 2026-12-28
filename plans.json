@@ -1,5 +1,5 @@
 {
- "version": 29,
+ "version": 30,
  "updated": "2026-12-24",
  "note": "Trainingspläne und Technik-Hinweise. Bei jeder Änderung version um 1 erhöhen – die App übernimmt die neue Version beim nächsten Start.",
  "plans": {
@@ -821,6 +821,29 @@
     {
      "exercises": [
       {
+       "name": "Aussenrotation + Drücken Kabel einarmig",
+       "label": "W",
+       "sets": 2,
+       "ss": null,
+       "note": "Aufwärmen mit kleinstem Gewicht, kein Ausbelastungssatz. Wdh. pro Seite, rechts beginnen. Rolle auf Ellbogenhöhe: drehen, anheben, strecken, langsam zurück",
+       "home": {
+        "name": "Aussenrotation + Drücken Band",
+        "unit": "band",
+        "bandMax": 5,
+        "note": "Aufwärmen, leichtestes Band zwischen beiden Händen, kein Ausbelastungssatz. Drehen, anheben, strecken, langsam zurück",
+        "reps": "8–10",
+        "repMin": 8,
+        "repMax": 10,
+        "rir": "3",
+        "rest": 30
+       },
+       "reps": "8–10",
+       "repMin": 8,
+       "repMax": 10,
+       "rir": "3",
+       "rest": 30
+      },
+      {
        "label": "1",
        "name": "Jefferson Curl",
        "note": "Mobilität: leichtes Gewicht, langsam Wirbel für Wirbel; auf stabiler Box, Knie leicht gebeugt (nicht durchdrücken); nie bis zum Versagen",
@@ -1269,6 +1292,29 @@
     },
     {
      "exercises": [
+      {
+       "name": "Aussenrotation + Drücken Kabel einarmig",
+       "label": "W",
+       "sets": 2,
+       "ss": null,
+       "note": "Aufwärmen mit kleinstem Gewicht, kein Ausbelastungssatz. Wdh. pro Seite, rechts beginnen. Rolle auf Ellbogenhöhe: drehen, anheben, strecken, langsam zurück",
+       "home": {
+        "name": "Aussenrotation + Drücken Band",
+        "unit": "band",
+        "bandMax": 5,
+        "note": "Aufwärmen, leichtestes Band zwischen beiden Händen, kein Ausbelastungssatz. Drehen, anheben, strecken, langsam zurück",
+        "reps": "8–10",
+        "repMin": 8,
+        "repMax": 10,
+        "rir": "3",
+        "rest": 30
+       },
+       "reps": "8–10",
+       "repMin": 8,
+       "repMax": 10,
+       "rir": "3",
+       "rest": 30
+      },
       {
        "label": "1",
        "name": "Jefferson Curl",
@@ -2004,6 +2050,20 @@
      "name": "Ganzkörper 30 min · Kettlebells & Band",
      "exercises": [
       {
+       "name": "Aussenrotation + Drücken Band",
+       "unit": "band",
+       "bandMax": 5,
+       "note": "Aufwärmen. Vorher 10 Halos je Richtung (8 kg) und 10 lockere Kniebeugen. Leichtestes Band zwischen beiden Händen: drehen, anheben, strecken, langsam zurück",
+       "reps": "8–10",
+       "repMin": 8,
+       "repMax": 10,
+       "rir": "3",
+       "rest": 30,
+       "label": "W",
+       "sets": 2,
+       "ss": null
+      },
+      {
        "label": "1",
        "name": "Jefferson Curl",
        "sets": 3,
@@ -2022,7 +2082,7 @@
         18
        ],
        "startKg": 18,
-       "note": "1. Satz 14 kg, danach 18 kg. Vorher 3 min aufwärmen: 10 Halos je Richtung (8 kg), 8 Aussenrotation + Drücken mit leichtem Band, 10 lockere Kniebeugen. Auf stabiler Box, langsam Wirbel für Wirbel, nie bis zum Versagen"
+       "note": "1. Satz 14 kg, danach 18 kg. Auf stabiler Box, langsam Wirbel für Wirbel, nie bis zum Versagen"
       },
       {
        "label": "2a",
@@ -2122,7 +2182,7 @@
        "ss": null,
        "unit": "amrap",
        "mins": 6,
-       "note": "Ohne Pause: 12 Swings (18 kg) → 10 Liegestütze → 10 Bizeps-Curls (14 kg, beide Hände) → 10 Trizepsstrecken über Kopf (12 kg) → 8 Aussenrotation + Drücken mit leichtem Band (langsam, Ablauf siehe Anleitung). Vorher alle Kettlebells bereitstellen. Geschaffte Runden eintragen"
+       "note": "Ohne Pause: 12 Swings (18 kg) → 10 Liegestütze → 10 Bizeps-Curls (14 kg, beide Hände) → 10 Trizepsstrecken über Kopf (12 kg) → 12 Seitheben mit Band (auf dem Band stehen). Vorher alle Kettlebells bereitstellen. Geschaffte Runden eintragen"
       }
      ]
     },
@@ -3624,23 +3684,13 @@
     "Zügig, aber jede Wiederholung sauber",
     "Swings aus der Hüfte, nicht aus den Armen",
     "Runden mitzählen",
-    "Aussenrotation + Drücken, Start: Ellbogen am Körper, 90° gebeugt, leichtes Band zwischen beiden Händen",
-    "Unterarme nach aussen drehen, bis sie gerade nach vorne zeigen, Spannung halten",
-    "Ellbogen 90° lassen und die Arme anheben, bis die Hände auf Kopfhöhe sind",
-    "Arme nach oben strecken, oben die Schulterblätter mitschieben, langsam zurück"
+    "Seitheben: auf dem Band stehen, Arme leicht gebeugt bis Schulterhöhe heben"
    ],
    "x": [
     "Runder Rücken bei den Swings",
-    "Hände vom Band zusammenziehen lassen",
-    "Hohlkreuz beim Strecken"
+    "Beim Seitheben Schwung holen"
    ],
-   "q": "kettlebell swing richtige Ausführung",
-   "yt": [
-    {
-     "t": "Aussenrotation + Drücken",
-     "id": "p_ZQdiB5zUg"
-    }
-   ]
+   "q": "kettlebell swing richtige Ausführung"
   },
   "Crunch mit Kettlebell": {
    "f": [
@@ -3667,6 +3717,44 @@
     "Schulter zum Ohr ziehen"
    ],
    "q": "supine serratus punch kettlebell"
+  },
+  "Aussenrotation + Drücken Band": {
+   "f": [
+    "Ellbogen am Körper, 90° gebeugt, leichtes Band zwischen beiden Händen",
+    "Unterarme nach aussen drehen, bis sie gerade nach vorne zeigen, Spannung halten",
+    "Ellbogen 90° lassen und die Arme anheben, bis die Hände auf Kopfhöhe sind",
+    "Arme nach oben strecken, oben die Schulterblätter mitschieben, langsam zurück"
+   ],
+   "x": [
+    "Hände vom Band zusammenziehen lassen",
+    "Hohlkreuz beim Strecken"
+   ],
+   "q": "band external rotation overhead press",
+   "yt": [
+    {
+     "t": "Aussenrotation + Drücken",
+     "id": "p_ZQdiB5zUg"
+    }
+   ]
+  },
+  "Aussenrotation + Drücken Kabel einarmig": {
+   "f": [
+    "Seitlich zum Turm, Rolle auf Ellbogenhöhe, Griff in der äusseren Hand, Ellbogen 90° am Körper",
+    "Unterarm nach aussen drehen, bis er gerade nach vorne zeigt, Spannung halten",
+    "Ellbogen 90° lassen und den Arm anheben, bis die Hand auf Kopfhöhe ist",
+    "Arm nach oben strecken, Schulterblatt mitschieben, langsam zurück"
+   ],
+   "x": [
+    "Hand vom Kabel nach innen ziehen lassen",
+    "Hohlkreuz beim Strecken"
+   ],
+   "q": "band external rotation overhead press",
+   "yt": [
+    {
+     "t": "Aussenrotation + Drücken",
+     "id": "p_ZQdiB5zUg"
+    }
+   ]
   }
  }
 }

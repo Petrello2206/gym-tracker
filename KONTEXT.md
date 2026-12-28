@@ -43,3 +43,4 @@ Stand: 2026-12-24 (AMRAP-Timer, Bizeps-Curls im Extra-AMRAP mit Kettlebell). Die
 
 - 28.12.2026: Extra-Workout kbg-1 auf Wunsch mit Jefferson Curl (Kettlebell, 3 Sätze) am Anfang; Pull-Aparts dort durch «Aussenrotation + Drücken mit Band» ersetzt (Band zwischen beiden Händen, kein Anker).
 - 28.12.2026: Vom Nutzer bestätigtes Video zur Übung Aussenrotation + Drücken: youtube p_ZQdiB5zUg («Shoulder External Rotation with Flexion (Band)»). Library-Feld `yt:[{t,id}]` = direkte Videolinks in der Technik-Ansicht.
+- 28.12.2026: Aussenrotation + Drücken ist jetzt AUFWÄRMEN (Label W, 2 × 8–10): in kbg-1 und fest an beiden Arme-&-Schulter-Tagen (Gym: Kabel einarmig, zuhause: Band zwischen beiden Händen). Nicht mehr im AMRAP; dort stattdessen Seitheben mit Band.
