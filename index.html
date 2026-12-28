@@ -359,7 +359,7 @@ async function init(){
 }
 
 /* Neue App-Version erkennen: beim Zurückkehren in die App prüfen und neu laden, wenn gerade nichts eingegeben wird */
-const APP_VERSION='83';
+const APP_VERSION='84';
 async function checkUpdate(){
   try{ const r=await fetch('version.json?'+Date.now(),{cache:'no-store'}); if(!r.ok) return; const v=(await r.json()).version;
     if(v && v!==APP_VERSION && !S.dirty && !S.saving && !$('#timer').classList.contains('show') && !S.nutAdd && !(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))) location.reload(); }catch(e){}
@@ -982,7 +982,7 @@ function exAnimBlock(name){
   return exAnim(name,'big')+'<div class="small muted" style="margin-top:4px">'+(t.imgSim?'Ähnliche Übung – Ausführung kann leicht abweichen. ':'')+'Bilder: Free Exercise DB</div>';
 }
 function viewTechnik(){
-  const pid=currentPlanId(), plan=S.plans[pid], day=plan&&plan.days.find(d=>d.id===S.techDay);
+  const pid=planIdForDay(S.techDay), plan=S.plans[pid], day=plan&&plan.days.find(d=>d.id===S.techDay);
   if(!day){ S.view='training'; return viewStart(); }
   const exs=dayExercises(day,cycleInfo()), L=S.library||{};
   let h='<div class="card"><div class="row"><button class="btn sm" data-action="tech-back">'+I('left')+'</button><div style="flex:1"><h2 style="margin:0">Technik: '+esc(day.name)+'</h2><div class="small muted">'+(curLoc()==='home'?''+I('home')+' Zuhause':''+I('dumbbell')+' Gym')+' · Fokus für eine saubere Ausführung</div></div></div></div>';
