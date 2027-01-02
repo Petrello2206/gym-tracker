@@ -1,5 +1,5 @@
 {
- "version": 30,
+ "version": 31,
  "updated": "2026-12-24",
  "note": "Trainingspläne und Technik-Hinweise. Bei jeder Änderung version um 1 erhöhen – die App übernimmt die neue Version beim nächsten Start.",
  "plans": {
@@ -1580,7 +1580,7 @@
    ]
   },
   "urlaub": {
-   "name": "Urlaub · Bänder",
+   "name": "Urlaub · ohne Geräte",
    "short": "Urlaub",
    "order": 9,
    "period": {
@@ -1589,61 +1589,61 @@
    },
    "noVelo": true,
    "notes": [
-    "Urlaub 1.–18.1.: Loop-Bänder mit Türanker und Minibands. Bänder von leicht (1) bis schwer (5) nummerieren.",
-    "Sätze bis nahe ans Muskelversagen (RIR 0–2) – mit Bändern zählt die Anstrengung, nicht die Last.",
-    "Mehr als das obere Wdh.-Ende? Stärkeres Band, weiter vom Anker weg, 3 s ablassen oder 1–2 s Pause in der Endposition.",
-    "Woche: A · B · Pause · AMRAP · C · Pause · Pause. Kein Velo im Urlaub – das AMRAP übernimmt den Kreislauf-Teil."
+    "Urlaub bis 18.1. ohne Bänder: nur Körpergewicht und Rucksack, je rund 30 Minuten.",
+    "Sätze bis nahe ans Muskelversagen (RIR 0–2): Ohne schwere Gewichte zählt die Anstrengung, nicht die Last.",
+    "Zu leicht? 3 s ablassen, 1–2 s Pause unten, dann mehr Gewicht in den Rucksack.",
+    "Woche: A · B · Pause · AMRAP · C · Pause · Pause. Kein Velo im Urlaub.",
+    "Spielplatz oder Park mit Stange in der Nähe? Dann Rudern durch Klimmzüge ersetzen."
    ],
    "days": [
     {
-     "id": "ba-1",
-     "name": "Band A – Brust & Rücken",
+     "id": "kg-1",
+     "name": "A – Brust & Rücken",
      "exercises": [
       {
-       "name": "Serratus Punch Band einarmig",
-       "unit": "band",
-       "bandMax": 5,
        "label": "W",
+       "name": "Liegestütz-Plus",
        "sets": 2,
        "reps": "10–15",
        "repMin": 10,
        "repMax": 15,
        "rir": "3",
-       "rest": 60,
+       "rest": 30,
        "ss": null,
-       "note": "Aufwärmen, leichtes Band – kein Ausbelastungssatz. Rechts beginnen, links nur so viele Wdh. wie rechts; rechts zusätzlich 1 Satz. Arm gestreckt nach vorne-oben, am Ende Schulterblatt nach vorne schieben, 1 s halten."
+       "unit": "bw",
+       "note": "Aufwärmen für den Serratus. Arme bleiben gestreckt, nur die Schulterblätter bewegen sich, oben 1 s halten"
       },
       {
        "label": "1a",
-       "name": "Brustpresse Band stehend",
+       "name": "Liegestütze Füsse erhöht",
        "sets": 3,
-       "reps": "12–25",
-       "repMin": 12,
-       "repMax": 25,
+       "reps": "8–20",
+       "repMin": 8,
+       "repMax": 20,
        "rir": "0–2",
        "rest": 60,
        "ss": "1",
-       "note": "Band hinter dir auf Brusthöhe verankert, Schrittstellung, Ellbogen ca. 45°",
-       "unit": "band",
-       "bandMax": 5
+       "unit": "bw",
+       "note": "Füsse auf Bett oder Stuhl. 3 s ablassen, unten 1 s halten",
+       "ssRest": 60
       },
       {
        "label": "1b",
-       "name": "Rudern sitzend Band",
+       "name": "Rucksack-Rudern einarmig",
        "sets": 3,
-       "reps": "12–25",
-       "repMin": 12,
+       "reps": "10–25",
+       "repMin": 10,
        "repMax": 25,
        "rir": "0–2",
        "rest": 60,
        "ss": "1",
-       "note": "Band um die Füsse oder vorne tief verankert, Beine gestreckt, Schulterblätter zusammen, 1 s halten",
-       "unit": "band",
-       "bandMax": 5
+       "unit": "bw",
+       "note": "Rucksack mit Kleidung und Wasserflaschen füllen (1 l = 1 kg), Zusatzgewicht bei kg eintragen. Wdh. pro Seite, rechts beginnen",
+       "ssRest": 60
       },
       {
        "label": "2a",
-       "name": "Liegestütze mit Band",
+       "name": "Liegestütze",
        "sets": 3,
        "reps": "8–25",
        "repMin": 8,
@@ -1651,200 +1651,128 @@
        "rir": "0–2",
        "rest": 60,
        "ss": "2",
-       "note": "Band über den oberen Rücken, Enden unter den Händen; auf den Fussballen (kniend leichter). 0 = ohne Band",
-       "unit": "band",
-       "bandMax": 5
+       "unit": "bw",
+       "note": "3 s ablassen, 1 s Pause unten",
+       "ssRest": 60
       },
       {
        "label": "2b",
-       "name": "Latzug Band",
+       "name": "Y-T-W bäuchlings",
        "sets": 3,
-       "reps": "12–25",
-       "repMin": 12,
-       "repMax": 25,
+       "reps": "6–12",
+       "repMin": 6,
+       "repMax": 12,
        "rir": "0–2",
        "rest": 60,
        "ss": "2",
-       "note": "Band oben an der Tür verankert, auf einem Stuhl sitzen, Ellbogen Richtung Hüfte ziehen",
-       "unit": "band",
-       "bandMax": 5
+       "unit": "bw",
+       "note": "Y + T + W = 1 Wdh., jede Position 2 s halten",
+       "ssRest": 60
       },
       {
-       "label": "3a",
-       "name": "Face Pulls Band",
-       "sets": 3,
-       "reps": "15–25",
-       "repMin": 15,
-       "repMax": 25,
-       "rir": "0–2",
-       "rest": 60,
-       "ss": "3",
-       "note": "Anker auf Gesichtshöhe, Hände zu den Ohren ziehen, Daumen nach hinten",
-       "unit": "band",
-       "bandMax": 5
-      },
-      {
-       "label": "3b",
-       "name": "Fliegende Band (Cross-Over)",
+       "label": "3",
+       "name": "Crunch",
        "sets": 2,
        "reps": "15–25",
        "repMin": 15,
        "repMax": 25,
        "rir": "0–2",
        "rest": 60,
-       "ss": "3",
-       "note": "Anker hinter dir auf Brusthöhe, Arme leicht gebeugt im Bogen nach vorne zusammen",
-       "unit": "band",
-       "bandMax": 5
+       "ss": null,
+       "unit": "bw",
+       "note": "Oben 1 s halten, 2 s ablassen. Zu leicht: Rucksack auf die Brust"
       }
      ]
     },
     {
-     "id": "bb-1",
-     "name": "Band B – Schultern, Arme & Beine",
+     "id": "ks-1",
+     "name": "B – Schultern, Arme & Beine",
      "exercises": [
       {
-       "name": "Serratus Punch Band einarmig",
-       "unit": "band",
-       "bandMax": 5,
        "label": "W",
+       "name": "Wall Slides",
        "sets": 2,
        "reps": "10–15",
        "repMin": 10,
        "repMax": 15,
        "rir": "3",
-       "rest": 60,
+       "rest": 30,
        "ss": null,
-       "note": "Aufwärmen, leichtes Band – kein Ausbelastungssatz. Rechts beginnen, links nur so viele Wdh. wie rechts; rechts zusätzlich 1 Satz. Arm gestreckt nach vorne-oben, am Ende Schulterblatt nach vorne schieben, 1 s halten."
+       "unit": "bw",
+       "note": "Aufwärmen. Unterarme an der Wand nach oben gleiten, oben Schulterblätter mitschieben"
       },
       {
        "label": "1a",
-       "name": "Schulterdrücken Band stehend",
+       "name": "Pike-Liegestütze",
        "sets": 3,
-       "reps": "12–25",
-       "repMin": 12,
-       "repMax": 25,
+       "reps": "5–15",
+       "repMin": 5,
+       "repMax": 15,
        "rir": "0–2",
        "rest": 60,
        "ss": "1",
-       "note": "Auf dem Band stehen, Griffe auf Schulterhöhe, gerade nach oben drücken; Rumpf fest, kein Hohlkreuz",
-       "unit": "band",
-       "bandMax": 5
+       "unit": "bw",
+       "note": "3 s ablassen. Zu leicht: Füsse auf Bett oder Stuhl",
+       "ssRest": 60
       },
       {
        "label": "1b",
-       "name": "Einarmiges Rudern Band",
+       "name": "Rucksack-Curls",
        "sets": 3,
-       "reps": "12–25",
-       "repMin": 12,
+       "reps": "10–25",
+       "repMin": 10,
        "repMax": 25,
        "rir": "0–2",
        "rest": 60,
        "ss": "1",
-       "note": "Anker auf Hüft- bis Brusthöhe, Ellbogen nah am Körper nach hinten ziehen",
-       "unit": "band",
-       "bandMax": 5
+       "unit": "bw",
+       "note": "Rucksack mit Kleidung und Wasserflaschen füllen (1 l = 1 kg), Zusatzgewicht bei kg eintragen. Ellbogen am Körper, 3 s ablassen",
+       "ssRest": 60
       },
       {
        "label": "2a",
-       "name": "Seitheben Band",
+       "name": "Bulgarische Kniebeugen Rucksack",
        "sets": 3,
-       "reps": "15–30",
-       "repMin": 15,
-       "repMax": 30,
+       "reps": "8–20",
+       "repMin": 8,
+       "repMax": 20,
        "rir": "0–2",
        "rest": 60,
        "ss": "2",
-       "note": "Auf dem Band stehen, bis Schulterhöhe, Schultern unten",
-       "unit": "band",
-       "bandMax": 5
+       "unit": "bw",
+       "note": "Wdh. pro Seite, hinterer Fuss auf Bett oder Stuhl, 3 s ablassen. Erst ohne, dann mit Rucksack",
+       "ssRest": 60
       },
       {
        "label": "2b",
-       "name": "Pull-Aparts Band",
-       "sets": 3,
-       "reps": "15–30",
-       "repMin": 15,
-       "repMax": 30,
+       "name": "Enge Liegestütze",
+       "sets": 2,
+       "reps": "8–20",
+       "repMin": 8,
+       "repMax": 20,
        "rir": "0–2",
        "rest": 60,
        "ss": "2",
-       "note": "Arme gestreckt auf Schulterhöhe, Band auseinanderziehen bis zur Brust, Schulterblätter zusammen",
-       "unit": "band",
-       "bandMax": 5
+       "unit": "bw",
+       "note": "Ellbogen nah am Körper, 3 s ablassen",
+       "ssRest": 60
       },
       {
        "label": "3a",
-       "name": "Bizeps-Curls Band",
-       "sets": 3,
-       "reps": "12–25",
-       "repMin": 12,
-       "repMax": 25,
+       "name": "Beinbeuger rutschend (Handtuch)",
+       "sets": 2,
+       "reps": "5–15",
+       "repMin": 5,
+       "repMax": 15,
        "rir": "0–2",
        "rest": 60,
        "ss": "3",
-       "note": "Auf dem Band stehen, Ellbogen bleiben am Körper, langsam ablassen",
-       "unit": "band",
-       "bandMax": 5
+       "unit": "bw",
+       "note": "Handtuch auf glattem Boden (Teppich: Plastiktüte). 3–4 s wegschieben, dann zurückziehen",
+       "ssRest": 60
       },
       {
        "label": "3b",
-       "name": "Trizepsdrücken Band",
-       "sets": 3,
-       "reps": "12–25",
-       "repMin": 12,
-       "repMax": 25,
-       "rir": "0–2",
-       "rest": 60,
-       "ss": "3",
-       "note": "Band oben an der Tür, Ellbogen am Körper, unten ganz strecken",
-       "unit": "band",
-       "bandMax": 5
-      },
-      {
-       "label": "4a",
-       "name": "Abduktion Miniband (Seitwärtsgehen)",
-       "sets": 2,
-       "reps": "15–30",
-       "repMin": 15,
-       "repMax": 30,
-       "rir": "0–2",
-       "rest": 60,
-       "ss": "4",
-       "note": "Miniband über den Knien oder Fussgelenken, leicht in die Hocke, kleine Seitschritte; Knie zeigen nach vorne, nicht nach innen fallen lassen",
-       "unit": "band",
-       "bandMax": 5
-      },
-      {
-       "label": "4b",
-       "name": "Adduktion Band",
-       "sets": 2,
-       "reps": "15–30",
-       "repMin": 15,
-       "repMax": 30,
-       "rir": "0–2",
-       "rest": 60,
-       "ss": "4",
-       "note": "Band seitlich auf Fussgelenkhöhe verankert, Bein gestreckt zur Körpermitte ziehen; Standbein Knie weich, nicht drehen",
-       "unit": "band",
-       "bandMax": 5
-      },
-      {
-       "label": "5a",
-       "name": "Glute Bridge Miniband",
-       "sets": 2,
-       "reps": "15–30",
-       "repMin": 15,
-       "repMax": 30,
-       "rir": "0–2",
-       "rest": 60,
-       "ss": "5",
-       "note": "Miniband über den Knien, Knie leicht nach aussen drücken, oben 2 s halten",
-       "unit": "band",
-       "bandMax": 5
-      },
-      {
-       "label": "5b",
        "name": "Wadenheben einbeinig (Stufe)",
        "sets": 2,
        "reps": "12–25",
@@ -1852,19 +1780,20 @@
        "repMax": 25,
        "rir": "0–2",
        "rest": 60,
-       "ss": "5",
-       "note": "Vorfuss auf einer Stufe, ganz runter in die Dehnung, oben 1 s halten; Hand an der Wand",
-       "unit": "bw"
+       "ss": "3",
+       "unit": "bw",
+       "note": "Wdh. pro Seite, unten tief dehnen, oben 1 s halten; Hand an der Wand",
+       "ssRest": 60
       }
      ]
     },
     {
-     "id": "am-1",
-     "name": "AMRAP 20 – Zirkel",
+     "id": "am-2",
+     "name": "AMRAP 20 – ohne Geräte",
      "exercises": [
       {
        "label": "1",
-       "name": "AMRAP 20 min",
+       "name": "AMRAP 20 min Körpergewicht",
        "sets": 1,
        "reps": "3–10",
        "repMin": 3,
@@ -1872,171 +1801,117 @@
        "rir": "—",
        "rest": 0,
        "ss": null,
-       "note": "So viele Runden wie möglich, ohne Pause zwischen den Übungen: 10 Liegestütze → 15 Rudern mit Band → 10 Schulterdrücken Band → 15 Pull-Aparts → 15 Glute Bridges Miniband → 20× leichtes Hüpfen. Minuten und geschaffte Runden eintragen (angefangene Runde als halbe zählen, z. B. 5.5). Knie: Hüpfen leicht und weich, sonst Fersenwippen.",
-       "unit": "amrap"
+       "unit": "amrap",
+       "mins": 20,
+       "note": "So viele Runden wie möglich: 10 Liegestütze → 15 Kniebeugen → 10 Rucksack-Rudern pro Seite → 20 Bergsteiger → 15 Hüftheben → 20× leichtes Hüpfen. Runden eintragen (angefangene als halbe, z. B. 5.5)"
       }
      ]
     },
     {
-     "id": "bc-1",
-     "name": "Band C – Oberkörper & Beine",
+     "id": "kc-1",
+     "name": "C – Ganzkörper",
      "exercises": [
       {
-       "name": "Serratus Punch Band einarmig",
-       "unit": "band",
-       "bandMax": 5,
        "label": "W",
+       "name": "Liegestütz-Plus",
        "sets": 2,
        "reps": "10–15",
        "repMin": 10,
        "repMax": 15,
        "rir": "3",
-       "rest": 60,
+       "rest": 30,
        "ss": null,
-       "note": "Aufwärmen, leichtes Band – kein Ausbelastungssatz. Rechts beginnen, links nur so viele Wdh. wie rechts; rechts zusätzlich 1 Satz. Arm gestreckt nach vorne-oben, am Ende Schulterblatt nach vorne schieben, 1 s halten."
+       "unit": "bw",
+       "note": "Aufwärmen für den Serratus. Arme bleiben gestreckt, nur die Schulterblätter bewegen sich, oben 1 s halten"
       },
       {
        "label": "1a",
-       "name": "Schrägdrücken Band",
+       "name": "Liegestütze mit Rucksack",
        "sets": 3,
-       "reps": "12–25",
-       "repMin": 12,
-       "repMax": 25,
+       "reps": "8–20",
+       "repMin": 8,
+       "repMax": 20,
        "rir": "0–2",
        "rest": 60,
        "ss": "1",
-       "note": "Anker tief hinter dir, schräg nach vorne-oben drücken",
-       "unit": "band",
-       "bandMax": 5
+       "unit": "bw",
+       "note": "Rucksack mit Kleidung und Wasserflaschen füllen (1 l = 1 kg), Zusatzgewicht bei kg eintragen. 3 s ablassen",
+       "ssRest": 60
       },
       {
        "label": "1b",
-       "name": "Latzug einarmig Band",
+       "name": "Rucksack-Rudern beidarmig",
        "sets": 3,
-       "reps": "12–25",
-       "repMin": 12,
+       "reps": "10–25",
+       "repMin": 10,
        "repMax": 25,
        "rir": "0–2",
        "rest": 60,
        "ss": "1",
-       "note": "Anker oben, Ellbogen zur Hüfte, unten 1 s halten",
-       "unit": "band",
-       "bandMax": 5
+       "unit": "bw",
+       "note": "Oberkörper vorgebeugt, Rücken gerade. Oben 1 s halten, 3 s ablassen",
+       "ssRest": 60
       },
       {
        "label": "2a",
-       "name": "Überzüge Band (gestreckte Arme)",
+       "name": "Hüftheben einbeinig",
        "sets": 3,
-       "reps": "15–25",
-       "repMin": 15,
+       "reps": "10–25",
+       "repMin": 10,
        "repMax": 25,
        "rir": "0–2",
        "rest": 60,
        "ss": "2",
-       "note": "Anker oben, Arme fast gestreckt von oben bis zu den Oberschenkeln ziehen",
-       "unit": "band",
-       "bandMax": 5
+       "unit": "bw",
+       "note": "Wdh. pro Seite, oben 2 s halten. Zu leicht: Rucksack auf die Hüfte",
+       "ssRest": 60
       },
       {
        "label": "2b",
-       "name": "Seitheben Band",
-       "sets": 3,
-       "reps": "15–30",
-       "repMin": 15,
-       "repMax": 30,
+       "name": "Seitheben einarmig mit Rucksack",
+       "sets": 2,
+       "reps": "10–25",
+       "repMin": 10,
+       "repMax": 25,
        "rir": "0–2",
        "rest": 60,
        "ss": "2",
-       "note": "Auf dem Band stehen, bis Schulterhöhe, Schultern unten",
-       "unit": "band",
-       "bandMax": 5
+       "unit": "bw",
+       "note": "Wdh. pro Seite, rechts beginnen. 3–6 kg reichen, 3 s ablassen",
+       "ssRest": 60
       },
       {
        "label": "3a",
-       "name": "Trizeps über Kopf Band",
-       "sets": 3,
-       "reps": "12–25",
-       "repMin": 12,
-       "repMax": 25,
+       "name": "Trizepsstrecken an der Tischkante",
+       "sets": 2,
+       "reps": "8–20",
+       "repMin": 8,
+       "repMax": 20,
        "rir": "0–2",
        "rest": 60,
        "ss": "3",
-       "note": "Mit dem Rücken zum Anker (tief), Ellbogen zeigen nach vorne-oben, ganz strecken",
-       "unit": "band",
-       "bandMax": 5
+       "unit": "bw",
+       "note": "Nur feste Kante verwenden (Fensterbank, Bettkante). Tiefer = schwerer",
+       "ssRest": 60
       },
       {
        "label": "3b",
-       "name": "Hammer-Curls Band",
-       "sets": 3,
-       "reps": "12–25",
-       "repMin": 12,
-       "repMax": 25,
+       "name": "Reverse Snow Angels bäuchlings",
+       "sets": 2,
+       "reps": "10–20",
+       "repMin": 10,
+       "repMax": 20,
        "rir": "0–2",
        "rest": 60,
        "ss": "3",
-       "note": "Daumen zeigen nach oben, Ellbogen am Körper",
-       "unit": "band",
-       "bandMax": 5
-      },
-      {
-       "label": "4a",
-       "name": "Abduktion Miniband (Seitwärtsgehen)",
-       "sets": 2,
-       "reps": "15–30",
-       "repMin": 15,
-       "repMax": 30,
-       "rir": "0–2",
-       "rest": 60,
-       "ss": "4",
-       "note": "Miniband über den Knien oder Fussgelenken, leicht in die Hocke, kleine Seitschritte; Knie zeigen nach vorne, nicht nach innen fallen lassen",
-       "unit": "band",
-       "bandMax": 5
-      },
-      {
-       "label": "4b",
-       "name": "Adduktion Band",
-       "sets": 2,
-       "reps": "15–30",
-       "repMin": 15,
-       "repMax": 30,
-       "rir": "0–2",
-       "rest": 60,
-       "ss": "4",
-       "note": "Band seitlich auf Fussgelenkhöhe verankert, Bein gestreckt zur Körpermitte ziehen; Standbein Knie weich, nicht drehen",
-       "unit": "band",
-       "bandMax": 5
-      },
-      {
-       "label": "5a",
-       "name": "Rumänisches Kreuzheben Band",
-       "sets": 2,
-       "reps": "12–25",
-       "repMin": 12,
-       "repMax": 25,
-       "rir": "0–2",
-       "rest": 60,
-       "ss": "5",
-       "note": "Auf dem Band stehen, Knie weich, Hüfte nach hinten schieben, Rücken gerade, oben Gesäss anspannen",
-       "unit": "band",
-       "bandMax": 5
-      },
-      {
-       "label": "5b",
-       "name": "Wadenheben einbeinig (Stufe)",
-       "sets": 2,
-       "reps": "12–25",
-       "repMin": 12,
-       "repMax": 25,
-       "rir": "0–2",
-       "rest": 60,
-       "ss": "5",
-       "note": "Vorfuss auf einer Stufe, ganz runter in die Dehnung, oben 1 s halten; Hand an der Wand",
-       "unit": "bw"
+       "unit": "bw",
+       "note": "Langsam, Hände nie ablegen",
+       "ssRest": 60
       }
      ]
     }
-   ]
+   ],
+   "place": "Ohne Geräte: nur Körpergewicht, ein gefüllter Rucksack (oder Koffer), Stuhl oder Bett und ein Handtuch."
   },
   "extra": {
    "name": "Extra-Workouts",
@@ -3755,6 +3630,228 @@
      "id": "p_ZQdiB5zUg"
     }
    ]
+  },
+  "Liegestütz-Plus": {
+   "f": [
+    "Liegestützposition, Arme gestreckt, Körper gerade",
+    "Ohne die Ellbogen zu beugen die Brust sinken lassen",
+    "Boden wegdrücken, bis der obere Rücken leicht rund wird, 1 s halten"
+   ],
+   "x": [
+    "Ellbogen beugen",
+    "Hohlkreuz",
+    "Schultern zu den Ohren"
+   ],
+   "q": "scapular push up serratus"
+  },
+  "Wall Slides": {
+   "f": [
+    "Unterarme an die Wand, Ellbogen auf Schulterhöhe",
+    "Unterarme leicht in die Wand drücken und nach oben gleiten",
+    "Oben Schulterblätter mitschieben, langsam zurück"
+   ],
+   "x": [
+    "Druck gegen die Wand verlieren",
+    "Hohlkreuz"
+   ],
+   "q": "forearm wall slide serratus"
+  },
+  "Rucksack-Rudern einarmig": {
+   "f": [
+    "Freie Hand auf Stuhl oder Bett, Rücken flach",
+    "Ellbogen Richtung Hüfte ziehen, oben 1 s halten",
+    "3 s ablassen, unten Dehnung"
+   ],
+   "x": [
+    "Oberkörper dreht auf",
+    "Mit Schwung reissen"
+   ],
+   "q": "backpack single arm row",
+   "img": "One-Arm_Dumbbell_Row",
+   "imgSim": true
+  },
+  "Rucksack-Rudern beidarmig": {
+   "f": [
+    "Hüfte nach hinten, Rücken gerade, Rucksack seitlich greifen",
+    "Zum Bauchnabel ziehen, Schulterblätter zusammen, 1 s halten",
+    "3 s ablassen"
+   ],
+   "x": [
+    "Runder Rücken",
+    "Oberkörper richtet sich auf"
+   ],
+   "q": "backpack bent over row",
+   "img": "Reverse_Grip_Bent-Over_Rows",
+   "imgSim": true
+  },
+  "Y-T-W bäuchlings": {
+   "f": [
+    "Bauchlage, Stirn auf einem Handtuch",
+    "Arme nacheinander als Y, T und W anheben, je 2 s halten",
+    "Y + T + W zusammen = 1 Wdh."
+   ],
+   "x": [
+    "Kopf in den Nacken",
+    "Schultern zu den Ohren"
+   ],
+   "q": "prone Y T W exercise"
+  },
+  "Reverse Snow Angels bäuchlings": {
+   "f": [
+    "Bauchlage, Arme neben dem Körper knapp über dem Boden",
+    "Gestreckt im Bogen bis über den Kopf und zurück",
+    "Hände berühren nie den Boden"
+   ],
+   "x": [
+    "Schwung holen",
+    "Kopf in den Nacken"
+   ],
+   "q": "reverse snow angels exercise"
+  },
+  "Crunch": {
+   "f": [
+    "Rückenlage, Knie angewinkelt",
+    "Rippen Richtung Becken einrollen, oben 1 s halten",
+    "2 s ablassen"
+   ],
+   "x": [
+    "Am Kopf ziehen",
+    "Schwung holen"
+   ],
+   "q": "crunch richtige Ausführung",
+   "img": "Crunches"
+  },
+  "Pike-Liegestütze": {
+   "f": [
+    "Hüfte hoch, Körper wie ein umgekehrtes V",
+    "Kopf schräg vor die Hände senken",
+    "Nach oben-hinten wegdrücken, Schulterblätter mitschieben"
+   ],
+   "x": [
+    "Hüfte sinkt ab (wird zur normalen Liegestütze)",
+    "Ellbogen weit nach aussen"
+   ],
+   "q": "pike push up form"
+  },
+  "Rucksack-Curls": {
+   "f": [
+    "Rucksack mit beiden Händen an Griff oder Trägern",
+    "Ellbogen am Körper, hochcurlen",
+    "3 s ablassen, unten ganz strecken"
+   ],
+   "x": [
+    "Schwung aus dem Rücken"
+   ],
+   "q": "backpack bicep curl",
+   "img": "Dumbbell_Bicep_Curl",
+   "imgSim": true
+  },
+  "Enge Liegestütze": {
+   "f": [
+    "Hände unter der Brust, enger als schulterbreit",
+    "Ellbogen nah am Körper",
+    "Oben ganz strecken"
+   ],
+   "x": [
+    "Ellbogen nach aussen",
+    "Hüfte hängt durch"
+   ],
+   "q": "close grip push up form",
+   "img": "Push-Ups_-_Close_Triceps_Position"
+  },
+  "Bulgarische Kniebeugen Rucksack": {
+   "f": [
+    "Hinterer Fuss auf Bett oder Stuhl, vorderer weit genug vorne",
+    "3 s ablassen, Knie zeigt Richtung Zehen",
+    "Über den ganzen vorderen Fuss hochdrücken"
+   ],
+   "x": [
+    "Knie fällt nach innen",
+    "Mit dem hinteren Bein abdrücken"
+   ],
+   "q": "bodyweight bulgarian split squat",
+   "img": "Split_Squat_with_Dumbbells",
+   "imgSim": true
+  },
+  "Beinbeuger rutschend (Handtuch)": {
+   "f": [
+    "Rückenlage, Fersen auf einem Handtuch auf glattem Boden, Hüfte oben",
+    "Fersen langsam wegschieben, 3–4 s",
+    "Fersen zurückziehen, Hüfte bleibt oben"
+   ],
+   "x": [
+    "Hüfte sinkt ab",
+    "Zu schnell ausrutschen"
+   ],
+   "q": "sliding leg curl towel"
+  },
+  "Seitheben einarmig mit Rucksack": {
+   "f": [
+    "Rucksack am Griff, Arm leicht gebeugt",
+    "Zur Seite bis Schulterhöhe heben",
+    "3 s ablassen"
+   ],
+   "x": [
+    "Schwung holen",
+    "Schulter hochziehen"
+   ],
+   "q": "single arm lateral raise backpack",
+   "img": "Side_Lateral_Raise",
+   "imgSim": true
+  },
+  "Liegestütze mit Rucksack": {
+   "f": [
+    "Rucksack eng am oberen Rücken festziehen",
+    "Körper als Brett, Brust fast zum Boden",
+    "3 s ablassen"
+   ],
+   "x": [
+    "Rucksack rutscht in den Nacken",
+    "Hüfte hängt durch"
+   ],
+   "q": "weighted push up backpack",
+   "img": "Pushups",
+   "imgSim": true
+  },
+  "Hüftheben einbeinig": {
+   "f": [
+    "Rückenlage, ein Fuss am Boden, anderes Bein angehoben",
+    "Über die Ferse Hüfte hochdrücken",
+    "Oben 2 s halten"
+   ],
+   "x": [
+    "Hohlkreuz",
+    "Becken kippt zur Seite"
+   ],
+   "q": "single leg glute bridge",
+   "img": "Single_Leg_Glute_Bridge"
+  },
+  "Trizepsstrecken an der Tischkante": {
+   "f": [
+    "Hände schulterbreit an einer festen, niedrigen Kante, Körper schräg",
+    "Nur die Ellbogen beugen, Stirn Richtung Kante",
+    "Ganz strecken"
+   ],
+   "x": [
+    "Ellbogen nach aussen",
+    "Wackliger Tisch"
+   ],
+   "q": "bodyweight triceps extension",
+   "img": "Body_Tricep_Press",
+   "imgSim": true
+  },
+  "AMRAP 20 min Körpergewicht": {
+   "f": [
+    "Zügig, aber jede Wiederholung sauber",
+    "Runden mitzählen",
+    "Kurz durchatmen erlaubt, Uhr läuft weiter"
+   ],
+   "x": [
+    "Technik opfern für mehr Runden"
+   ],
+   "q": "bodyweight AMRAP 20 minutes",
+   "img": "Pushups",
+   "imgSim": true
   }
  }
 }
